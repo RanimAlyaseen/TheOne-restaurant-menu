@@ -35,8 +35,6 @@ export const en: Messages = {
   'product.priceUnavailable': 'Ask staff for the price',
   'product.priceSticker': 'Price updated by hand on the menu',
   'product.priceUnclear': 'Price not clearly legible',
-  'product.noDescription':
-    'The printed menu has no description for this item. Staff can tell you what is in it.',
   'image.example': 'Illustrative photo',
   'image.credit': 'Photo: {credit}',
   'image.source': 'Photo source',

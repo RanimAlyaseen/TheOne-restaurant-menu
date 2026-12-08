@@ -85,10 +85,9 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           </div>
         </header>
 
-        {product.description ? (
+        {/* Only what the printed menu says; no placeholder when it says nothing (Ranim). */}
+        {product.description && (
           <p className="mt-5 text-base leading-relaxed text-muted">{pick(product.description)}</p>
-        ) : (
-          <p className="mt-5 text-base leading-relaxed text-subtle">{t('product.noDescription')}</p>
         )}
         {category.note && <p className="mt-3 text-sm text-subtle">{pick(category.note)}</p>}
 

@@ -35,8 +35,6 @@ export const ar: Messages = {
   'product.priceUnavailable': 'اسأل الموظفين عن السعر',
   'product.priceSticker': 'السعر معدّل يدوياً في القائمة',
   'product.priceUnclear': 'السعر غير واضح تماماً',
-  'product.noDescription':
-    'لا يوجد وصف لهذا الصنف في القائمة المطبوعة. يمكنك سؤال الموظفين عن مكوّناته.',
   'image.example': 'صورة توضيحية',
   'image.credit': 'تصوير: {credit}',
   'image.source': 'مصدر الصورة',

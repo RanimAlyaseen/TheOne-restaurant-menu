@@ -34,8 +34,6 @@ export const tr = {
   'product.priceUnavailable': 'Fiyat için personele sorunuz',
   'product.priceSticker': 'Fiyat menüde elle güncellenmiş',
   'product.priceUnclear': 'Fiyat net okunamadı',
-  'product.noDescription':
-    'Basılı menüde bu ürün için açıklama yok. İçeriği personele sorabilirsiniz.',
   'image.example': 'Temsili fotoğraf',
   'image.credit': 'Fotoğraf: {credit}',
   'image.source': 'Fotoğrafın kaynağı',
