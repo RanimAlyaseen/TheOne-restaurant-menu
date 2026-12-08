@@ -168,9 +168,6 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
                 >
                   {pick(category.name)}
                 </h2>
-                <span className="ms-auto shrink-0 text-xs text-subtle">
-                  {t('home.itemCount', { count: products.length })}
-                </span>
               </div>
               {category.note && <p className="mt-2 text-sm text-subtle">{pick(category.note)}</p>}
               <div className="md:grid md:grid-cols-2 md:gap-x-10">
