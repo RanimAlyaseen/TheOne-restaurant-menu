@@ -4,6 +4,8 @@ Every photo in the app is a stock photo used as an **illustrative example**. Non
 
 Before launch, replace these with the restaurant's own photos.
 
+Not every file below is shown: photos that failed the dish-by-dish audit are listed in `rejectedPhotos` (`src/data/photoAssignments.ts`) and those dishes show no photo.
+
 Source of truth: `content/photos.json`. Processing: `scripts/process-photos.py` (resize, crop, AVIF + WebP, metadata stripped). Edits on every photo: cropped (covers 4:3, dishes 1:1), resized, re-encoded, light grade via CSS.
 
 Total: 195 photos (187 dish, 8 cover/welcome).

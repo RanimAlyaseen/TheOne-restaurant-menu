@@ -48,7 +48,6 @@ export const ar: Messages = {
   'product.translationReview': 'الترجمة بانتظار المراجعة',
   'product.noAllergenInfo':
     'لم يتم التحقق من معلومات مسببات الحساسية بعد. إذا كانت لديك حساسية، يرجى سؤال الموظفين.',
-  'product.source': 'المصدر: القائمة المطبوعة، صورة {photo}',
   'product.notFound': 'لم نتمكن من العثور على هذا الصنف.',
   'product.back': 'رجوع',
   'promo.label': 'عرض',
@@ -59,11 +58,9 @@ export const ar: Messages = {
   'info.phone': 'الهاتف',
   'info.hours': 'ساعات العمل',
   'info.directions': 'احصل على الاتجاهات',
-  'info.pending': 'ستُضاف بعد تأكيدها من المطعم',
   'info.review.title': 'شاركنا تجربتك',
   'info.review.body': 'رأيك يهمنا. يمكنك ترك تقييم صادق على Google.',
   'info.review.cta': 'قيّم على Google',
-  'info.review.pending': 'سيتم تفعيل رابط التقييم بعد تأكيده من الفرع',
   'info.about.title': 'حول هذه المعاينة',
   'info.about.body':
     'هذا الموقع نموذج مستقل أعدّته NemoTech لمطعم ذا وان فرع التجريبي، ولا يرتبط بالمطعم بشكل رسمي. لا يتضمن الطلب أو الدفع أو جمع البيانات الشخصية.',

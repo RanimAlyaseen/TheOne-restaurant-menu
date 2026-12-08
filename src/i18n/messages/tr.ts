@@ -47,7 +47,6 @@ export const tr = {
   'product.translationReview': 'Çeviri gözden geçirilmeyi bekliyor',
   'product.noAllergenInfo':
     'Alerjen bilgisi henüz doğrulanmadı. Alerjiniz varsa lütfen personele danışınız.',
-  'product.source': 'Kaynak: basılı menü, fotoğraf {photo}',
   'product.notFound': 'Bu ürün bulunamadı.',
   'product.back': 'Geri',
   'promo.label': 'Kampanya',
@@ -58,12 +57,10 @@ export const tr = {
   'info.phone': 'Telefon',
   'info.hours': 'Çalışma saatleri',
   'info.directions': 'Yol tarifi al',
-  'info.pending': 'Restoran tarafından onaylanınca eklenecek',
   'info.review.title': 'Deneyiminizi paylaşın',
   'info.review.body':
     'Görüşleriniz bizim için değerli. Google’da dürüst bir değerlendirme bırakabilirsiniz.',
   'info.review.cta': 'Google’da değerlendir',
-  'info.review.pending': 'Değerlendirme bağlantısı şube onayından sonra etkinleşecek',
   'info.about.title': 'Bu önizleme hakkında',
   'info.about.body':
     'Bu site, TheOne için NemoTech tarafından hazırlanmış bağımsız bir konsepttir. Restoranla resmi bir bağlantısı yoktur. Sipariş, ödeme veya kişisel veri toplama özelliği bulunmaz.',

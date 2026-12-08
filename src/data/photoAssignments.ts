@@ -211,7 +211,7 @@ export const productPhotos: Record<string, string> = {
  * shown does not match the menu item, has the wrong ingredients (pork, no
  * sucuk, mushrooms instead of kavurma) or its licence chain is unclear. A dish
  * with no fitting photo shows none: never a generic photo just for coverage.
- * Only breakfast and the rawpixel picks are audited so far.
+ * Every group is audited (breakfast first, the rest on 2026-12-08).
  */
 export const rejectedPhotos: Record<string, string> = {
   'beyaz-peynirli-omlet': 'Drink in the photo is a mimosa (alcohol)',
@@ -234,4 +234,39 @@ export const rejectedPhotos: Record<string, string> = {
   katmer: 'rawpixel re-host of a Wikimedia file: original licence unverified',
   trilece: 'rawpixel re-host: original licence unverified',
   'cajun-chicken-basket': 'rawpixel re-host: original licence unverified',
+  // Full audit, remaining groups (2026-12-08)
+  'sigara-boregi': 'Photo does not match this menu item',
+  'ton-balikli-sandwich': 'Photo does not match this menu item',
+  'soguk-sandwich': 'Photo does not match this menu item',
+  'wrap-kofte': 'Photo does not match this menu item',
+  'fajita-tavuklu': 'Photo does not match this menu item',
+  'mushroom-steak': 'Photo does not match this menu item',
+  'izgara-kofte': 'Photo does not match this menu item',
+  'sac-tava': 'Photo does not match this menu item',
+  'celtik-kebabi': 'Photo does not match this menu item',
+  'bonfile-sarma': 'Photo does not match this menu item',
+  'barbeku-soslu-tavuk': 'Photo does not match this menu item',
+  'chicken-meksika': 'Photo does not match this menu item',
+  'klasik-manti': 'Photo does not match this menu item',
+  'citir-manti': 'Photo does not match this menu item',
+  'acili-biftek-salata': 'Photo does not match this menu item',
+  'mono-latte': 'Photo does not match this menu item',
+  magnolia: 'Photo does not match this menu item',
+  'balli-marlenka': 'Shows a different pastry with bacon',
+  'dondurmali-sutlac': 'Photo does not match this menu item',
+  'cup-dark': 'Photo does not match this menu item',
+  'cup-anatolia': 'Photo does not match this menu item',
+  'cup-house': 'Photo does not match this menu item',
+  'karisik-cerez': 'Photo does not match this menu item',
+  menengic: 'Shows Turkish coffee, not menengiç',
+  'strawberry-hot-chocolate': 'Photo does not match this menu item',
+  'hazelnut-hot-chocolate': 'Photo does not match this menu item',
+  'findik-parcacikli-salep': 'Cappuccino with cinnamon, not salep',
+  'ice-chocolate': 'Looks like a whiskey drink',
+  'nargile-klasikler': 'Flavour list has no single photo',
+  'nargile-tatli-eksi': 'Flavour list has no single photo',
+  'nargile-sefin-tavsiyesi': 'Flavour list has no single photo',
+  'nargile-adalya': 'Flavour list has no single photo',
+  'nargile-masaustu': 'Flavour list has no single photo',
+  'nargile-agir-abiler': 'Flavour list has no single photo',
 };

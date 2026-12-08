@@ -86,10 +86,12 @@ describe('customer journeys (integration)', () => {
     expect((await screen.findAllByText('Ask staff for the price')).length).toBeGreaterThan(0);
   });
 
-  it('review button stays disabled until a verified link exists', async () => {
+  it('info shows no unconfirmed details and no review button without a verified link', async () => {
     renderApp('/en/info');
-    expect(await screen.findByRole('button', { name: 'Review on Google' })).toBeDisabled();
-    expect(screen.getAllByText(/Will be added once confirmed/).length).toBe(3);
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Review on Google' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Review on Google' })).toBeNull();
+    expect(screen.queryByText('Address')).toBeNull();
   });
 
   it.each(['/xx', '/en/menu/unknown', '/en/item/unknown', '/en/nope/deeper', '/totally/unknown'])(

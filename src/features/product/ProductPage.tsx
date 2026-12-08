@@ -133,9 +133,6 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
               {t('product.translationReview')}
             </p>
           )}
-          <p className="text-xs text-subtle">
-            {t('product.source', { photo: product.source.photo })}
-          </p>
           {isDisplayable(product.image, 'product') && product.image.isExample && (
             <p className="text-xs text-subtle">
               {t('image.example')} · {t('image.credit', { credit: product.image.credit })}

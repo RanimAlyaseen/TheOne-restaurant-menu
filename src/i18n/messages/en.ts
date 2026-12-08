@@ -48,7 +48,6 @@ export const en: Messages = {
   'product.translationReview': 'Translation awaiting review',
   'product.noAllergenInfo':
     'Allergen information has not been verified yet. If you have an allergy, please ask the staff.',
-  'product.source': 'Source: printed menu, photo {photo}',
   'product.notFound': 'We couldn’t find this item.',
   'product.back': 'Back',
   'promo.label': 'Offer',
@@ -59,11 +58,9 @@ export const en: Messages = {
   'info.phone': 'Phone',
   'info.hours': 'Opening hours',
   'info.directions': 'Get directions',
-  'info.pending': 'Will be added once confirmed by the restaurant',
   'info.review.title': 'Share your experience',
   'info.review.body': 'Your opinion matters. You’re welcome to leave an honest review on Google.',
   'info.review.cta': 'Review on Google',
-  'info.review.pending': 'The review link will be enabled once the branch confirms it',
   'info.about.title': 'About this preview',
   'info.about.body':
     'This site is an independent concept created by NemoTech for TheOne. It is not officially affiliated with the restaurant. It has no ordering, payment or personal-data collection.',

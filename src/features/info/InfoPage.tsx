@@ -32,7 +32,8 @@ function Row({
 function Info({ menu }: { menu: MenuSnapshot }) {
   const { t, pick } = useI18n();
   const b = menu.branch;
-  const pending = <span className="text-muted italic">{t('info.pending')}</span>;
+  // Only details the restaurant has confirmed; nothing for the rest (Ranim).
+  const hasDetails = Boolean(b.address || b.phone || b.openingHours);
   const mapsUrl = safeExternalUrl(b.mapsUrl);
   const reviewUrl = safeExternalUrl(b.googleReviewUrl);
 
@@ -42,73 +43,69 @@ function Info({ menu }: { menu: MenuSnapshot }) {
 
   return (
     <div className="mx-auto max-w-2xl px-4 pt-6">
-      <h1 className="headline text-5xl">{t('info.title')}</h1>
-      <p className="mt-1 text-muted">
+      <h1 className="tile-name !text-[2.25rem]">{t('info.title')}</h1>
+      <p className="mt-2 text-muted">
         {b.restaurantName} · {pick(b.branchName)}, {b.city}
       </p>
 
-      <dl className="mt-6 divide-y divide-line border border-line px-4">
-        <Row icon="pin" label={t('info.address')}>
-          {b.address ?? pending}
-        </Row>
-        <Row icon="phone" label={t('info.phone')}>
-          {b.phone ? (
-            <a href={`tel:${b.phone.replace(/[^+\d]/g, '')}`} className="underline">
-              {b.phone}
-            </a>
-          ) : (
-            pending
+      {hasDetails && (
+        <dl className="mt-6 divide-y divide-line rounded-2xl border border-line bg-surface px-4">
+          {b.address && (
+            <Row icon="pin" label={t('info.address')}>
+              {b.address}
+            </Row>
           )}
-        </Row>
-        <Row icon="clock" label={t('info.hours')}>
-          {b.openingHours ? pick(b.openingHours) : pending}
-        </Row>
-      </dl>
+          {b.phone && (
+            <Row icon="phone" label={t('info.phone')}>
+              <a href={`tel:${b.phone.replace(/[^+\d]/g, '')}`} className="underline">
+                {b.phone}
+              </a>
+            </Row>
+          )}
+          {b.openingHours && (
+            <Row icon="clock" label={t('info.hours')}>
+              {pick(b.openingHours)}
+            </Row>
+          )}
+        </dl>
+      )}
       {mapsUrl && (
         <a
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-12 items-center bg-cream px-5 font-semibold text-ink"
+          className="press mt-4 inline-flex min-h-12 items-center rounded-xl bg-cream px-5 font-semibold text-ink"
         >
           {t('info.directions')}
         </a>
       )}
 
-      <section aria-labelledby="review-h" className="mt-10 border border-line p-5">
-        <h2 id="review-h" className="flex items-center gap-2 font-display text-xl font-bold">
-          <Icon name="star" className="size-5 text-amber" />
-          {t('info.review.title')}
-        </h2>
-        <p className="mt-1 text-muted">{t('info.review.body')}</p>
-        {reviewUrl ? (
+      {reviewUrl && (
+        <section
+          aria-labelledby="review-h"
+          className="mt-8 rounded-2xl border border-line bg-surface p-5"
+        >
+          <h2 id="review-h" className="sec-title">
+            {t('info.review.title')}
+          </h2>
+          <p className="mt-2 text-muted">{t('info.review.body')}</p>
           <a
             href={reviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-12 items-center border border-cream px-5 font-semibold"
+            className="press mt-4 inline-flex min-h-12 items-center rounded-xl border border-cream px-5 font-semibold"
           >
             {t('info.review.cta')}
           </a>
-        ) : (
-          <p className="mt-4">
-            <button
-              type="button"
-              disabled
-              aria-describedby="review-pending"
-              className="min-h-12 cursor-not-allowed border border-line px-5 font-semibold text-subtle"
-            >
-              {t('info.review.cta')}
-            </button>
-            <span id="review-pending" className="mt-2 block text-sm text-subtle">
-              {t('info.review.pending')}
-            </span>
-          </p>
-        )}
-      </section>
+        </section>
+      )}
 
-      <section id="about" aria-labelledby="about-h" className="mt-10 scroll-mt-6 bg-surface p-5">
-        <h2 id="about-h" className="font-display text-xl font-bold">
+      <section
+        id="about"
+        aria-labelledby="about-h"
+        className="mt-8 scroll-mt-6 rounded-2xl border border-line bg-surface p-5"
+      >
+        <h2 id="about-h" className="sec-title">
           {t('info.about.title')}
         </h2>
         <p className="mt-2 leading-relaxed text-muted">{t('concept.banner')}</p>
