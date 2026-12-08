@@ -3,6 +3,7 @@
 Studied on a phone (390 × 844) on 8 Dec 2026. Patterns only; no code, branding or photos copied.
 
 ## What works there
+
 - **The menu is the first screen.** The first dish is about 290 px from the top. There is no landing page or banner.
 - **Two sticky rows:** a slim top bar and one row of category pills. The pills scroll sideways and follow your position.
 - **Dish cards:** a dark card with rounded corners. Name (16 px bold) and a short grey description sit on the left, a 120 px photo on the right. Each card is about 146 px tall.
@@ -12,6 +13,7 @@ Studied on a phone (390 × 844) on 8 Dec 2026. Patterns only; no code, branding 
 - **Type:** one calm typeface throughout (Nunito Sans), with grey for the less important text.
 
 ## What we do better for TheOne
+
 - **Prices are always visible.** a QR menu shows almost none on the cards; ours are red and bold on every card.
 - **Turkish capitals are correct.** a QR menu's CSS capitals break Turkish letters ("BAşLANGıç"). We set the page language so İ, Ş and Ç come out right.
 - **Language switch** is three visible buttons (TR, EN, ع) instead of a dropdown.
@@ -22,12 +24,13 @@ Studied on a phone (390 × 844) on 8 Dec 2026. Patterns only; no code, branding 
 - **Photo credits** go on the dish detail screen, not on the list.
 
 ## Prototype screens (static HTML, not the app)
+
 `home`, `category` (Breakfast), `categories-sheet`, `detail` (Kaşarlı Tost), `search` ("tost"), in TR, with AR and EN versions.
 Build: `python3 design/prototypes/build.py <menu dump json>`, then `node design/prototypes/shoot.mjs <names>`.
 
-| Screen at 390 × 844 | Top bars | First dish | Fully visible |
-|---|---|---|---|
-| Home (TR/AR) | 57 px | n/a | 6 of 7 categories |
-| Breakfast (TR) | 111 px | 145 px | 5 dishes |
-| Breakfast (AR) | 111 px | 150 px | 4 dishes |
-| Search "tost" | 57 px | 91 px | 6 results |
+| Screen at 390 × 844 | Top bars | First dish | Fully visible     |
+| ------------------- | -------- | ---------- | ----------------- |
+| Home (TR/AR)        | 57 px    | n/a        | 6 of 7 categories |
+| Breakfast (TR)      | 111 px   | 145 px     | 5 dishes          |
+| Breakfast (AR)      | 111 px   | 150 px     | 4 dishes          |
+| Search "tost"       | 57 px    | 91 px      | 6 results         |
