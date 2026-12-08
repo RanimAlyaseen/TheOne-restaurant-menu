@@ -31,6 +31,7 @@ export const en: Messages = {
   'image.example': 'Example photo',
   'image.credit': 'Photo: {credit}',
   'image.exampleNote': "Not this restaurant's food.",
+  'product.breadcrumb': 'You are here',
   'product.details': 'Details',
   'product.showWaiter': 'Show your waiter',
   'product.showWaiterHint': 'Show this name when you order.',

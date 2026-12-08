@@ -31,6 +31,7 @@ export const ar: Messages = {
   'image.example': 'صورة توضيحية',
   'image.credit': 'تصوير: {credit}',
   'image.exampleNote': 'ليست من أطباق هذا المطعم.',
+  'product.breadcrumb': 'موقعك في القائمة',
   'product.details': 'التفاصيل',
   'product.showWaiter': 'أرِه للنادل',
   'product.showWaiterHint': 'يمكنك عرض هذا الاسم عند الطلب.',

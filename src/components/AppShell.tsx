@@ -1,12 +1,33 @@
-import type { ReactNode } from 'react';
-import { Link } from 'react-router';
+import { useEffect, useRef, type ReactNode } from 'react';
+import { Link, useLocation } from 'react-router';
 import { useI18n } from '../i18n/context';
 import { Icon } from './Icon';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Wordmark } from './Wordmark';
 
+/**
+ * After an in-app navigation, move focus to the new page's heading so screen
+ * reader users hear where they are (focus otherwise stays on a link that no
+ * longer exists). Not on the first load, and not for #section jumps.
+ */
+function useFocusHeadingOnNavigate() {
+  const { pathname } = useLocation();
+  const first = useRef(true);
+  useEffect(() => {
+    if (first.current) {
+      first.current = false;
+      return;
+    }
+    const h1 = document.querySelector<HTMLElement>('#main h1');
+    if (!h1) return;
+    if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');
+    h1.focus({ preventScroll: true });
+  }, [pathname]);
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   const { locale, t } = useI18n();
+  useFocusHeadingOnNavigate();
   return (
     <div className="flex min-h-dvh flex-col">
       <a

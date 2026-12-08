@@ -72,7 +72,7 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
 
   return (
     <>
-      <div className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur supports-[backdrop-filter]:bg-ink/85">
+      <div className="sticky top-0 z-30 [@media(max-height:480px)]:static border-b border-line bg-ink/95 backdrop-blur supports-[backdrop-filter]:bg-ink/85">
         <nav aria-label={t('menu.groupNav')} className="mx-auto max-w-6xl">
           <ul className="scroller flex gap-1 overflow-x-auto px-3 pt-2">
             {groups.map(({ group }) => {

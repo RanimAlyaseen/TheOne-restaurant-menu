@@ -30,6 +30,7 @@ export const tr = {
   'image.example': 'Örnek fotoğraf',
   'image.credit': 'Fotoğraf: {credit}',
   'image.exampleNote': 'Restoranın kendi yemeği değildir.',
+  'product.breadcrumb': 'Sayfa konumu',
   'product.details': 'Ayrıntılar',
   'product.showWaiter': 'Garsona gösterin',
   'product.showWaiterHint': 'Sipariş verirken bu adı gösterebilirsiniz.',

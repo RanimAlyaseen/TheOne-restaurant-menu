@@ -41,7 +41,10 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
 
   return (
     <article className="mx-auto max-w-2xl px-4 pt-4">
-      <nav aria-label="breadcrumb" className="flex items-center gap-1 text-sm text-muted">
+      <nav
+        aria-label={t('product.breadcrumb')}
+        className="flex items-center gap-1 text-sm text-muted"
+      >
         <Link
           to={backHref}
           onClick={(e) => {

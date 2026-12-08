@@ -41,7 +41,8 @@ src/
   lib/          search, price, promotion, URL helpers
   styles/       Tailwind theme tokens
 e2e/            Playwright tests
-public/         _headers (security), _redirects (SPA), robots.txt
+public/         _headers (security), robots.txt
+deploy/         Cloudflare Pages + Access configuration (not applied)
 docs/           all project documents
 ```
 

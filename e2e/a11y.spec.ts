@@ -9,6 +9,8 @@ const PAGES = [
   '/ar/item/karisik-izgara',
   '/en/info',
   '/en?q=zzz',
+  '/en?q=burger',
+  '/ar?q=كفتة',
   '/en/nope',
 ];
 

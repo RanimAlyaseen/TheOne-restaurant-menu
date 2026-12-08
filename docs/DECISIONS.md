@@ -44,7 +44,7 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 
 - See UX-STRATEGY.md §Information architecture. The printed menu's ~30 sections become 7 groups and 27 categories, with all 187 entries preserved.
 
-## ADR-009 Performance budget and the LCP gap
+## ADR-009 Performance budget and the LCP gap (resolved by ADR-013)
 
 - **Measured:** Lighthouse mobile (simulated slow 4G) LCP 2.7–3.0 s, above the 2.5 s target, because the app renders client-side after ~130 KB (gzip) of JavaScript.
 - **Decision for now:** accept for the preview; field data on real phones over Wi-Fi will be measured after deployment.
@@ -54,10 +54,22 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 
 - TypeScript 6.0 (not 7.0) because `typescript-eslint` 8.x supports `<6.1`. React 19, React Router 7, Vite 8, Tailwind CSS 4, Vitest 5, Playwright 1.65, ESLint 9 (`@eslint/js` 10 requires ESLint 10, which other plugins don't support yet). Versions checked on npm on 8 Dec 2026.
 
-## ADR-011 Cloudflare Pages for the preview host (proposed, not deployed)
+## ADR-011 Cloudflare Pages for the preview host (proposed, not deployed; hosting details superseded by ADR-013 and ADR-015)
 
 - Free tier, HTTPS, custom headers (`public/_headers`) and SPA fallback (`public/_redirects`). Access control for a private preview: Cloudflare Access (included in the Zero Trust free plan for small teams; confirm current limits before setup) rather than relying on `noindex`. **Deployment awaits owner approval.**
 
 ## ADR-012 No inlined assets, so the CSP can stay strict
 
 **Status:** accepted. **Context:** Vite inlines files under 4 KB as `data:` URIs. Several Arabic font subsets were inlined, and Chrome refused them under `font-src 'self'` (seen in a real browser check on 2026-12-08). **Decision:** set `build.assetsInlineLimit: 0` so every asset is a same-origin file, and keep `font-src 'self'` without `data:`. **Consequence:** a few more small requests (23 files in `dist/assets`), which HTTP/2 and immutable caching make cheap. Re-checked: 0 CSP errors on 6 routes and all three font families load.
+
+## ADR-013 Build-time prerendering of every page
+
+**Status:** accepted (Milestone Review 01). **Context:** Lighthouse showed LCP 2.55–3.15 s and Arabic CLS up to 0.142 (median of 3 runs). LCP breakdown: the HTML was an empty `<div id="root">`, so nothing could paint until 130 KB gzip of JavaScript had downloaded and run. CLS came from web fonts swapping in after the first paint (the footer and the language switcher moved). **Decision:** after `vite build`, an SSR build of `src/entry-server.tsx` renders all 589 routes (welcome, 3 languages × home, info, 7 groups, 187 items) into static HTML with the correct `lang`/`dir` and title, plus `<link rel="preload">` for the 2–3 fonts each language needs first. The browser hydrates when the HTML matches the URL and renders from scratch otherwise (404, `?q=` searches, returning visitor on `/`). Menu data is read synchronously from the repository (`getMenuSync`) so the server and first client render match. Pages are written as `/en/menu/breakfast.html` so Cloudflare Pages serves them without a trailing-slash redirect. The SPA catch-all in `_redirects` was removed; unknown URLs get `404.html` with HTTP 404. **Result:** LCP 0.75 s, CLS ≤ 0.001 on all 4 measured pages (see TEST-RESULTS). **Cost:** `dist/` grows to 5.3 MB of HTML (fine for Pages: 590 files of a 20,000 limit); a data change needs a rebuild, which Release 1 already did.
+
+## ADR-014 Photos: licensed examples only at group level, labelled
+
+**Status:** accepted, no photos added yet. **Context:** The brief asks for attractive, helpful food photography; the restaurant has supplied none and has not approved use of its own. Stock photos of a specific dish would misrepresent what the guest gets. **Decision:** `MenuImage` records licence, credit, source page and `isExample` next to every photo. `imageProblems()` gates display: example (stock) photos may only be used as group covers and always carry a visible "Example photo" label; a product may only show a restaurant-owned photo of that dish; every image must be a same-origin file with fixed width/height (no layout shift, CSP-compatible). A data test runs the gate over the whole dataset. **Status of content:** no image files were added. Downloading from photo libraries was not possible from the build environment, and adding files needs Ranim's approval of the specific photos.
+
+## ADR-015 Private preview behind Cloudflare Access (prepared, not applied)
+
+**Status:** proposed; configuration in `deploy/cloudflare/`. Supersedes the hosting part of ADR-011. **Decision:** Direct Upload Pages project (no Git integration, so nothing deploys automatically), two Access applications covering the production hostname and `*.` preview hostnames, One-time PIN login, named-email allowlist only, 24 h sessions. `npm run check:dist` guards what is uploaded; `scripts/verify-private-preview.sh` proves anonymous visitors are redirected to Access. Nothing is created until Ranim approves.

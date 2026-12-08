@@ -57,4 +57,13 @@ test.describe('product-finding tasks', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Desserts' })).toBeVisible();
     await expect(page.getByRole('article').first()).toContainText('₺');
   });
+
+  test('screen reader focus moves to the new page heading after navigation', async ({ page }) => {
+    await page.goto('/en');
+    await page
+      .getByRole('link', { name: /Desserts/ })
+      .first()
+      .click();
+    await expect(page.getByRole('heading', { level: 1, name: 'Desserts' })).toBeFocused();
+  });
 });
