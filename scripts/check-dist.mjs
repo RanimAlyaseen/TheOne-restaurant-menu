@@ -45,15 +45,30 @@ for (const h of [
 ]) {
   if (!headers.includes(h)) problems.push(`_headers lacks ${h}`);
 }
+const CREDIT_HOSTS = [
+  'unsplash\\.com',
+  'www\\.flickr\\.com',
+  'creativecommons\\.org',
+  'www\\.rawpixel\\.com',
+  'stocksnap\\.io',
+  'wordpress\\.org',
+];
 const html = files.filter((f) => f.endsWith('.html'));
 for (const f of html) {
   const s = fs.readFileSync(path.join(dist, f), 'utf8');
   if (!s.includes('<meta name="robots" content="noindex, nofollow" />'))
     problems.push(`${f}: no noindex meta`);
   if (/<script(?![^>]*\bsrc=)[^>]*>/.test(s)) problems.push(`${f}: inline script (blocked by CSP)`);
-  if (/https?:\/\/(?!localhost)/.test(s.replace(/https:\/\/react\.dev[^"' ]*/g, ''))) {
+  // Photo credit links (ADR-016) are plain <a href> navigations to the source and licence
+  // pages. They load nothing, so they are allowed for these hosts only.
+  const stripped = s
+    .replace(/https:\/\/react\.dev[^"' ]*/g, '')
+    .replace(new RegExp(`href="https://(?:${CREDIT_HOSTS.join('|')})/[^"]*"`, 'g'), '');
+  if (/https?:\/\/(?!localhost)/.test(stripped)) {
     // External URLs in HTML would be blocked by CSP anyway; flag them for review.
-    const m = s.match(/https?:\/\/[^"' <)]+/g)?.filter((u) => !u.startsWith('http://localhost'));
+    const m = stripped
+      .match(/https?:\/\/[^"' <)]+/g)
+      ?.filter((u) => !u.startsWith('http://localhost'));
     if (m?.length) problems.push(`${f}: external URL ${m[0]}`);
   }
 }

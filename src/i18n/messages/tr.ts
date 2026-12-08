@@ -31,6 +31,8 @@ export const tr = {
     'Basılı menüde bu ürün için açıklama yok. İçeriği personele sorabilirsiniz.',
   'image.example': 'Temsili fotoğraf',
   'image.credit': 'Fotoğraf: {credit}',
+  'image.source': 'Fotoğrafın kaynağı',
+  'image.license': 'Lisans: {license}',
   'image.exampleNote': 'Restoranın kendi yemeği değildir.',
   'product.breadcrumb': 'Sayfa konumu',
   'product.details': 'Ayrıntılar',

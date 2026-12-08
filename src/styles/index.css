@@ -98,6 +98,9 @@
     text-transform: uppercase;
     letter-spacing: -0.005em;
     line-height: 0.95;
+    /* Long words break instead of widening the page at 200% text zoom. */
+    overflow-wrap: anywhere;
+    hyphens: auto;
   }
   :where(html[dir='rtl']) .headline {
     font-weight: 700;

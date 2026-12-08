@@ -42,8 +42,11 @@ def crop(img, ratio):
 
 entries = []
 for p in photos:
-    slug = p['id'].lower().replace('_', '-')
-    img = ImageOps.exif_transpose(Image.open(src_dir / p['file'])).convert('RGB')
+    slug = p['id'].lower().replace('_', '-').lstrip('-')
+    f = src_dir / p['file']
+    if not f.exists():
+        print('MISSING', p['id']); continue
+    img = ImageOps.exif_transpose(Image.open(f)).convert('RGB')
     img = crop(img, p.get('ratio'))
     img = ImageEnhance.Brightness(img).enhance(1.02)
     img = warm(img, 0.015)
@@ -63,6 +66,8 @@ for p in photos:
         'license': LICENSE[p['license']],
         'credit': p['photographer'],
         'sourceUrl': p['sourceUrl'],
+        'licenseLabel': p['licenseLabel'],
+        'licenseUrl': p['licenseUrl'],
         'isExample': True,
     }))
     print('ok', p['id'], widths)

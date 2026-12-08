@@ -63,6 +63,10 @@ export interface MenuImage {
   credit: string;
   /** Page the licence was taken from; null for restaurant-owned photos. */
   sourceUrl: string | null;
+  /** Short licence name for the credit line, e.g. "CC BY 2.0" or "Unsplash License". */
+  licenseLabel?: string;
+  /** Licence text, linked from the credit line (required for CC BY). */
+  licenseUrl?: string;
   /** True for illustrative stock photos that do not show this restaurant's food. */
   isExample: boolean;
   /**

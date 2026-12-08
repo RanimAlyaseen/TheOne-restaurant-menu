@@ -69,6 +69,15 @@ describe('menu dataset integrity', () => {
       if (g.image) expect(imageProblems(g.image, 'group'), g.id).toEqual([]);
   });
 
+  it('gives every dish and drink a labelled photo with a licence (ADR-016)', () => {
+    for (const p of m.products) {
+      expect(p.image, p.id).toBeDefined();
+      expect(p.image!.isExample, p.id).toBe(true);
+      expect(p.image!.licenseLabel, p.id).toBeTruthy();
+      if (p.image!.license === 'cc-by') expect(p.image!.licenseUrl, p.id).toMatch(/^https:\/\//);
+    }
+  });
+
   it('only contains example promotions in the preview', () => {
     expect(m.promotions.length).toBeGreaterThan(0);
     for (const promo of m.promotions) {

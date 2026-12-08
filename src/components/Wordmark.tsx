@@ -12,7 +12,7 @@ export function Wordmark({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
         }`}
       >
         THEONE
-      </span>
+      </span>{' '}
       <span
         className={`font-latin font-semibold text-muted ${
           lg ? 'mt-2 text-xs tracking-[0.5em]' : 'mt-1 text-[0.53rem] tracking-[0.42em]'

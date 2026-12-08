@@ -7,6 +7,7 @@ import type { MenuSnapshot } from '../../domain/types';
 import { useI18n } from '../../i18n/context';
 import { MenuPhoto } from '../../components/MenuPhoto';
 import { isDisplayable } from '../../lib/images';
+import { safeExternalUrl } from '../../lib/url';
 import { findCategory, findGroup, findProduct } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { NotFoundPage } from '../menu/NotFoundPage';
@@ -70,7 +71,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           image={product.image}
           eager
           sizes="(min-width: 768px) 480px, 100vw"
-          className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 md:row-span-6 md:mt-4"
+          className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 md:mt-4"
         />
       )}
       <div>
@@ -137,6 +138,41 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           <p className="text-xs text-subtle">
             {t('product.source', { photo: product.source.photo })}
           </p>
+          {isDisplayable(product.image, 'product') && product.image.isExample && (
+            <p className="text-xs text-subtle">
+              {t('image.example')} · {t('image.credit', { credit: product.image.credit })}
+              {safeExternalUrl(product.image.sourceUrl) && (
+                <>
+                  {' · '}
+                  <a
+                    href={safeExternalUrl(product.image.sourceUrl)!}
+                    rel="noopener noreferrer nofollow"
+                    target="_blank"
+                    className="underline underline-offset-2 hover:text-cream"
+                  >
+                    {t('image.source')}
+                  </a>
+                </>
+              )}
+              {product.image.licenseLabel && (
+                <>
+                  {' · '}
+                  {safeExternalUrl(product.image.licenseUrl) ? (
+                    <a
+                      href={safeExternalUrl(product.image.licenseUrl)!}
+                      rel="noopener noreferrer nofollow license"
+                      target="_blank"
+                      className="underline underline-offset-2 hover:text-cream"
+                    >
+                      {t('image.license', { license: product.image.licenseLabel })}
+                    </a>
+                  ) : (
+                    t('image.license', { license: product.image.licenseLabel })
+                  )}
+                </>
+              )}
+            </p>
+          )}
         </section>
       </div>
     </article>

@@ -32,6 +32,8 @@ export const ar: Messages = {
     'لا يوجد وصف لهذا الصنف في القائمة المطبوعة. يمكنك سؤال الموظفين عن مكوّناته.',
   'image.example': 'صورة توضيحية',
   'image.credit': 'تصوير: {credit}',
+  'image.source': 'مصدر الصورة',
+  'image.license': 'الترخيص: {license}',
   'image.exampleNote': 'ليست من أطباق هذا المطعم.',
   'product.breadcrumb': 'موقعك في القائمة',
   'product.details': 'التفاصيل',

@@ -14,6 +14,7 @@ export function MenuPhoto({
   sizes = '100vw',
   eager = false,
   label = 'full',
+  labelAt = 'bottom',
 }: {
   image: MenuImage;
   className?: string;
@@ -23,6 +24,8 @@ export function MenuPhoto({
   eager?: boolean;
   /** `full`: label and credit; `tag`: a small label only (thumbnails). */
   label?: 'full' | 'tag';
+  /** Where the full label sits; use `top` when a band overlaps the photo's bottom. */
+  labelAt?: 'top' | 'bottom';
 }) {
   const { pick, t } = useI18n();
   const avif = srcSetFor(image, 'avif');
@@ -50,13 +53,16 @@ export function MenuPhoto({
             <span className="sr-only">. {t('image.exampleNote')}</span>
           </figcaption>
         ) : (
-          <figcaption className="absolute start-0 bottom-0 flex max-w-full items-stretch text-[0.6875rem] leading-tight">
-            <span className="kicker bg-brand px-2 py-1 !text-[0.6875rem] !tracking-[0.04em] text-white">
+          <figcaption
+            className={`absolute start-0 ${labelAt === 'top' ? 'top-0' : 'bottom-0'} flex max-w-full items-stretch text-[0.6875rem] leading-tight`}
+          >
+            <span className="kicker shrink-0 bg-brand px-2 py-1 !text-[0.6875rem] !tracking-[0.04em] whitespace-nowrap text-white">
               {t('image.example')}
             </span>
             <span className="truncate bg-ink/80 px-2 py-1 text-cream">
               <span className="sr-only">{t('image.exampleNote')} </span>
               {t('image.credit', { credit: image.credit })}
+              {image.licenseLabel && ` · ${image.licenseLabel}`}
             </span>
           </figcaption>
         ))}

@@ -37,6 +37,7 @@ export function GroupTiles({ groups }: { groups: GroupView[] }) {
         {isDisplayable(lead.group.image, 'group') ? (
           <MenuPhoto
             image={lead.group.image}
+            labelAt="top"
             eager
             sizes="(min-width: 1024px) 58vw, 100vw"
             className="aspect-[4/3] max-h-[56vh] w-full lg:aspect-auto lg:h-[min(52vh,520px)]"

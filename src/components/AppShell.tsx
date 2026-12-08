@@ -39,8 +39,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <header className="border-b border-line bg-ink">
-        <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
-          <div className="flex min-w-0 items-center gap-2.5">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-3 px-4 sm:px-6">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 py-1">
             <Link
               to={`/${locale}`}
               className="block shrink-0"
@@ -58,7 +58,7 @@ export function AppShell({ children }: { children: ReactNode }) {
             </Link>
           </div>
 
-          <div className="flex items-center gap-1">
+          <div className="ms-auto flex items-center gap-1">
             <Link
               to={`/${locale}?focus=search`}
               className="hidden size-11 place-items-center text-muted hover:text-cream min-[360px]:grid"

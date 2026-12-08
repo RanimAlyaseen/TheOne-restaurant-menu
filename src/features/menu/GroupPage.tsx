@@ -155,6 +155,7 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
           {isDisplayable(view.group.image, 'group') && (
             <MenuPhoto
               image={view.group.image}
+              labelAt="top"
               eager
               sizes="(min-width: 1024px) 50vw, 100vw"
               className="aspect-[16/9] w-full lg:order-2 lg:max-h-[380px]"
@@ -181,11 +182,14 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
               aria-labelledby={`${category.id}-h`}
               className="mt-10"
             >
-              <div className="flex items-baseline gap-3 border-b-2 border-cream pb-2">
+              <div className="flex flex-wrap items-baseline gap-x-3 border-b-2 border-cream pb-2">
                 <span className="index-n" aria-hidden="true">
                   {String(i + 1).padStart(2, '0')}
                 </span>
-                <h2 id={`${category.id}-h`} className="headline text-[clamp(1.75rem,7vw,2.5rem)]">
+                <h2
+                  id={`${category.id}-h`}
+                  className="headline min-w-0 text-[clamp(1.75rem,7vw,2.5rem)] break-words"
+                >
                   {pick(category.name)}
                 </h2>
                 <span className="ms-auto shrink-0 text-xs text-subtle">

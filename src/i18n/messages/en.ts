@@ -32,6 +32,8 @@ export const en: Messages = {
     'The printed menu has no description for this item. Staff can tell you what is in it.',
   'image.example': 'Illustrative photo',
   'image.credit': 'Photo: {credit}',
+  'image.source': 'Photo source',
+  'image.license': 'Licence: {license}',
   'image.exampleNote': "Not this restaurant's food.",
   'product.breadcrumb': 'You are here',
   'product.details': 'Details',

@@ -11,7 +11,10 @@
       "tr": "Masada küçük kaselerde serpme kahvaltı",
       "en": "A spread of small breakfast dishes on the table",
       "ar": "تشكيلة فطور في أطباق صغيرة على الطاولة"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "pe9dvM1rQkM",
@@ -25,7 +28,10 @@
       "tr": "Patates kızartmalı dilimlenmiş ızgara et",
       "en": "Sliced grilled steak with fries",
       "ar": "شرائح لحم مشوي مع بطاطا مقلية"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "AFX6POIAG-w",
@@ -39,7 +45,10 @@
       "tr": "Ahşap tahtada burger ve patates kızartması",
       "en": "A burger with fries on a wooden board",
       "ar": "برغر مع بطاطا مقلية على لوح خشبي"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "FK-UKNip0pE",
@@ -53,7 +62,10 @@
       "tr": "Krutonlu sezar salata",
       "en": "Caesar salad with croutons",
       "ar": "سلطة سيزر مع خبز محمص"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "hszGPnZGB3A",
@@ -67,7 +79,10 @@
       "tr": "Ahşap masada bir dilim cheesecake",
       "en": "A slice of cheesecake on a wooden table",
       "ar": "قطعة تشيز كيك على طاولة خشبية"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "_tLxpvQtrDE",
@@ -81,7 +96,10 @@
       "tr": "Kilim desenli masada ince belli bardakta çay",
       "en": "Turkish tea in a tulip glass on a kilim",
       "ar": "شاي تركي في كأس على سجادة كليم"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "Sw7dClRfLk0",
@@ -95,7 +113,10 @@
       "tr": "Masada dumanı tüten nargile",
       "en": "A hookah with smoke on a table",
       "ar": "نرجيلة يتصاعد منها الدخان على طاولة"
-    }
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
   },
   {
     "id": "dZ-HI4EuWcA",
@@ -109,6 +130,3562 @@
       "tr": "Döküm tavada biftek ve patates",
       "en": "Steak and potatoes in a cast-iron pan",
       "ar": "ستيك وبطاطا في مقلاة حديدية"
+    },
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash"
+  },
+  {
+    "id": "dish-speed-kahvalti-tabagi",
+    "file": "speed-kahvalti-tabagi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jhritz",
+    "sourceUrl": "https://www.flickr.com/photos/29818924@N00/3233918827",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3414/3233918827_9260221505_b.jpg",
+    "title": "Cafe Zola Turkish Breakfast",
+    "alt": {
+      "tr": "Speed Kahvaltı Tabağı (temsili fotoğraf)",
+      "en": "Speed Breakfast Plate (illustrative photo)",
+      "ar": "طبق الفطور السريع (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-simit-kahvalti",
+    "file": "simit-kahvalti.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "mattkrause1969",
+    "sourceUrl": "https://www.flickr.com/photos/59134591@N00/7934922336",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8037/7934922336_91c96ca5e0_b.jpg",
+    "title": "This is simit",
+    "alt": {
+      "tr": "Simit Kahvaltı (temsili fotoğraf)",
+      "en": "Simit Breakfast (illustrative photo)",
+      "ar": "فطور السميت (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-benim-kahvaltim",
+    "file": "benim-kahvaltim.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Aram Sabah",
+    "sourceUrl": "https://unsplash.com/photos/42RAqhGMZW8",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1580069491658-8220b0e8722d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "brown wooden round tray with foods",
+    "alt": {
+      "tr": "Benim Kahvaltım (temsili fotoğraf)",
+      "en": "My Breakfast (illustrative photo)",
+      "ar": "فطوري (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-koy-kahvaltisi",
+    "file": "koy-kahvaltisi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ömer Haktan Bulut",
+    "sourceUrl": "https://unsplash.com/photos/NQkB9ohmb8s",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1633040243823-6bf8d4edb0ec?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a table topped with lots of different types of food",
+    "alt": {
+      "tr": "TheOne Köy Kahvaltısı (2 kişilik) (temsili fotoğraf)",
+      "en": "TheOne Village Breakfast (for 2) (illustrative photo)",
+      "ar": "فطور القرية من ذا وان (لشخصين) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sicak-kahvalti-tabagi",
+    "file": "sicak-kahvalti-tabagi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ruyan Ayten",
+    "sourceUrl": "https://unsplash.com/photos/P_Qf5AHqLh8",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1658661521751-37eba144310a?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a table full of food",
+    "alt": {
+      "tr": "Sıcak Kahvaltı Tabağı (temsili fotoğraf)",
+      "en": "Hot Breakfast Plate (illustrative photo)",
+      "ar": "طبق الفطور الساخن (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-beyaz-peynirli-omlet",
+    "file": "beyaz-peynirli-omlet.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "David Jackmanson",
+    "sourceUrl": "https://www.flickr.com/photos/58301516@N00/54070904786",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/65535/54070904786_fe8429f651_b.jpg",
+    "title": "[food, alcohol] Omelette And Mimosa",
+    "alt": {
+      "tr": "Beyaz Peynirli Omlet (temsili fotoğraf)",
+      "en": "White Cheese Omelette (illustrative photo)",
+      "ar": "أومليت بالجبنة البيضاء (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sucuklu-kasarli-omlet",
+    "file": "sucuklu-kasarli-omlet.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "snowpea&bokchoi",
+    "sourceUrl": "https://www.flickr.com/photos/28531775@N06/4682478886",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4062/4682478886_c4caff98e9_b.jpg",
+    "title": "Tupelo Omelette with sausage hash",
+    "alt": {
+      "tr": "Sucuklu-Kaşarlı Omlet (temsili fotoğraf)",
+      "en": "Sucuk & Kashar Omelette (illustrative photo)",
+      "ar": "أومليت بالسجق وجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sebzeli-omlet",
+    "file": "sebzeli-omlet.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ken_Mayer",
+    "sourceUrl": "https://www.flickr.com/photos/14529688@N08/9742060066",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7302/9742060066_2216312d52_b.jpg",
+    "title": "Vegetable omelette",
+    "alt": {
+      "tr": "Sebzeli Omlet (temsili fotoğraf)",
+      "en": "Vegetable Omelette (illustrative photo)",
+      "ar": "أومليت بالخضار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-mantarli-omlet",
+    "file": "mantarli-omlet.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "BruceMatsunaga",
+    "sourceUrl": "https://www.flickr.com/photos/94643613@N00/23681844806",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/683/23681844806_6fd4ecd82a_b.jpg",
+    "title": "Breakfast for dinner? Eggscellent! Chicken and mushroom omelette served with broccoli. #Protein #paleo #instayum #foodphotography #healthy #Note3 #homemade #homecooking #foodporn #mushroom #eggs #fitness",
+    "alt": {
+      "tr": "Mantarlı Omlet (temsili fotoğraf)",
+      "en": "Mushroom Omelette (illustrative photo)",
+      "ar": "أومليت بالفطر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-omlet",
+    "file": "kasarli-omlet.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Rusty Clark ~ 100K Photos",
+    "sourceUrl": "https://www.flickr.com/photos/23206546@N04/21460043793",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5628/21460043793_2758125bb9_b.jpg",
+    "title": "Cheese Omelette",
+    "alt": {
+      "tr": "Kaşarlı Omlet (temsili fotoğraf)",
+      "en": "Kashar Cheese Omelette (illustrative photo)",
+      "ar": "أومليت بجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavurmali-omlet",
+    "file": "kavurmali-omlet.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "fred_v",
+    "sourceUrl": "https://www.flickr.com/photos/8514720@N04/8086803013",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8056/8086803013_bc3e385d80_b.jpg",
+    "title": "Omelette aux cèpes",
+    "alt": {
+      "tr": "Kavurmalı Omlet (temsili fotoğraf)",
+      "en": "Kavurma Omelette (illustrative photo)",
+      "ar": "أومليت بالقاورما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sucuklu-yumurta",
+    "file": "sucuklu-yumurta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Scott Eckersley",
+    "sourceUrl": "https://unsplash.com/photos/ycjuiOOFsM4",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1608039762150-b682eb589303?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "sunny side up egg on black cooking pan",
+    "alt": {
+      "tr": "Sucuklu Yumurta (temsili fotoğraf)",
+      "en": "Eggs with Sucuk (illustrative photo)",
+      "ar": "بيض بالسجق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-biberli-yumurta",
+    "file": "biberli-yumurta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Murat Ts.",
+    "sourceUrl": "https://unsplash.com/photos/ix3nciw0FsA",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1793691240569-530fdba5e74a?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Shakshuka with poached eggs, tomato sauce, and fresh herbs in a black skillet",
+    "alt": {
+      "tr": "Biberli Yumurta (temsili fotoğraf)",
+      "en": "Eggs with Peppers (illustrative photo)",
+      "ar": "بيض بالفلفل (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sahanda-yumurta",
+    "file": "sahanda-yumurta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "hartono subagio",
+    "sourceUrl": "https://unsplash.com/photos/erKGr4qNOH8",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1760192716247-382af2aa9b35?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Two fried eggs sizzling in a black pan",
+    "alt": {
+      "tr": "Sahanda Yumurta (temsili fotoğraf)",
+      "en": "Pan-Fried Eggs (illustrative photo)",
+      "ar": "بيض مقلي في المقلاة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavurmali-yumurta",
+    "file": "kavurmali-yumurta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Kai Hendry",
+    "sourceUrl": "https://www.flickr.com/photos/16105436@N00/4290634409",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4006/4290634409_a9b8bd4c9b_b.jpg",
+    "title": "Fried breakfast",
+    "alt": {
+      "tr": "Kavurmalı Yumurta (temsili fotoğraf)",
+      "en": "Eggs with Kavurma (illustrative photo)",
+      "ar": "بيض بالقاورما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sade-menemen",
+    "file": "sade-menemen.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "amirali mirhashemian",
+    "sourceUrl": "https://unsplash.com/photos/K9oKpOebg84",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1582492710145-d723e0a219f8?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "stainless steel bowl with food",
+    "alt": {
+      "tr": "Sade Menemen (temsili fotoğraf)",
+      "en": "Classic Menemen (illustrative photo)",
+      "ar": "منمن سادة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sucuklu-menemen",
+    "file": "sucuklu-menemen.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Nafsika G.",
+    "sourceUrl": "https://unsplash.com/photos/hYPzhjvTZE4",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1757972367524-5272633a75df?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Fried eggs with tomatoes and herbs in a pan",
+    "alt": {
+      "tr": "Sucuklu Menemen (temsili fotoğraf)",
+      "en": "Menemen with Sucuk (illustrative photo)",
+      "ar": "منمن بالسجق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavurmali-menemen",
+    "file": "kavurmali-menemen.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "kimia kazemi",
+    "sourceUrl": "https://unsplash.com/photos/2T4Ye8UCrCY",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1663059364204-e33b6bb49cc5?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a pizza with eggs and tomatoes",
+    "alt": {
+      "tr": "Kavurmalı Menemen (temsili fotoğraf)",
+      "en": "Menemen with Kavurma (illustrative photo)",
+      "ar": "منمن بالقاورما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-tost",
+    "file": "kasarli-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Pixzolo Photography",
+    "sourceUrl": "https://unsplash.com/photos/ZB8NK8cB4EE",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1528736235302-52922df5c122?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "bread with cheese fillings on white ceramic plate",
+    "alt": {
+      "tr": "Kaşarlı Tost (temsili fotoğraf)",
+      "en": "Kashar Cheese Toastie (illustrative photo)",
+      "ar": "توست بجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-beyaz-peynirli-domatesli-tost",
+    "file": "beyaz-peynirli-domatesli-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "David Jackmanson",
+    "sourceUrl": "https://www.flickr.com/photos/58301516@N00/52620569961",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/65535/52620569961_a267186022_b.jpg",
+    "title": "[food] [meat] Cheese On Toast, And Salad",
+    "alt": {
+      "tr": "Beyaz Peynirli-Domatesli Tost (temsili fotoğraf)",
+      "en": "White Cheese & Tomato Toastie (illustrative photo)",
+      "ar": "توست بالجبنة البيضاء والطماطم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-ayvalik-tostu",
+    "file": "ayvalik-tostu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Llio Angharad",
+    "sourceUrl": "https://unsplash.com/photos/AKxNTx-QGhw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1630330159773-4b2e6e5b8a56?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "burger with cheese and lettuce",
+    "alt": {
+      "tr": "Ayvalık Tostu (temsili fotoğraf)",
+      "en": "Ayvalık-Style Toastie (illustrative photo)",
+      "ar": "توست على طريقة أيفاليك (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-karisik-tost",
+    "file": "karisik-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Pixzolo Photography",
+    "sourceUrl": "https://unsplash.com/photos/BiWb1Y8wpZk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1528735602780-2552fd46c7af?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Two grilled corn sandwiches on a white plate with three small dipping sauces",
+    "alt": {
+      "tr": "Karışık Tost (temsili fotoğraf)",
+      "en": "Mixed Toastie (illustrative photo)",
+      "ar": "توست مشكّل (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavurmali-tost",
+    "file": "kavurmali-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jbcurio",
+    "sourceUrl": "https://www.flickr.com/photos/69131582@N00/4649875091",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4067/4649875091_16d9e943e8_b.jpg",
+    "title": "#2 Zingerman's Reuben",
+    "alt": {
+      "tr": "Kavurmalı Tost (temsili fotoğraf)",
+      "en": "Kavurma Toastie (illustrative photo)",
+      "ar": "توست بالقاورما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasar-bazlamali-tost",
+    "file": "kasar-bazlamali-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "HarshLight",
+    "sourceUrl": "https://www.flickr.com/photos/79172203@N00/6060686309",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/6185/6060686309_06d3ecf86b_b.jpg",
+    "title": "Cheese Flatbread",
+    "alt": {
+      "tr": "Kaşar Bazlamalı Tost (temsili fotoğraf)",
+      "en": "Kashar Toastie on Bazlama Bread (illustrative photo)",
+      "ar": "توست بخبز البازلاما وجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-karisik-bazlamali-tost",
+    "file": "karisik-bazlamali-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ruth and Dave",
+    "sourceUrl": "https://www.flickr.com/photos/95142644@N00/28790628225",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8797/28790628225_42da2de1ca_b.jpg",
+    "title": "Chicken calzone flatbread sandwich at Patxi's Pizza",
+    "alt": {
+      "tr": "Karışık Bazlamalı Tost (temsili fotoğraf)",
+      "en": "Mixed Toastie on Bazlama Bread (illustrative photo)",
+      "ar": "توست مشكّل بخبز البازلاما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavurma-bazlamali-tost",
+    "file": "kavurma-bazlamali-tost.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ryan Concepcion",
+    "sourceUrl": "https://unsplash.com/photos/50KffXbjIOg",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1562059390-a761a084768e?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "wrapped food with gravies",
+    "alt": {
+      "tr": "Kavurma Bazlamalı Tost (temsili fotoğraf)",
+      "en": "Kavurma Toastie on Bazlama Bread (illustrative photo)",
+      "ar": "توست بالقاورما بخبز البازلاما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-patatesli-gozleme",
+    "file": "patatesli-gozleme.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "David Jackmanson",
+    "sourceUrl": "https://www.flickr.com/photos/58301516@N00/14664653746",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2918/14664653746_205eb958a1_b.jpg",
+    "title": "$10 salami, fetta and egg gozleme at the Vic Markets, Melbourne. Cropped and 'Adrian' effect added in Pixlr Express.",
+    "alt": {
+      "tr": "Patatesli Gözleme (temsili fotoğraf)",
+      "en": "Potato Gözleme (illustrative photo)",
+      "ar": "غوزلمة بالبطاطا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-gozleme",
+    "file": "kasarli-gozleme.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "mattkrause1969",
+    "sourceUrl": "https://www.flickr.com/photos/59134591@N00/7928157532",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8038/7928157532_dc35c222d2_b.jpg",
+    "title": "Gozleme for breakfast",
+    "alt": {
+      "tr": "Kaşarlı Gözleme (temsili fotoğraf)",
+      "en": "Kashar Cheese Gözleme (illustrative photo)",
+      "ar": "غوزلمة بجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-beyaz-peynirli-gozleme",
+    "file": "beyaz-peynirli-gozleme.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Red Moon Sanctuary",
+    "sourceUrl": "https://www.flickr.com/photos/71646105@N03/44639129820",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4822/44639129820_c6cf802e3c_b.jpg",
+    "title": "Gozleme – Red Moon Sanctuary, Redmond, Western Australia",
+    "alt": {
+      "tr": "Beyaz Peynirli Gözleme (temsili fotoğraf)",
+      "en": "White Cheese Gözleme (illustrative photo)",
+      "ar": "غوزلمة بالجبنة البيضاء (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavurmali-kasarli-gozleme",
+    "file": "kavurmali-kasarli-gozleme.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Allerina & Glen MacLarty",
+    "sourceUrl": "https://www.flickr.com/photos/97451431@N00/6513806583",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7005/6513806583_b1bfd094cf_b.jpg",
+    "title": "Home made gozleme",
+    "alt": {
+      "tr": "Kavurmalı-Kaşarlı Gözleme (temsili fotoğraf)",
+      "en": "Kavurma & Kashar Gözleme (illustrative photo)",
+      "ar": "غوزلمة بالقاورما وجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-sucuklu-gozleme",
+    "file": "kasarli-sucuklu-gozleme.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "sandrokan",
+    "sourceUrl": "https://www.flickr.com/photos/32206638@N00/11568199634",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2820/11568199634_ba1139990d_b.jpg",
+    "title": "Pane naan",
+    "alt": {
+      "tr": "Kaşarlı-Sucuklu Gözleme (temsili fotoğraf)",
+      "en": "Kashar & Sucuk Gözleme (illustrative photo)",
+      "ar": "غوزلمة بجبنة القشار والسجق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cafe-de-paris",
+    "file": "cafe-de-paris.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "HarshLight",
+    "sourceUrl": "https://www.flickr.com/photos/79172203@N00/43201701292",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/1807/43201701292_5bf53d5acc_b.jpg",
+    "title": "Flame-broiled New York Strip Steak",
+    "alt": {
+      "tr": "Café De Paris (temsili fotoğraf)",
+      "en": "Café de Paris Steak (illustrative photo)",
+      "ar": "ستيك كافيه دو باريس (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-mushroom-steak",
+    "file": "mushroom-steak.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Br3nda",
+    "sourceUrl": "https://www.flickr.com/photos/36251685@N00/8511553091",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8088/8511553091_33366f756e_b.jpg",
+    "title": "mushroom steak, mashed cauliflower.",
+    "alt": {
+      "tr": "Mushroom Steak (temsili fotoğraf)",
+      "en": "Mushroom Steak (illustrative photo)",
+      "ar": "ستيك بالفطر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-izgara-bonfile",
+    "file": "izgara-bonfile.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Madie Hamilton",
+    "sourceUrl": "https://unsplash.com/photos/dZ-HI4EuWcA",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1615937657715-bc7b4b7962c1?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "fried food on black pan",
+    "alt": {
+      "tr": "Izgara Bonfile (temsili fotoğraf)",
+      "en": "Grilled Beef Tenderloin (illustrative photo)",
+      "ar": "فيليه لحم مشوي (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-dallas-steak",
+    "file": "dallas-steak.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Loija Nguyen",
+    "sourceUrl": "https://unsplash.com/photos/NYBnDWeOX2c",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1546964124-0cce460f38ef?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "cooked meat on tray",
+    "alt": {
+      "tr": "Dallas Steak (temsili fotoğraf)",
+      "en": "Dallas Steak (illustrative photo)",
+      "ar": "ستيك دالاس (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-antrikot-izgara",
+    "file": "antrikot-izgara.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Justus Menke",
+    "sourceUrl": "https://unsplash.com/photos/62XLglIrTJc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1588168333986-5078d3ae3976?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A seared steak with a pink center resting on fresh green salad leaves",
+    "alt": {
+      "tr": "Antrikot Izgara (200 gr) (temsili fotoğraf)",
+      "en": "Grilled Entrecôte (200 g) (illustrative photo)",
+      "ar": "أنتريكوت مشوي (200 غ) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-guvec-kavurma-et",
+    "file": "guvec-kavurma-et.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Natalia Gusakova",
+    "sourceUrl": "https://unsplash.com/photos/87qHNB71qZs",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1678684279246-96e6afb970f2?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a white plate topped with steak and potatoes",
+    "alt": {
+      "tr": "Güveç Kavurma (temsili fotoğraf)",
+      "en": "Beef Kavurma Casserole (illustrative photo)",
+      "ar": "قاورما لحم في الطاجن (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-house-lokum",
+    "file": "house-lokum.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "tookthescenicroute",
+    "sourceUrl": "https://www.flickr.com/photos/51035646419@N01/391648530",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/163/391648530_2cbeac975c_b.jpg",
+    "title": "New York Strip steak",
+    "alt": {
+      "tr": "TheOne Lokum (temsili fotoğraf)",
+      "en": "TheOne Lokum Steak (illustrative photo)",
+      "ar": "ستيك لوكوم من ذا وان (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-karisik-izgara",
+    "file": "karisik-izgara.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Orkun Orcan",
+    "sourceUrl": "https://unsplash.com/photos/0wTjGSeZlmk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1676300184878-02199c0d02f9?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a white plate topped with meat and french fries",
+    "alt": {
+      "tr": "Karışık Izgara (temsili fotoğraf)",
+      "en": "Mixed Grill (illustrative photo)",
+      "ar": "مشاوي مشكّلة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-house-kebap",
+    "file": "house-kebap.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "goodiesfirst",
+    "sourceUrl": "https://www.flickr.com/photos/49215102@N00/4383892208",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4053/4383892208_57e2dc2ab1_b.jpg",
+    "title": "sahara beyti kebab",
+    "alt": {
+      "tr": "TheOne Kebap (temsili fotoğraf)",
+      "en": "TheOne Kebab (illustrative photo)",
+      "ar": "كباب ذا وان (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-izgara-kofte",
+    "file": "izgara-kofte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Arne Buss",
+    "sourceUrl": "https://unsplash.com/photos/PsD8icvv8ZU",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1777199160034-565d154d41e9?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Grilled sausages with rice and sauce",
+    "alt": {
+      "tr": "Izgara Köfte (temsili fotoğraf)",
+      "en": "Grilled Meatballs (illustrative photo)",
+      "ar": "كفتة مشوية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-kofte",
+    "file": "kasarli-kofte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "oonhs",
+    "sourceUrl": "https://www.flickr.com/photos/51903019@N05/14966060142",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3836/14966060142_0767bc9500_b.jpg",
+    "title": "Taco Meatballs with Stuffed Cheddar",
+    "alt": {
+      "tr": "Kaşarlı Köfte (temsili fotoğraf)",
+      "en": "Meatballs with Kashar Cheese (illustrative photo)",
+      "ar": "كفتة بجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sac-tava",
+    "file": "sac-tava.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "rovingI",
+    "sourceUrl": "https://www.flickr.com/photos/70522326@N00/1623037257",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2060/1623037257_820367233a_b.jpg",
+    "title": "Garlic Mushroom with chorizo and peppers",
+    "alt": {
+      "tr": "Sac Tava (temsili fotoğraf)",
+      "en": "Sac Tava (Sizzling Beef Pan) (illustrative photo)",
+      "ar": "صاج تافا (لحم على الصاج) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-celtik-kebabi",
+    "file": "celtik-kebabi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Russ TAH",
+    "sourceUrl": "https://www.flickr.com/photos/182829372@N05/48350652871",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/65535/48350652871_34657df9e6_b.jpg",
+    "title": "Persian Kebabs and Rice",
+    "alt": {
+      "tr": "Çeltik Kebabı (temsili fotoğraf)",
+      "en": "Çeltik Kebab (illustrative photo)",
+      "ar": "كباب تشلتيك (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-bonfile-sarma",
+    "file": "bonfile-sarma.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "eekim",
+    "sourceUrl": "https://www.flickr.com/photos/63669472@N00/4537652338",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2752/4537652338_499a240c84_b.jpg",
+    "title": "Beef Roulade Berliner-Style",
+    "alt": {
+      "tr": "Bonfile Sarma (temsili fotoğraf)",
+      "en": "Stuffed Beef Tenderloin Roll (illustrative photo)",
+      "ar": "لفائف فيليه اللحم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-krema-mantar-soslu-tavuk",
+    "file": "krema-mantar-soslu-tavuk.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Swetha B Chandran",
+    "sourceUrl": "https://wordpress.org/photos/photo/7056ab8b8f/",
+    "license": "cc0",
+    "licenseLabel": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "wordpress",
+    "originalUrl": "https://pd.w.org/2026/09/7056ab8b8fab53695.65275556-2048x1536.jpeg",
+    "title": "Forest chicken – a pan seared chicken served with a creamy mushroom sauce, accompanied by sautéed spinach, red onions, and sliced potatoes.",
+    "alt": {
+      "tr": "Krema Mantar Soslu Tavuk (temsili fotoğraf)",
+      "en": "Chicken in Creamy Mushroom Sauce (illustrative photo)",
+      "ar": "دجاج بصلصة الفطر والكريمة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kori-soslu-tavuk",
+    "file": "kori-soslu-tavuk.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Dr Muhammad Amer",
+    "sourceUrl": "https://unsplash.com/photos/hEMOwugpjJk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1603496987351-f84a3ba5ec85?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "brown and green food on gray tray",
+    "alt": {
+      "tr": "Köri Soslu Tavuk (temsili fotoğraf)",
+      "en": "Curry Chicken (illustrative photo)",
+      "ar": "دجاج بصلصة الكاري (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-barbeku-soslu-tavuk",
+    "file": "barbeku-soslu-tavuk.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Chad Montano",
+    "sourceUrl": "https://unsplash.com/photos/gE28aTnlqJA",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1567620832903-9fc6debc209f?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Buffalo chicken wings with green onions and a side of ranch dressing",
+    "alt": {
+      "tr": "Barbekü Soslu Tavuk (temsili fotoğraf)",
+      "en": "Barbecue Chicken (illustrative photo)",
+      "ar": "دجاج بصلصة الباربكيو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-soya-soslu-tavuk",
+    "file": "soya-soslu-tavuk.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Dennis Wong",
+    "sourceUrl": "https://www.flickr.com/photos/97247234@N00/3547603486",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3659/3547603486_6d74ef324d_b.jpg",
+    "title": "Marinated Chicken, Soy Sauce Chicken (豉油雞)",
+    "alt": {
+      "tr": "Soya Soslu Tavuk (temsili fotoğraf)",
+      "en": "Soy Sauce Chicken (illustrative photo)",
+      "ar": "دجاج بصلصة الصويا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-chicken-meksika",
+    "file": "chicken-meksika.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "y6y6y6",
+    "sourceUrl": "https://www.flickr.com/photos/10951712@N08/3834822790",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2428/3834822790_be0df228a3_b.jpg",
+    "title": "Super Cocina",
+    "alt": {
+      "tr": "Chicken Meksika (temsili fotoğraf)",
+      "en": "Mexican-Style Chicken (illustrative photo)",
+      "ar": "دجاج على الطريقة المكسيكية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pilic-schnitzel",
+    "file": "pilic-schnitzel.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jeffreyw",
+    "sourceUrl": "https://www.flickr.com/photos/7927684@N03/12915607034",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7293/12915607034_e9f680bbca_b.jpg",
+    "title": "Mmm... chicken schnitzel",
+    "alt": {
+      "tr": "Piliç Schnitzel (temsili fotoğraf)",
+      "en": "Chicken Schnitzel (illustrative photo)",
+      "ar": "شنيتزل دجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pesto-soslu-tavuk",
+    "file": "pesto-soslu-tavuk.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jules:stonesoup",
+    "sourceUrl": "https://www.flickr.com/photos/58367355@N00/8656390017",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8099/8656390017_0cbc35b448_b.jpg",
+    "title": "pesto chicken with zucchini_",
+    "alt": {
+      "tr": "Pesto Soslu Tavuk (temsili fotoğraf)",
+      "en": "Pesto Chicken (illustrative photo)",
+      "ar": "دجاج بصلصة البيستو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pilic-but-kulbasti",
+    "file": "pilic-but-kulbasti.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Husien Bisky",
+    "sourceUrl": "https://unsplash.com/photos/Xfq9nVqVl7Y",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1777891258069-454e66f8bedc?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Grilled chicken with vegetables and flatbread on a plate",
+    "alt": {
+      "tr": "Piliç But Külbastı (temsili fotoğraf)",
+      "en": "Grilled Flattened Chicken Thigh (illustrative photo)",
+      "ar": "فخذ دجاج كولباستي مشوي (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-gogus-kulbasti",
+    "file": "gogus-kulbasti.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Elena Leya",
+    "sourceUrl": "https://unsplash.com/photos/DBVIb_rWUKw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1670398564097-0762e1b30b3a?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Sliced chicken breast with green peas and chopped pickles on a dark plate",
+    "alt": {
+      "tr": "Göğüs Külbastı (temsili fotoğraf)",
+      "en": "Grilled Flattened Chicken Breast (illustrative photo)",
+      "ar": "صدر دجاج كولباستي مشوي (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-guvec-kavurma-tavuk",
+    "file": "guvec-kavurma-tavuk.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "EBKauai",
+    "sourceUrl": "https://www.flickr.com/photos/13470115@N08/5380253196",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5044/5380253196_abb713df8e_b.jpg",
+    "title": "Solar cooked pineapple teriyaki chicken",
+    "alt": {
+      "tr": "Güveç Kavurma (Tavuk) (temsili fotoğraf)",
+      "en": "Chicken Kavurma Casserole (illustrative photo)",
+      "ar": "قاورما دجاج في الطاجن (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-spagetti-bolognese",
+    "file": "spagetti-bolognese.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "elsie.hui",
+    "sourceUrl": "https://www.flickr.com/photos/91188380@N05/15401247156",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2946/15401247156_5827abf804_b.jpg",
+    "title": "Giorgio's Trattoria - Spaghetti Bolognese",
+    "alt": {
+      "tr": "Spagetti Bolognese (temsili fotoğraf)",
+      "en": "Spaghetti Bolognese (illustrative photo)",
+      "ar": "سباغيتي بولونيز (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-spagetti-napolitan",
+    "file": "spagetti-napolitan.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jeffreyw",
+    "sourceUrl": "https://www.flickr.com/photos/7927684@N03/14620878743",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2928/14620878743_0fdc15bd46_b.jpg",
+    "title": "Mmm... sauteed cherry tomatoes on angel hair pasta",
+    "alt": {
+      "tr": "Spagetti Napolitan (temsili fotoğraf)",
+      "en": "Spaghetti Napoletana (illustrative photo)",
+      "ar": "سباغيتي نابوليتان (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-penne-arrabiata",
+    "file": "penne-arrabiata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ben Lei",
+    "sourceUrl": "https://unsplash.com/photos/flFd8L7_B3g",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1621996346565-e3dbc646d9a9?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Penne pasta with meat sauce and grated cheese in a white bowl",
+    "alt": {
+      "tr": "Penne Arrabiata (temsili fotoğraf)",
+      "en": "Penne Arrabbiata (illustrative photo)",
+      "ar": "بيني أرابياتا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-fettucine-alfredo",
+    "file": "fettucine-alfredo.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "veritatem",
+    "sourceUrl": "https://www.flickr.com/photos/66722164@N00/54007917329",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/65535/54007917329_a21d5c0e4a_b.jpg",
+    "title": "Chile crisp fettuccine Alfredo with spinach",
+    "alt": {
+      "tr": "Fettucine Alfredo (temsili fotoğraf)",
+      "en": "Fettuccine Alfredo (illustrative photo)",
+      "ar": "فيتوتشيني ألفريدو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-tortellini",
+    "file": "tortellini.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jeffreyw",
+    "sourceUrl": "https://www.flickr.com/photos/7927684@N03/4651670644",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4010/4651670644_b23aba0f2b_b.jpg",
+    "title": "tortellini salad",
+    "alt": {
+      "tr": "Tortellini (temsili fotoğraf)",
+      "en": "Tortellini (illustrative photo)",
+      "ar": "تورتيليني (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-penne-chicken-pesto",
+    "file": "penne-chicken-pesto.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Geoff Peters 604",
+    "sourceUrl": "https://www.flickr.com/photos/54359128@N00/5001375458",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4131/5001375458_9fc2c5c577_b.jpg",
+    "title": "Smoked Chicken Pesto Penne",
+    "alt": {
+      "tr": "Penne Chicken Pesto (temsili fotoğraf)",
+      "en": "Penne Chicken Pesto (illustrative photo)",
+      "ar": "بيني بالدجاج والبيستو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-penne-beef-arrabiata",
+    "file": "penne-beef-arrabiata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Brelyn Bashrum",
+    "sourceUrl": "https://unsplash.com/photos/DiA_t7Fz7lw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1776810250123-119d15036790?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Penne pasta with tomato sauce and herbs on a plate",
+    "alt": {
+      "tr": "Penne Beef Arrabiata (temsili fotoğraf)",
+      "en": "Penne Beef Arrabbiata (illustrative photo)",
+      "ar": "بيني أرابياتا باللحم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-klasik-manti",
+    "file": "klasik-manti.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "thebittenword.com",
+    "sourceUrl": "https://www.flickr.com/photos/22198928@N00/2240168020",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2375/2240168020_a59fb8331b_b.jpg",
+    "title": "",
+    "alt": {
+      "tr": "Klasik Mantı (temsili fotoğraf)",
+      "en": "Classic Mantı (Turkish Dumplings) (illustrative photo)",
+      "ar": "مانتي كلاسيكي (زلابية تركية) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-citir-manti",
+    "file": "citir-manti.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "ravimadhuscooking",
+    "sourceUrl": "https://www.flickr.com/photos/153337965@N04/34805357562",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4248/34805357562_4fa18f02d3_b.jpg",
+    "title": "Dahi Pakori",
+    "alt": {
+      "tr": "Çıtır Mantı (temsili fotoğraf)",
+      "en": "Crispy Mantı (illustrative photo)",
+      "ar": "مانتي مقرمش (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-tavuklu-noodle",
+    "file": "tavuklu-noodle.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Hanxiao Xu",
+    "sourceUrl": "https://unsplash.com/photos/hJKJQrsNHGQ",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1607328874071-45a9cd600644?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "pasta dish on black plate",
+    "alt": {
+      "tr": "Tavuklu Noodle (temsili fotoğraf)",
+      "en": "Chicken Noodles (illustrative photo)",
+      "ar": "نودلز بالدجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-dana-etli-noodle",
+    "file": "dana-etli-noodle.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Focused on You",
+    "sourceUrl": "https://unsplash.com/photos/grDcbeK2MRY",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1634864572865-1cf8ff8bd23d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a plate of noodles with broccoli and other vegetables",
+    "alt": {
+      "tr": "Dana Etli Noodle (temsili fotoğraf)",
+      "en": "Beef Noodles (illustrative photo)",
+      "ar": "نودلز باللحم البقري (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sebzeli-noodle",
+    "file": "sebzeli-noodle.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ryan Kwok",
+    "sourceUrl": "https://unsplash.com/photos/H6iSwrAOMG0",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1564834724105-918b73d1b9e0?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "bowl of cooked food",
+    "alt": {
+      "tr": "Sebzeli Noodle (temsili fotoğraf)",
+      "en": "Vegetable Noodles (illustrative photo)",
+      "ar": "نودلز بالخضار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-margarita",
+    "file": "pizza-margarita.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Aurélien Lemasson-Théobald",
+    "sourceUrl": "https://unsplash.com/photos/x00CzBt4Dfk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1574071318508-1cdbab80d002?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "round cooked pizza",
+    "alt": {
+      "tr": "Margarita (temsili fotoğraf)",
+      "en": "Margherita (illustrative photo)",
+      "ar": "مارغريتا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-jamaica",
+    "file": "pizza-jamaica.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "hile",
+    "sourceUrl": "https://www.flickr.com/photos/44122310@N00/30241466106",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8134/30241466106_d23d624c15_b.jpg",
+    "title": "WP_20161011_19_07_22_Rich",
+    "alt": {
+      "tr": "Jamaica (temsili fotoğraf)",
+      "en": "Jamaica (illustrative photo)",
+      "ar": "جامايكا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-tuna",
+    "file": "pizza-tuna.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Geoff Peters 604",
+    "sourceUrl": "https://www.flickr.com/photos/54359128@N00/3332911814",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3624/3332911814_3cc0c7cb2b_b.jpg",
+    "title": "Japanese tuna pizza",
+    "alt": {
+      "tr": "Tuna (temsili fotoğraf)",
+      "en": "Tuna (illustrative photo)",
+      "ar": "تونة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-texas-bbq",
+    "file": "pizza-texas-bbq.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Gudlyf",
+    "sourceUrl": "https://www.flickr.com/photos/80093862@N00/3647617987",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2455/3647617987_623f392928_b.jpg",
+    "title": "Grilled gluten-free BBQ chicken pizza",
+    "alt": {
+      "tr": "Texas BBQ (temsili fotoğraf)",
+      "en": "Texas BBQ (illustrative photo)",
+      "ar": "تكساس باربكيو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-mega-mix",
+    "file": "pizza-mega-mix.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "joncutrer",
+    "sourceUrl": "https://www.flickr.com/photos/47121680@N00/28582258724",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8221/28582258724_78a7936690_b.jpg",
+    "title": "Pesto Tossed Supreme Pizza Mmmm!",
+    "alt": {
+      "tr": "Mega Mix (temsili fotoğraf)",
+      "en": "Mega Mix (illustrative photo)",
+      "ar": "ميغا ميكس (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-vegeterian",
+    "file": "pizza-vegeterian.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Chad Montano",
+    "sourceUrl": "https://unsplash.com/photos/MqT0asuoIcU",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "pizza on chopping board",
+    "alt": {
+      "tr": "Vegeterian (temsili fotoğraf)",
+      "en": "Vegetarian (illustrative photo)",
+      "ar": "نباتية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-acapulco",
+    "file": "pizza-acapulco.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "T.Tseng",
+    "sourceUrl": "https://www.flickr.com/photos/68147320@N02/31613259232",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/703/31613259232_b92f3a76f8_b.jpg",
+    "title": "Axl Rosenburg: Tomato, double garlic, mozzarella, mushroom, spicy sopressata, jalapeno",
+    "alt": {
+      "tr": "Acapulco (temsili fotoğraf)",
+      "en": "Acapulco (illustrative photo)",
+      "ar": "أكابولكو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-tex-mex",
+    "file": "pizza-tex-mex.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ruth and Dave",
+    "sourceUrl": "https://www.flickr.com/photos/95142644@N00/380695998",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/154/380695998_3cd77fc392_b.jpg",
+    "title": "Mexican pizza",
+    "alt": {
+      "tr": "Tex Mex (temsili fotoğraf)",
+      "en": "Tex-Mex (illustrative photo)",
+      "ar": "تكس مكس (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pizza-meksikana",
+    "file": "pizza-meksikana.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "thelesleyshow",
+    "sourceUrl": "https://www.flickr.com/photos/35925030@N05/6762627263",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7009/6762627263_7c13fc7bce_b.jpg",
+    "title": "Mexican Pizza with Chicken",
+    "alt": {
+      "tr": "Meksikana (temsili fotoğraf)",
+      "en": "Mexicana (illustrative photo)",
+      "ar": "مكسيكانا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-pide",
+    "file": "kasarli-pide.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Yoav Aziz",
+    "sourceUrl": "https://unsplash.com/photos/sdNsEee-64Y",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1628281161295-269ade51d28d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "sliced pizza on brown wooden round plate",
+    "alt": {
+      "tr": "Kaşarlı Pide (temsili fotoğraf)",
+      "en": "Kashar Cheese Pide (illustrative photo)",
+      "ar": "بيده بجبنة القشار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-sucuklu-pide",
+    "file": "kasarli-sucuklu-pide.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Ryan Snyder",
+    "sourceUrl": "https://www.flickr.com/photos/47592968@N00/14285595564",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5154/14285595564_73a4462b65_b.jpg",
+    "title": "Hocapasa Pidecisi, Sucuklu Pide",
+    "alt": {
+      "tr": "Kaşarlı-Sucuklu Pide (temsili fotoğraf)",
+      "en": "Kashar & Sucuk Pide (illustrative photo)",
+      "ar": "بيده بجبنة القشار والسجق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kasarli-kavurmali-pide",
+    "file": "kasarli-kavurmali-pide.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jorge.cancela",
+    "sourceUrl": "https://www.flickr.com/photos/49714642@N08/6907064322",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5323/6907064322_d83bb7d26e_b.jpg",
+    "title": "Turkish pide",
+    "alt": {
+      "tr": "Kaşarlı-Kavurmalı Pide (temsili fotoğraf)",
+      "en": "Kashar & Kavurma Pide (illustrative photo)",
+      "ar": "بيده بجبنة القشار والقاورما (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kiymali-pide",
+    "file": "kiymali-pide.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "mahsa shamshiri fard",
+    "sourceUrl": "https://unsplash.com/photos/xlHOUotnpTc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1653982960203-c8361d7bed96?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a white plate topped with a meat filled pastry next to bowls of salad and fries",
+    "alt": {
+      "tr": "Kıymalı Pide (temsili fotoğraf)",
+      "en": "Minced Beef Pide (illustrative photo)",
+      "ar": "بيده باللحم المفروم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-gunun-corbasi",
+    "file": "gunun-corbasi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "bobjudge",
+    "sourceUrl": "https://www.flickr.com/photos/8286199@N08/3210281474",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3444/3210281474_f3950cb1c0_b.jpg",
+    "title": "Red Lentil Soup - Creamy",
+    "alt": {
+      "tr": "Günün Çorbası (temsili fotoğraf)",
+      "en": "Soup of the Day (illustrative photo)",
+      "ar": "شوربة اليوم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-mozzarella-stick",
+    "file": "mozzarella-stick.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Shoeib Abolhassani",
+    "sourceUrl": "https://unsplash.com/photos/pTwN-C1w1Vc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1778449665117-2c607bbc7415?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Several breaded mozzarella sticks with melted cheese",
+    "alt": {
+      "tr": "Mozzarella Stick (6 adet) (temsili fotoğraf)",
+      "en": "Mozzarella Sticks (6 pcs) (illustrative photo)",
+      "ar": "أصابع موزاريلا (6 قطع) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sogan-halkasi",
+    "file": "sogan-halkasi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Farhad Ibrahimzade",
+    "sourceUrl": "https://unsplash.com/photos/HU_ubYnwElc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1625938146369-adc83368bda7?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "fried food on black textile",
+    "alt": {
+      "tr": "Soğan Halkası (6 adet) (temsili fotoğraf)",
+      "en": "Onion Rings (6 pcs) (illustrative photo)",
+      "ar": "حلقات البصل (6 قطع) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nugget",
+    "file": "nugget.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "yoppy",
+    "sourceUrl": "https://www.flickr.com/photos/44124362019@N01/639108699",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/1309/639108699_e01d28bb1a_b.jpg",
+    "title": "chicken nuggets of KFC",
+    "alt": {
+      "tr": "Nugget (12 adet) (temsili fotoğraf)",
+      "en": "Chicken Nuggets (12 pcs) (illustrative photo)",
+      "ar": "ناغتس دجاج (12 قطعة) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-parmak-patates",
+    "file": "parmak-patates.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Richard Allaway",
+    "sourceUrl": "https://www.flickr.com/photos/16287002@N00/7433812616",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7134/7433812616_b79ba18585_b.jpg",
+    "title": "Chips / French Fries / Frites / Pommes / Sglodion / Patatas Fritas",
+    "alt": {
+      "tr": "Parmak Patates (temsili fotoğraf)",
+      "en": "French Fries (illustrative photo)",
+      "ar": "بطاطا مقلية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-elma-dilim-patates",
+    "file": "elma-dilim-patates.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Rooey202",
+    "sourceUrl": "https://www.flickr.com/photos/50284194@N00/5706897999",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3202/5706897999_d341c9ee02_b.jpg",
+    "title": "Roasted Potato Wedges with Shallots and Rosemary",
+    "alt": {
+      "tr": "Elma Dilim Patates (Wedges) (temsili fotoğraf)",
+      "en": "Potato Wedges (illustrative photo)",
+      "ar": "بطاطا ودجز (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sigara-boregi",
+    "file": "sigara-boregi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Diego Arenas de Rodrigo",
+    "sourceUrl": "https://unsplash.com/photos/Yy5wn2jnjMw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": null,
+    "title": "Onion rings and snacks with dips",
+    "alt": {
+      "tr": "Sigara Böreği (6 adet) (temsili fotoğraf)",
+      "en": "Cheese Rolls (6 pcs) (illustrative photo)",
+      "ar": "سيغارة بوريك بالجبنة (6 قطع) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cajun-chicken-basket",
+    "file": "cajun-chicken-basket.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "rawpixel",
+    "sourceUrl": "https://www.rawpixel.com/image/3304350/free-photo-image-fried-chicken-fast-food-wings",
+    "license": "cc0",
+    "licenseLabel": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "rawpixel",
+    "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvdXB3azYxNjU5OTgzLXdpa2ltZWRpYS1pbWFnZS1rb3dyZzA5YS5qcGc.jpg",
+    "title": "Baskets American Southern deep-fried chicken",
+    "alt": {
+      "tr": "Cajun Chicken Basket (temsili fotoğraf)",
+      "en": "Cajun Chicken Basket (illustrative photo)",
+      "ar": "سلة دجاج كاجن (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-karisik-atistirma-sepeti",
+    "file": "karisik-atistirma-sepeti.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Paras Kapoor",
+    "sourceUrl": "https://unsplash.com/photos/SQ1vUOxSIZc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1623653387945-2fd25214f8fc?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "fried food on brown wooden tray",
+    "alt": {
+      "tr": "Karışık Atıştırma Sepeti (temsili fotoğraf)",
+      "en": "Mixed Snack Basket (illustrative photo)",
+      "ar": "سلة مقبلات مشكّلة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-hamburger",
+    "file": "hamburger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Stanley Kustamin",
+    "sourceUrl": "https://unsplash.com/photos/egC8A3EWFms",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1757834787931-ddd70f3379a5?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A juicy cheeseburger with lettuce and tomato",
+    "alt": {
+      "tr": "Hamburger (temsili fotoğraf)",
+      "en": "Hamburger (illustrative photo)",
+      "ar": "هامبرغر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cheese-burger",
+    "file": "cheese-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Eiliv Aceron",
+    "sourceUrl": "https://unsplash.com/photos/pu6b4yIlQF4",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1607013251379-e6eecfffe234?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A double cheeseburger with pickles on a dark surface",
+    "alt": {
+      "tr": "Cheese Burger (temsili fotoğraf)",
+      "en": "Cheeseburger (illustrative photo)",
+      "ar": "تشيز برغر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-steak-burger",
+    "file": "steak-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Diego Arenas de Rodrigo",
+    "sourceUrl": "https://unsplash.com/photos/AFX6POIAG-w",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1767065703793-7012f5fced19?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Juicy burger with lettuce, tomato, and fries",
+    "alt": {
+      "tr": "Steak Burger (temsili fotoğraf)",
+      "en": "Steak Burger (illustrative photo)",
+      "ar": "ستيك برغر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-gurme-burger",
+    "file": "gurme-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "David Foodphototasty",
+    "sourceUrl": "https://unsplash.com/photos/E94j3rMcxlw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1586190848861-99aa4a171e90?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "burger with lettuce and tomato",
+    "alt": {
+      "tr": "Gurme Burger (temsili fotoğraf)",
+      "en": "Gourmet Burger (illustrative photo)",
+      "ar": "برغر غورميه (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-chicken-burger",
+    "file": "chicken-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "mdid",
+    "sourceUrl": "https://www.flickr.com/photos/58246614@N00/5848169999",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3355/5848169999_e25129134a_b.jpg",
+    "title": "Chicken Burger",
+    "alt": {
+      "tr": "Chicken Burger (temsili fotoğraf)",
+      "en": "Chicken Burger (illustrative photo)",
+      "ar": "برغر دجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-double-burger",
+    "file": "double-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "amirali mirhashemian",
+    "sourceUrl": "https://unsplash.com/photos/sc5sTPMrVfk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "burger with lettuce and tomatoes",
+    "alt": {
+      "tr": "Double Burger (temsili fotoğraf)",
+      "en": "Double Burger (illustrative photo)",
+      "ar": "دبل برغر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sucuk-burger",
+    "file": "sucuk-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Love Pork",
+    "sourceUrl": "https://www.flickr.com/photos/144118787@N03/32113273632",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/583/32113273632_3e0d77c5f3_b.jpg",
+    "title": "Sausage Burger with Homemade Slaw",
+    "alt": {
+      "tr": "Sucuk Burger (temsili fotoğraf)",
+      "en": "Sucuk Burger (illustrative photo)",
+      "ar": "برغر السجق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-mushroom-burger",
+    "file": "mushroom-burger.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jeffreyw",
+    "sourceUrl": "https://www.flickr.com/photos/7927684@N03/6869257214",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7114/6869257214_a72b2501ce_b.jpg",
+    "title": "Mmm... mushroom burger",
+    "alt": {
+      "tr": "Mushroom Burger (temsili fotoğraf)",
+      "en": "Mushroom Burger (illustrative photo)",
+      "ar": "برغر بالفطر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-tunna-sandwich",
+    "file": "tunna-sandwich.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "RatRanch",
+    "sourceUrl": "https://www.flickr.com/photos/31696772@N00/87453530",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/37/87453530_0ca2f44592_b.jpg",
+    "title": "Tuna Sandwich",
+    "alt": {
+      "tr": "Tunna Sandwich (temsili fotoğraf)",
+      "en": "Tuna Sandwich (illustrative photo)",
+      "ar": "سندويش تونة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-ton-balikli-sandwich",
+    "file": "ton-balikli-sandwich.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Schlüsselbein2007",
+    "sourceUrl": "https://www.flickr.com/photos/23860276@N05/2729538920",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3236/2729538920_357024de32_b.jpg",
+    "title": "Thunfisch",
+    "alt": {
+      "tr": "Ton Balıklı Sandwich (temsili fotoğraf)",
+      "en": "Tuna & Caper Sandwich (illustrative photo)",
+      "ar": "سندويش تونة بالقبار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-tavuklu-panini",
+    "file": "tavuklu-panini.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Shuvro Mojumder",
+    "sourceUrl": "https://unsplash.com/photos/nU8e2R6RaI0",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1709689156424-16fe0e05b47b?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a grilled sandwich on a plate with a bowl of dipping sauce",
+    "alt": {
+      "tr": "Tavuklu Panini (temsili fotoğraf)",
+      "en": "Chicken Panini (illustrative photo)",
+      "ar": "بانيني دجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-etli-panini",
+    "file": "etli-panini.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jeffreyw",
+    "sourceUrl": "https://www.flickr.com/photos/7927684@N03/4474431362",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2783/4474431362_c088e609bf_b.jpg",
+    "title": "drizzle some olive oil, mop it up with the bread",
+    "alt": {
+      "tr": "Etli Panini (temsili fotoğraf)",
+      "en": "Beef Panini (illustrative photo)",
+      "ar": "بانيني لحم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kofte-panini",
+    "file": "kofte-panini.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Key West Wedding Photography",
+    "sourceUrl": "https://www.flickr.com/photos/58003213@N00/51360856135",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/65535/51360856135_afcc26fb27_b.jpg",
+    "title": "Meatball Sandwiches",
+    "alt": {
+      "tr": "Köfte Panini (temsili fotoğraf)",
+      "en": "Meatball Panini (illustrative photo)",
+      "ar": "بانيني كفتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-soguk-sandwich",
+    "file": "soguk-sandwich.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Mae Mu",
+    "sourceUrl": "https://unsplash.com/photos/IZ0LRt1khgM",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1553909489-cd47e0907980?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "sandwich on white surface",
+    "alt": {
+      "tr": "Soğuk Sandviç (temsili fotoğraf)",
+      "en": "Cold Sandwich (illustrative photo)",
+      "ar": "سندويش بارد (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-wrap-etli",
+    "file": "wrap-etli.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Max Griss",
+    "sourceUrl": "https://unsplash.com/photos/Spp1G283dow",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1626700051175-6818013e1d4f?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "white and brown food on white ceramic plate",
+    "alt": {
+      "tr": "Wrap Etli (temsili fotoğraf)",
+      "en": "Beef Wrap (illustrative photo)",
+      "ar": "راب لحم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-wrap-tavuklu",
+    "file": "wrap-tavuklu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Leanna Myers",
+    "sourceUrl": "https://unsplash.com/photos/0Pr5YeRW3Z4",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1666819615040-eff5e52c778a?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a plate of food",
+    "alt": {
+      "tr": "Wrap Tavuklu (temsili fotoğraf)",
+      "en": "Chicken Wrap (illustrative photo)",
+      "ar": "راب دجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-wrap-kofte",
+    "file": "wrap-kofte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Yosia Cahyana",
+    "sourceUrl": "https://unsplash.com/photos/UmnvfuGPIuE",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1778168199427-4e839943d20f?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Three meat and lettuce wraps stacked on a table",
+    "alt": {
+      "tr": "Wrap Köfte (temsili fotoğraf)",
+      "en": "Meatball Wrap (illustrative photo)",
+      "ar": "راب كفتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-quesadilla-etli",
+    "file": "quesadilla-etli.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Lottie Griffiths",
+    "sourceUrl": "https://unsplash.com/photos/pvTgyioFSTY",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1618040996337-56904b7850b9?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "sliced pizza on brown wooden table",
+    "alt": {
+      "tr": "Quesadilla Etli (temsili fotoğraf)",
+      "en": "Beef Quesadilla (illustrative photo)",
+      "ar": "كيساديا لحم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-quesadilla-tavuklu",
+    "file": "quesadilla-tavuklu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Abdullah Guc",
+    "sourceUrl": "https://unsplash.com/photos/NTZpME8URX8",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1719957770167-bb66133ba808?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A quesadilla cut in half on a red and white checkered paper",
+    "alt": {
+      "tr": "Quesadilla Tavuklu (temsili fotoğraf)",
+      "en": "Chicken Quesadilla (illustrative photo)",
+      "ar": "كيساديا دجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-fajita-etli",
+    "file": "fajita-etli.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "doo",
+    "sourceUrl": "https://unsplash.com/photos/oOycVoXILX0",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1636552550485-d18a8ca38daf?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a plate of meat and vegetables on a table",
+    "alt": {
+      "tr": "Fajita Etli (temsili fotoğraf)",
+      "en": "Beef Fajita (illustrative photo)",
+      "ar": "فاهيتا لحم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-fajita-tavuklu",
+    "file": "fajita-tavuklu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Hybrid Storytellers",
+    "sourceUrl": "https://unsplash.com/photos/820MBdkIVbA",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1666025954339-97a97468de17?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a bowl of food",
+    "alt": {
+      "tr": "Fajita Tavuklu (temsili fotoğraf)",
+      "en": "Chicken Fajita (illustrative photo)",
+      "ar": "فاهيتا دجاج (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-akdeniz-salatasi",
+    "file": "akdeniz-salatasi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Yoav Aziz",
+    "sourceUrl": "https://unsplash.com/photos/AiHJiRCwB3w",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1547496502-affa22d38842?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "vegetable salad in gray bowl",
+    "alt": {
+      "tr": "Akdeniz Salatası (temsili fotoğraf)",
+      "en": "Mediterranean Salad (illustrative photo)",
+      "ar": "سلطة متوسطية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-izgara-tavuklu-salata",
+    "file": "izgara-tavuklu-salata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "@joefoodie",
+    "sourceUrl": "https://www.flickr.com/photos/98178986@N00/4228866143",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4056/4228866143_90839eefbc_b.jpg",
+    "title": "Grilled chicken salad",
+    "alt": {
+      "tr": "Izgara Tavuklu Salata (temsili fotoğraf)",
+      "en": "Grilled Chicken Salad (illustrative photo)",
+      "ar": "سلطة الدجاج المشوي (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-sezar-salata",
+    "file": "sezar-salata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Chris Tweten",
+    "sourceUrl": "https://unsplash.com/photos/FK-UKNip0pE",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1550304943-4f24f54ddde9?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "closed photography of vegetable salad with croutons in plate",
+    "alt": {
+      "tr": "Sezar Salata (temsili fotoğraf)",
+      "en": "Caesar Salad (illustrative photo)",
+      "ar": "سلطة سيزر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-acili-biftek-salata",
+    "file": "acili-biftek-salata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "promoterest",
+    "sourceUrl": "https://www.flickr.com/photos/87537074@N03/8014600495",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8456/8014600495_a61a599709_b.jpg",
+    "title": "Nachos นาโช่ส์ราดซอสครีมชีสและชีส [Wholly Cow]",
+    "alt": {
+      "tr": "Acılı Biftek Salata (temsili fotoğraf)",
+      "en": "Spicy Steak Salad (illustrative photo)",
+      "ar": "سلطة الستيك الحار (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-bahce-salata",
+    "file": "bahce-salata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Tania Melnyczuk",
+    "sourceUrl": "https://unsplash.com/photos/xeTv9N2FjXA",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1607532941433-304659e8198a?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "vegetable salad on white ceramic plate",
+    "alt": {
+      "tr": "Bahçe Salata (temsili fotoğraf)",
+      "en": "Garden Salad (illustrative photo)",
+      "ar": "سلطة الحديقة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-hellim-salata",
+    "file": "hellim-salata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jules:stonesoup",
+    "sourceUrl": "https://www.flickr.com/photos/58367355@N00/14038647122",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2916/14038647122_ce20516825_b.jpg",
+    "title": "halloumi salad",
+    "alt": {
+      "tr": "Hellim Salata (temsili fotoğraf)",
+      "en": "Halloumi Salad (illustrative photo)",
+      "ar": "سلطة الحلوم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-ton-balikli-salata",
+    "file": "ton-balikli-salata.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "SodanieChea",
+    "sourceUrl": "https://www.flickr.com/photos/41942551@N02/8028465782",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8309/8028465782_028ef63308_b.jpg",
+    "title": "Day 242: Tuna Salad",
+    "alt": {
+      "tr": "Ton Balıklı Salata (temsili fotoğraf)",
+      "en": "Tuna Salad (illustrative photo)",
+      "ar": "سلطة التونة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-trilece",
+    "file": "trilece.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "rawpixel",
+    "sourceUrl": "https://www.rawpixel.com/image/5953395/free-public-domain-cc0-photo",
+    "license": "cc0",
+    "licenseLabel": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "rawpixel",
+    "originalUrl": "https://images.rawpixel.com/editor_1024/czNmcy1wcml2YXRlL3Jhd3BpeGVsX2ltYWdlcy93ZWJzaXRlX2NvbnRlbnQvbHIvcHgxNTk0MDkzLWltYWdlLWt3eXB1N2NiLmpwZw.jpg",
+    "title": null,
+    "alt": {
+      "tr": "Trileçe (temsili fotoğraf)",
+      "en": "Trileçe (Three-Milk Cake) (illustrative photo)",
+      "ar": "تريليتشه (كيك الحليب الثلاثي) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-tiramisu",
+    "file": "tiramisu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Gina's Auckland",
+    "sourceUrl": "https://unsplash.com/photos/d-Mx494kXAg",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1724116379273-ba32b70d112c?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A piece of cake sitting on top of a white plate",
+    "alt": {
+      "tr": "Tiramisu (temsili fotoğraf)",
+      "en": "Tiramisu (illustrative photo)",
+      "ar": "تيراميسو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cheesecake-frambuazli",
+    "file": "cheesecake-frambuazli.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Orkun Orcan",
+    "sourceUrl": "https://unsplash.com/photos/7yhu6txevQA",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1676300185983-d5f242babe34?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a piece of cheesecake on a plate next to a cup of coffee",
+    "alt": {
+      "tr": "Cheesecake Frambuazlı (temsili fotoğraf)",
+      "en": "Raspberry Cheesecake (illustrative photo)",
+      "ar": "تشيز كيك بالتوت (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cheesecake-limonlu",
+    "file": "cheesecake-limonlu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Leonardo Ziaja",
+    "sourceUrl": "https://unsplash.com/photos/rWz-WXVOYPw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1774988867972-98caecc776d8?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A slice of cheesecake with a blueberry on top",
+    "alt": {
+      "tr": "Cheesecake Limonlu (temsili fotoğraf)",
+      "en": "Lemon Cheesecake (illustrative photo)",
+      "ar": "تشيز كيك بالليمون (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-brownie",
+    "file": "brownie.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Anna Przepiorka",
+    "sourceUrl": "https://unsplash.com/photos/LjtviHokbr4",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1636743715220-d8f8dd900b87?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a pile of brownies sitting on top of a white plate",
+    "alt": {
+      "tr": "Brownie (temsili fotoğraf)",
+      "en": "Brownie (illustrative photo)",
+      "ar": "براوني (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-mono-latte",
+    "file": "mono-latte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "sherbonbon",
+    "sourceUrl": "https://www.flickr.com/photos/9656853@N08/4210038898",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4039/4210038898_e228c25103_b.jpg",
+    "title": "CAKE",
+    "alt": {
+      "tr": "Mono Latte (temsili fotoğraf)",
+      "en": "Mono Latte (Cake) (illustrative photo)",
+      "ar": "مونو لاتيه (كيك) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-magnolia",
+    "file": "magnolia.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "mrbill78636",
+    "sourceUrl": "https://www.flickr.com/photos/88611824@N00/4016164099",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2634/4016164099_ed40450e34_b.jpg",
+    "title": "FRANK'S DESERT AT BILLY GENE'S",
+    "alt": {
+      "tr": "Magnolia (temsili fotoğraf)",
+      "en": "Magnolia Pudding (illustrative photo)",
+      "ar": "حلى ماغنوليا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-san-sebastian",
+    "file": "san-sebastian.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "kimia kazemi",
+    "sourceUrl": "https://unsplash.com/photos/KoYk0JGAk3E",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1759303380841-55c09244fd2b?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Slice of burnt basque cheesecake on wooden tray",
+    "alt": {
+      "tr": "San Sebastian (temsili fotoğraf)",
+      "en": "San Sebastián Cheesecake (illustrative photo)",
+      "ar": "تشيز كيك سان سيباستيان (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-orman-meyveli-pasta",
+    "file": "orman-meyveli-pasta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Shaun C. Williams",
+    "sourceUrl": "https://www.flickr.com/photos/12192989@N03/4762690108",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4077/4762690108_c00422d600_b.jpg",
+    "title": "Summer berry cake",
+    "alt": {
+      "tr": "Orman Meyveli Pasta (temsili fotoğraf)",
+      "en": "Forest Berry Cake (illustrative photo)",
+      "ar": "كيك فواكه الغابة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cikolatali-pasta",
+    "file": "cikolatali-pasta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jeffreyw",
+    "sourceUrl": "https://www.flickr.com/photos/7927684@N03/5860751835",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5117/5860751835_060d760223_b.jpg",
+    "title": "Mmm... chocolate cake with peanut butter cream icing",
+    "alt": {
+      "tr": "Çikolatalı Pasta (temsili fotoğraf)",
+      "en": "Chocolate Cake (illustrative photo)",
+      "ar": "كيك الشوكولاتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-mozaik-pasta",
+    "file": "mozaik-pasta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "eebrierley",
+    "sourceUrl": "https://www.flickr.com/photos/199005561@N04/54000426060",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/65535/54000426060_054b4cab58_b.jpg",
+    "title": "Royal Chocolate Biscuit Cake for the Nativity of Our Lady",
+    "alt": {
+      "tr": "Mozaik Pasta (temsili fotoğraf)",
+      "en": "Mosaic Cake (illustrative photo)",
+      "ar": "كيك الموزاييك (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-profiterol-pasta",
+    "file": "profiterol-pasta.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "ralph and jenny",
+    "sourceUrl": "https://www.flickr.com/photos/92269745@N00/16412094846",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7360/16412094846_257d202435_b.jpg",
+    "title": "Profiteroles",
+    "alt": {
+      "tr": "Profiterol Pasta (temsili fotoğraf)",
+      "en": "Profiterole Cake (illustrative photo)",
+      "ar": "كيك البروفيترول (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-balli-marlenka",
+    "file": "balli-marlenka.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "opacity",
+    "sourceUrl": "https://www.flickr.com/photos/60258967@N00/6936300906",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7280/6936300906_7b79d10da5_b.jpg",
+    "title": "Chicago q - Smoked Bacon Baklava",
+    "alt": {
+      "tr": "Ballı Marlenka (temsili fotoğraf)",
+      "en": "Honey Marlenka Cake (illustrative photo)",
+      "ar": "كيك مارلينكا بالعسل (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cikolatali-marlenka",
+    "file": "cikolatali-marlenka.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "ngader",
+    "sourceUrl": "https://www.flickr.com/photos/49503047029@N01/290728163",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/100/290728163_f6abecfa4b_b.jpg",
+    "title": "Chocolate layer Cake",
+    "alt": {
+      "tr": "Çikolatalı Marlenka (temsili fotoğraf)",
+      "en": "Chocolate Marlenka Cake (illustrative photo)",
+      "ar": "كيك مارلينكا بالشوكولاتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-fistik-soleni",
+    "file": "fistik-soleni.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Sharon Hahn Darlin",
+    "sourceUrl": "https://www.flickr.com/photos/41980486@N07/8367849813",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8514/8367849813_17755cc695_b.jpg",
+    "title": "Milk and pistachio cake",
+    "alt": {
+      "tr": "Fıstık Şöleni (temsili fotoğraf)",
+      "en": "Pistachio Feast (illustrative photo)",
+      "ar": "وليمة الفستق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-suffle",
+    "file": "suffle.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "The Marmot",
+    "sourceUrl": "https://www.flickr.com/photos/38142119@N00/906683059",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/1197/906683059_a2d12f8e90_b.jpg",
+    "title": "Chocolate Souffle",
+    "alt": {
+      "tr": "Sufle (temsili fotoğraf)",
+      "en": "Chocolate Soufflé (illustrative photo)",
+      "ar": "سوفليه الشوكولاتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cevizli-brownie",
+    "file": "cevizli-brownie.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Jessie Maxwell",
+    "sourceUrl": "https://unsplash.com/photos/JNdKjjB1FXk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1762922425478-7049c54bfbec?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Several square chocolate brownies dusted with powdered sugar",
+    "alt": {
+      "tr": "Cevizli Brownie (temsili fotoğraf)",
+      "en": "Walnut Brownie (illustrative photo)",
+      "ar": "براوني بالجوز (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-dondurmali-sutlac",
+    "file": "dondurmali-sutlac.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "RBerteig",
+    "sourceUrl": "https://www.flickr.com/photos/51035786238@N01/481045627",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/181/481045627_71fc48f652_b.jpg",
+    "title": "Impossible Rice Pudding",
+    "alt": {
+      "tr": "Dondurmalı Sütlaç (temsili fotoğraf)",
+      "en": "Rice Pudding with Ice Cream (illustrative photo)",
+      "ar": "أرز بالحليب مع الآيس كريم (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-waffle",
+    "file": "waffle.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Joyful",
+    "sourceUrl": "https://unsplash.com/photos/vWjvnhkjziI",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1568051243851-f9b136146e97?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "red strawberries on brown waffles",
+    "alt": {
+      "tr": "Waffle (temsili fotoğraf)",
+      "en": "Waffle (illustrative photo)",
+      "ar": "وافل (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-fondu",
+    "file": "fondu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "waferboard",
+    "sourceUrl": "https://www.flickr.com/photos/60944931@N00/4088984357",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2597/4088984357_f8b27cf0e6_b.jpg",
+    "title": "chocolate fondu presentation",
+    "alt": {
+      "tr": "Fondü (temsili fotoğraf)",
+      "en": "Chocolate Fondue (illustrative photo)",
+      "ar": "فوندو الشوكولاتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kunefe",
+    "file": "kunefe.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "insatiablemunch",
+    "sourceUrl": "https://www.flickr.com/photos/48041244@N05/23953821354",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/1670/23953821354_44cbd14108_b.jpg",
+    "title": "Mado Cafe, Auburn. Sydney Food Blog Review",
+    "alt": {
+      "tr": "Künefe (temsili fotoğraf)",
+      "en": "Künefe (illustrative photo)",
+      "ar": "كنافة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-katmer",
+    "file": "katmer.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "rawpixel",
+    "sourceUrl": "https://www.rawpixel.com/image/3303823/free-photo-image-animal-cc0-clam",
+    "license": "cc0",
+    "licenseLabel": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "rawpixel",
+    "originalUrl": "https://images.rawpixel.com/editor_1024/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDIyLTA2L3Vwd2s2MTY2MTUyNC13aWtpbWVkaWEtaW1hZ2Uta293cmM0Z3UuanBn.jpg",
+    "title": "Pistachio pastry plate dessert",
+    "alt": {
+      "tr": "Katmer (temsili fotoğraf)",
+      "en": "Katmer (Pistachio Pastry) (illustrative photo)",
+      "ar": "قطمر (فطيرة بالفستق) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-bir-top-dondurma",
+    "file": "bir-top-dondurma.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Jason Leung",
+    "sourceUrl": "https://unsplash.com/photos/Q6uTgpjlE7A",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1534706936160-d5ee67737249?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "selective focus photo of cup of ice cream",
+    "alt": {
+      "tr": "1 Top Dondurma (temsili fotoğraf)",
+      "en": "1 Scoop of Ice Cream (illustrative photo)",
+      "ar": "كرة آيس كريم واحدة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cup-dark",
+    "file": "cup-dark.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Debs (ò‿ó)♪",
+    "sourceUrl": "https://www.flickr.com/photos/30223382@N06/4621361626",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4063/4621361626_dd31d41443_b.jpg",
+    "title": "Neapolitan ice cream",
+    "alt": {
+      "tr": "Cup Dark (temsili fotoğraf)",
+      "en": "Cup Dark (illustrative photo)",
+      "ar": "كوب دارك (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cup-anatolia",
+    "file": "cup-anatolia.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "arnold | inuyaki",
+    "sourceUrl": "https://www.flickr.com/photos/58819758@N00/3095398424",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3228/3095398424_3d40f98438_b.jpg",
+    "title": "Pistachio Ice Cream",
+    "alt": {
+      "tr": "Cup Anatolia (temsili fotoğraf)",
+      "en": "Cup Anatolia (illustrative photo)",
+      "ar": "كوب أناضوليا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cup-house",
+    "file": "cup-house.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Kelsey Curtis",
+    "sourceUrl": "https://unsplash.com/photos/dIs-MqalSSE",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1597249536924-b226b1a1259d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Two scoops of vanilla ice cream with berry swirl in a glass bowl",
+    "alt": {
+      "tr": "Cup TheOne (temsili fotoğraf)",
+      "en": "Cup TheOne (illustrative photo)",
+      "ar": "كوب ذا وان (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cup-kids",
+    "file": "cup-kids.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Grace Anne Bobadilla",
+    "sourceUrl": "https://unsplash.com/photos/dTMa4beAG2c",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1780444122216-dad92e90090f?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A small yellow cup of gelato with a spoon",
+    "alt": {
+      "tr": "Cup Kids (temsili fotoğraf)",
+      "en": "Cup Kids (illustrative photo)",
+      "ar": "كوب الأطفال (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-special-for-you",
+    "file": "special-for-you.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Hanlin Sun",
+    "sourceUrl": "https://unsplash.com/photos/1w1owJaMeDw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1684672764998-1d69a67adeab?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a scoop of ice cream and a waffle on a table",
+    "alt": {
+      "tr": "Special For You (temsili fotoğraf)",
+      "en": "Special For You (illustrative photo)",
+      "ar": "سبيشال فور يو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-meyve-tabagi",
+    "file": "meyve-tabagi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "VD Photography",
+    "sourceUrl": "https://unsplash.com/photos/h4XEpzG4Y-I",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1641642400143-6be68f1a0918?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a white plate topped with cut up fruit",
+    "alt": {
+      "tr": "Meyve Tabağı (temsili fotoğraf)",
+      "en": "Fruit Platter (illustrative photo)",
+      "ar": "طبق فواكه (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-karisik-cerez",
+    "file": "karisik-cerez.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "VD Photography",
+    "sourceUrl": "https://unsplash.com/photos/sEK8OMsJJ08",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": null,
+    "title": "Sliced fresh fruit on a plate",
+    "alt": {
+      "tr": "Karışık Çerez (temsili fotoğraf)",
+      "en": "Mixed Nuts (illustrative photo)",
+      "ar": "مكسرات مشكّلة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kavrulmus-antep",
+    "file": "kavrulmus-antep.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Foodie Girl",
+    "sourceUrl": "https://stocksnap.io/photo/pistachios-bowl-PMJMYISICX",
+    "license": "cc0",
+    "licenseLabel": "CC0",
+    "licenseUrl": "https://creativecommons.org/publicdomain/zero/1.0/",
+    "provider": "stocksnap",
+    "originalUrl": "https://cdn.stocksnap.io/img-thumbs/960w/PMJMYISICX.jpg",
+    "title": "Pistachios Bowl",
+    "alt": {
+      "tr": "Kavrulmuş Antep (temsili fotoğraf)",
+      "en": "Roasted Pistachios (illustrative photo)",
+      "ar": "فستق حلبي محمص (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kurabiye-tabagi",
+    "file": "kurabiye-tabagi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Chef.MGreenwood",
+    "sourceUrl": "https://www.flickr.com/photos/46514276@N03/8190371694",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8199/8190371694_fbb82901ab_b.jpg",
+    "title": "Fall Cookie Plate",
+    "alt": {
+      "tr": "Kurabiye Tabağı (temsili fotoğraf)",
+      "en": "Cookie Plate (illustrative photo)",
+      "ar": "طبق بسكويت (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-demleme-bardak-cay",
+    "file": "demleme-bardak-cay.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Atiyeh Fathi",
+    "sourceUrl": "https://unsplash.com/photos/zaqre_FfxZQ",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1770162151467-cd1465c79aed?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A glass of tea on a saucer",
+    "alt": {
+      "tr": "Demleme Bardak Çay (temsili fotoğraf)",
+      "en": "Brewed Tea (Glass) (illustrative photo)",
+      "ar": "شاي مخمّر (كأس) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-demleme-fincan-cay",
+    "file": "demleme-fincan-cay.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "moonlightbulb",
+    "sourceUrl": "https://www.flickr.com/photos/24532534@N02/3069258186",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3029/3069258186_a907119e37_b.jpg",
+    "title": "Tea cup waiting to be drunk",
+    "alt": {
+      "tr": "Demleme Fincan Çay (temsili fotoğraf)",
+      "en": "Brewed Tea (Large Cup) (illustrative photo)",
+      "ar": "شاي مخمّر (فنجان كبير) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-bitki-caylari",
+    "file": "bitki-caylari.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Charkrem",
+    "sourceUrl": "https://www.flickr.com/photos/10069023@N00/5322989133",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5084/5322989133_fdd4462134_b.jpg",
+    "title": "herbal tea infusion",
+    "alt": {
+      "tr": "Bitki Çayları (temsili fotoğraf)",
+      "en": "Herbal Teas (illustrative photo)",
+      "ar": "شاي الأعشاب (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-kis-cayi",
+    "file": "kis-cayi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "sanjoyg",
+    "sourceUrl": "https://www.flickr.com/photos/66493466@N00/4673336637",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4041/4673336637_4cfc2af998_b.jpg",
+    "title": "A refreshing herbal tea",
+    "alt": {
+      "tr": "Kış Çayı (temsili fotoğraf)",
+      "en": "Winter Tea (illustrative photo)",
+      "ar": "شاي الشتاء (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-yesil-cay",
+    "file": "yesil-cay.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "mckaysavage",
+    "sourceUrl": "https://www.flickr.com/photos/56796376@N00/140902695",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/49/140902695_595d275196_b.jpg",
+    "title": "China - Chengdu 22 - green tea",
+    "alt": {
+      "tr": "Yeşil Çay (temsili fotoğraf)",
+      "en": "Green Tea (illustrative photo)",
+      "ar": "شاي أخضر (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-klasik-turk-kahvesi",
+    "file": "klasik-turk-kahvesi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "svklimkin",
+    "sourceUrl": "https://unsplash.com/photos/k5noya9O1Ss",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1566346289644-4e9c3dce657d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "three multicolored floral ceramic cups and saucers",
+    "alt": {
+      "tr": "Klasik Türk Kahvesi (temsili fotoğraf)",
+      "en": "Classic Turkish Coffee (illustrative photo)",
+      "ar": "قهوة تركية كلاسيكية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-damla-sakizli-turk-kahvesi",
+    "file": "damla-sakizli-turk-kahvesi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "the opoponax",
+    "sourceUrl": "https://www.flickr.com/photos/33899330@N00/6813477570",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7182/6813477570_04d5ee2c49_b.jpg",
+    "title": "Turkish Coffee",
+    "alt": {
+      "tr": "Damla Sakızlı Türk Kahvesi (temsili fotoğraf)",
+      "en": "Turkish Coffee with Mastic (illustrative photo)",
+      "ar": "قهوة تركية بالمستكة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-pasa-kahvesi",
+    "file": "pasa-kahvesi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "jorge.cancela",
+    "sourceUrl": "https://www.flickr.com/photos/49714642@N08/7053045385",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7125/7053045385_86e71fe422_b.jpg",
+    "title": "Turkish Coffe",
+    "alt": {
+      "tr": "Paşa Kahvesi (temsili fotoğraf)",
+      "en": "Paşa Coffee (illustrative photo)",
+      "ar": "قهوة الباشا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-menengic",
+    "file": "menengic.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Kuşadası @ Travel Turkey",
+    "sourceUrl": "https://www.flickr.com/photos/60305750@N04/5502334028",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5097/5502334028_7bba49aba6_b.jpg",
+    "title": "Kuşadası @ Travel Turkey - Turkish Coffee",
+    "alt": {
+      "tr": "Menengiç (temsili fotoğraf)",
+      "en": "Menengiç (Terebinth Coffee) (illustrative photo)",
+      "ar": "منينغيتش (قهوة البطم) (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-espresso",
+    "file": "espresso.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "scribblesteve",
+    "sourceUrl": "https://www.flickr.com/photos/33434850@N06/5598864934",
+    "license": "pdm",
+    "licenseLabel": "Public domain",
+    "licenseUrl": "https://creativecommons.org/publicdomain/mark/1.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/5023/5598864934_6a61f37302_b.jpg",
+    "title": "Espresso",
+    "alt": {
+      "tr": "Espresso (temsili fotoğraf)",
+      "en": "Espresso (illustrative photo)",
+      "ar": "إسبريسو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-double-espresso",
+    "file": "double-espresso.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "ultrakml",
+    "sourceUrl": "https://www.flickr.com/photos/34948727@N00/7352845018",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7222/7352845018_8b1a6a54cf_b.jpg",
+    "title": "Nice double espresso at Jet, QVB, Sydney.",
+    "alt": {
+      "tr": "Double Espresso (temsili fotoğraf)",
+      "en": "Double Espresso (illustrative photo)",
+      "ar": "دبل إسبريسو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-macchiato",
+    "file": "macchiato.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Jarek Ceborski",
+    "sourceUrl": "https://unsplash.com/photos/IhqDpFz7I8Q",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1559496417-e7f25cb247f3?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "clear drinking glass with coffee on top of white table",
+    "alt": {
+      "tr": "Macchiato (temsili fotoğraf)",
+      "en": "Macchiato (illustrative photo)",
+      "ar": "ماكياتو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cappuccino",
+    "file": "cappuccino.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Bryan Pocius",
+    "sourceUrl": "https://www.flickr.com/photos/57104631@N00/4437445488",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4009/4437445488_f25e6fb2ca_b.jpg",
+    "title": "Cappuccino",
+    "alt": {
+      "tr": "Cappuccino (temsili fotoğraf)",
+      "en": "Cappuccino (illustrative photo)",
+      "ar": "كابتشينو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cafe-latte",
+    "file": "cafe-latte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "nameless 3791",
+    "sourceUrl": "https://unsplash.com/photos/T3fFz5W0Foc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1760163178873-7644a924519e?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A cup of coffee with latte art on a saucer",
+    "alt": {
+      "tr": "Cafe Latte (temsili fotoğraf)",
+      "en": "Caffè Latte (illustrative photo)",
+      "ar": "كافيه لاتيه (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-aromali-latte",
+    "file": "aromali-latte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "nameless 3791",
+    "sourceUrl": "https://unsplash.com/photos/5nYLHK68TLM",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1760175445000-0e01e193d1cd?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "A cup of coffee with latte art on a saucer",
+    "alt": {
+      "tr": "Aromalı Latte (temsili fotoğraf)",
+      "en": "Flavoured Latte (illustrative photo)",
+      "ar": "لاتيه بالنكهات (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-americano",
+    "file": "americano.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "modomatic",
+    "sourceUrl": "https://www.flickr.com/photos/8550448@N07/2819582675",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3292/2819582675_623d2d39b4_b.jpg",
+    "title": "Americano",
+    "alt": {
+      "tr": "Americano (temsili fotoğraf)",
+      "en": "Americano (illustrative photo)",
+      "ar": "أمريكانو (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-cafe-mocha",
+    "file": "cafe-mocha.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "bortescristian",
+    "sourceUrl": "https://www.flickr.com/photos/79653482@N00/8441746821",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8323/8441746821_c5ae4a8160_b.jpg",
+    "title": "Coffee cupping at Olivo Caffe with barista Marius Nica",
+    "alt": {
+      "tr": "Cafe Mocha (temsili fotoğraf)",
+      "en": "Caffè Mocha (illustrative photo)",
+      "ar": "كافيه موكا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-white-chocolate-mocha",
+    "file": "white-chocolate-mocha.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Magnus D",
+    "sourceUrl": "https://www.flickr.com/photos/72092002@N00/5027313712",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4111/5027313712_f8dcae7638_b.jpg",
+    "title": "White Chocolate Mocha",
+    "alt": {
+      "tr": "White Chocolate Mocha (temsili fotoğraf)",
+      "en": "White Chocolate Mocha (illustrative photo)",
+      "ar": "موكا بالشوكولاتة البيضاء (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-gold-nescafe",
+    "file": "gold-nescafe.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "waferboard",
+    "sourceUrl": "https://www.flickr.com/photos/60944931@N00/7417277946",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7259/7417277946_9241b1443a_b.jpg",
+    "title": "coffee steam 2",
+    "alt": {
+      "tr": "Gold Nescafe (temsili fotoğraf)",
+      "en": "Nescafé Gold (illustrative photo)",
+      "ar": "نسكافيه غولد (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-gold-nescafe-sutlu",
+    "file": "gold-nescafe-sutlu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "TheCulinaryGeek",
+    "sourceUrl": "https://www.flickr.com/photos/72949902@N00/6703560771",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/7175/6703560771_cabf15c5d4_b.jpg",
+    "title": "Coffee with Cream and Sugar",
+    "alt": {
+      "tr": "Gold Nescafe Sütlü (temsili fotoğraf)",
+      "en": "Nescafé Gold with Milk (illustrative photo)",
+      "ar": "نسكافيه غولد بالحليب (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-filtre-kahve",
+    "file": "filtre-kahve.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "illustir",
+    "sourceUrl": "https://www.flickr.com/photos/12505664@N00/10533616393",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3724/10533616393_46a938e1cf_b.jpg",
+    "title": "Filter coffee",
+    "alt": {
+      "tr": "Filtre Kahve (temsili fotoğraf)",
+      "en": "Filter Coffee (illustrative photo)",
+      "ar": "قهوة مفلترة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-hot-chocolate",
+    "file": "hot-chocolate.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Elena Leya",
+    "sourceUrl": "https://unsplash.com/photos/NtmNhrdfs-o",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1637572815755-c4b80092dce1?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a cup of hot chocolate with marshmallows on a saucer",
+    "alt": {
+      "tr": "Hot Chocolate (temsili fotoğraf)",
+      "en": "Hot Chocolate (illustrative photo)",
+      "ar": "شوكولاتة ساخنة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-strawberry-hot-chocolate",
+    "file": "strawberry-hot-chocolate.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "missmeng",
+    "sourceUrl": "https://www.flickr.com/photos/41720539@N03/8479717321",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/8374/8479717321_0a4fb0e595_b.jpg",
+    "title": "Guy's American Kitchen And Bar",
+    "alt": {
+      "tr": "Strawberry Hot Chocolate (temsili fotoğraf)",
+      "en": "Strawberry Hot Chocolate (illustrative photo)",
+      "ar": "شوكولاتة ساخنة بالفراولة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-coconut-hot-chocolate",
+    "file": "coconut-hot-chocolate.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Katya Azimova",
+    "sourceUrl": "https://unsplash.com/photos/AHIS5FUW0gk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1607196707151-2db8b71294ba?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "white ceramic mug with brown and white liquid inside",
+    "alt": {
+      "tr": "Coconut Hot Chocolate (temsili fotoğraf)",
+      "en": "Coconut Hot Chocolate (illustrative photo)",
+      "ar": "شوكولاتة ساخنة بجوز الهند (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-hazelnut-hot-chocolate",
+    "file": "hazelnut-hot-chocolate.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Giancarlo Duarte",
+    "sourceUrl": "https://unsplash.com/photos/RtHw0PWCLhw",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1517578239113-b03992dcdd25?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "photo of mug with hot choco",
+    "alt": {
+      "tr": "Hazelnut Hot Chocolate (temsili fotoğraf)",
+      "en": "Hazelnut Hot Chocolate (illustrative photo)",
+      "ar": "شوكولاتة ساخنة بالبندق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-salep",
+    "file": "salep.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Duru...",
+    "sourceUrl": "https://www.flickr.com/photos/27612206@N02/3402795460",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3638/3402795460_408b90bf20_b.jpg",
+    "title": "İyi geceler / Good night",
+    "alt": {
+      "tr": "Salep (temsili fotoğraf)",
+      "en": "Salep (Hot Orchid-Root Milk) (illustrative photo)",
+      "ar": "سحلب (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-findik-parcacikli-salep",
+    "file": "findik-parcacikli-salep.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Coffee-Channel.com",
+    "sourceUrl": "https://www.flickr.com/photos/158790927@N08/38785727505",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/4606/38785727505_62122a5149_b.jpg",
+    "title": "coffee-foam-cup-latte-cappuccino-beverage - Must Link to https://coffee-channel.com",
+    "alt": {
+      "tr": "Fındık Parçacıklı Salep (temsili fotoğraf)",
+      "en": "Salep with Hazelnut Pieces (illustrative photo)",
+      "ar": "سحلب بقطع البندق (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-frappe",
+    "file": "frappe.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "gothica2007",
+    "sourceUrl": "https://www.flickr.com/photos/94048531@N00/18351746409",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/436/18351746409_a2abdfbc51_b.jpg",
+    "title": "#Frappe #nutella #mango",
+    "alt": {
+      "tr": "Frappe (temsili fotoğraf)",
+      "en": "Frappé (illustrative photo)",
+      "ar": "فرابيه (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-ice-latte",
+    "file": "ice-latte.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Nathan Dumlao",
+    "sourceUrl": "https://unsplash.com/photos/vZOZJH_xkUk",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "clear glass filled ice coffee",
+    "alt": {
+      "tr": "Ice Latte (temsili fotoğraf)",
+      "en": "Iced Latte (illustrative photo)",
+      "ar": "آيس لاتيه (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-ice-mocha",
+    "file": "ice-mocha.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Hannah Reid",
+    "sourceUrl": "https://unsplash.com/photos/LPDn9x-F6GM",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1761673930163-8d3d6d73cd7a?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "Iced coffee with cinnamon and ice cubes",
+    "alt": {
+      "tr": "Ice Mocha (temsili fotoğraf)",
+      "en": "Iced Mocha (illustrative photo)",
+      "ar": "آيس موكا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-ice-chocolate",
+    "file": "ice-chocolate.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "insidious_plots",
+    "sourceUrl": "https://www.flickr.com/photos/70928775@N00/3733996108",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/3510/3733996108_8b62f7852d_b.jpg",
+    "title": "unnamed creamy hazelnut irish whiskey drink",
+    "alt": {
+      "tr": "Ice Chocolate (temsili fotoğraf)",
+      "en": "Iced Chocolate (illustrative photo)",
+      "ar": "آيس شوكولاتة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-klasikler",
+    "file": "nargile-klasikler.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Alena Plotnikova",
+    "sourceUrl": "https://unsplash.com/photos/Sw7dClRfLk0",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1635547821500-77542481940c?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a hookah with smoke coming out of it sitting on a table",
+    "alt": {
+      "tr": "Klasikler (temsili fotoğraf)",
+      "en": "Classics (illustrative photo)",
+      "ar": "كلاسيكية (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-tatli-eksi",
+    "file": "nargile-tatli-eksi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Awesome Sauce Creative",
+    "sourceUrl": "https://unsplash.com/photos/OUGqm1DjYIc",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1574238752695-675b86d49267?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "gray hookah",
+    "alt": {
+      "tr": "Tatlı-Ekşi (temsili fotoğraf)",
+      "en": "Sweet & Sour Mixes (illustrative photo)",
+      "ar": "مزيج حلو وحامض (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-sefin-tavsiyesi",
+    "file": "nargile-sefin-tavsiyesi.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Cachimberos",
+    "sourceUrl": "https://unsplash.com/photos/BLXWuBBhI8A",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1685345729575-7f059204c0cd?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a hookah lamp sitting on top of a wooden table",
+    "alt": {
+      "tr": "Şefin Tavsiyesi (temsili fotoğraf)",
+      "en": "Chef's Picks (illustrative photo)",
+      "ar": "اختيارات الشيف (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-adalya",
+    "file": "nargile-adalya.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "David Foodphototasty",
+    "sourceUrl": "https://unsplash.com/photos/iUhNMzJnJSI",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1662805522314-d316b95046b1?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a fire extinguisher on fire",
+    "alt": {
+      "tr": "Adalya (temsili fotoğraf)",
+      "en": "Adalya (illustrative photo)",
+      "ar": "أدليا (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-naturel",
+    "file": "nargile-naturel.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Serge Melki",
+    "sourceUrl": "https://www.flickr.com/photos/67958110@N00/4039163471",
+    "license": "by",
+    "licenseLabel": "CC BY 2.0",
+    "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+    "provider": "flickr",
+    "originalUrl": "https://live.staticflickr.com/2701/4039163471_f91a9be7bf_b.jpg",
+    "title": "Hookah Innovation",
+    "alt": {
+      "tr": "TheOne Naturel (temsili fotoğraf)",
+      "en": "TheOne Natural (illustrative photo)",
+      "ar": "ذا وان ناتشرال (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-masaustu",
+    "file": "nargile-masaustu.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Nataliia Hordiiuk",
+    "sourceUrl": "https://unsplash.com/photos/O-a1Af87lpo",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1660782644494-d368e4ca2b01?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "a hand holding a metal object",
+    "alt": {
+      "tr": "Masaüstü (temsili fotoğraf)",
+      "en": "Table Top (illustrative photo)",
+      "ar": "أرجيلة الطاولة (صورة توضيحية)"
+    }
+  },
+  {
+    "id": "dish-nargile-agir-abiler",
+    "file": "nargile-agir-abiler.jpg",
+    "use": "dish",
+    "ratio": 1.0,
+    "photographer": "Stanislav Knopp",
+    "sourceUrl": "https://unsplash.com/photos/nawaKdBv75c",
+    "license": "Unsplash License",
+    "licenseLabel": "Unsplash License",
+    "licenseUrl": "https://unsplash.com/license",
+    "provider": "unsplash",
+    "originalUrl": "https://images.unsplash.com/photo-1630175772812-3368aad7982d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
+    "title": "lighted lamp near white ceramic mug",
+    "alt": {
+      "tr": "Ağır Abiler (temsili fotoğraf)",
+      "en": "Strong Blends (illustrative photo)",
+      "ar": "خلطات قوية (صورة توضيحية)"
     }
   }
 ]
