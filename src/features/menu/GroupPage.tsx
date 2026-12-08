@@ -67,6 +67,31 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
     bar.scrollBy({ left: delta, behavior: 'smooth' });
   }, [activeSection]);
 
+  /**
+   * Section chips scroll in-page without a history entry. A plain #hash link
+   * makes the browser push an entry the router has no state for; React
+   * Router then treats it as the first page visited and restores that page's
+   * scroll position, so Firefox and WebKit jumped back up (found by CI). The
+   * href stays for middle-click, copy link and no-JS.
+   */
+  const jumpToSection = (e: React.MouseEvent<HTMLAnchorElement>, id: string) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    const target = document.getElementById(id);
+    if (!target) return;
+    e.preventDefault();
+    // Keep the router's history state; only the visible URL gets the hash.
+    window.history.replaceState(window.history.state, '', `#${id}`);
+    // `scroll-padding-top` on <html> keeps the heading clear of the sticky bar.
+    target.scrollIntoView({ block: 'start' });
+    setActiveSection(id);
+    // Move keyboard and screen-reader focus to the section heading too.
+    const heading = document.getElementById(`${id}-h`);
+    if (heading) {
+      if (!heading.hasAttribute('tabindex')) heading.setAttribute('tabindex', '-1');
+      heading.focus({ preventScroll: true });
+    }
+  };
+
   if (!view) return <NotFoundPage />;
   const current = activeSection ?? view.sections[0]?.category.id;
 
@@ -104,6 +129,7 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
                   <li key={category.id} className="shrink-0">
                     <a
                       href={`#${category.id}`}
+                      onClick={(e) => jumpToSection(e, category.id)}
                       data-section={category.id}
                       aria-current={active ? 'location' : undefined}
                       className={`inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors ${
