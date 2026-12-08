@@ -1,0 +1,3 @@
+# Unofficial preview. noindex is a courtesy, not access control.
+User-agent: *
+Disallow: /

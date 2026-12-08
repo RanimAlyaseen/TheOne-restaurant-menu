@@ -1,0 +1,63 @@
+# Decisions (ADR log)
+
+Short Architecture Decision Records. Status: Accepted unless noted.
+
+## ADR-001 Static SPA for the preview, no backend
+
+- **Context:** The preview must be real, fast and cheap, with no staff editing yet.
+- **Decision:** React + TypeScript + Vite single-page app; menu data compiled in as typed modules; hosted as static files.
+- **Consequences:** No server, database or secrets to secure. Price changes need a rebuild until Release 2. Alternatives considered: Next.js/Astro (SSG would improve LCP but adds framework weight; revisit in Milestone 5, see ADR-009).
+
+## ADR-002 Repository boundary for data access
+
+- **Decision:** Components read the menu through `MenuRepository.getMenu(branchId)` (`src/data/repository.ts`). Today `StaticMenuRepository`; later an `ApiMenuRepository` backed by a Worker + D1.
+- **Consequences:** Swapping the data source does not touch UI code. The async interface already handles loading and error states.
+
+## ADR-003 Language in the URL, preference in localStorage
+
+- **Decision:** Routes are `/:lang/...` (`tr`, `en`, `ar`). The chosen language is also saved in `localStorage` (`bm.locale`) so `/` redirects returning visitors. Language switching swaps only the first path segment.
+- **Why:** Shareable, testable URLs; no cookies; customers keep their place when switching. Storage failures (private mode) degrade gracefully.
+
+## ADR-004 Own minimal i18n layer instead of a library
+
+- **Decision:** ~60 UI strings per language in `src/i18n/messages/*.ts`, typed so `en`/`ar` must have every Turkish key; product text lives in the data as `LocalizedText`.
+- **Why:** i18next or FormatJS would add 20–40 KB for features we don't need (plural rules beyond counts, lazy namespaces). Missing keys fail the type check and `messages.test.ts`.
+- **Revisit:** if content editing moves to a CMS with many strings.
+
+## ADR-005 No food photography in the preview
+
+- **Context:** No approved photos of the restaurant's dishes exist. Stock photos would misrepresent what is served; scraping other branches is not allowed.
+- **Decision:** A typography-led list design (Direction A, see UX-STRATEGY.md). The data model supports `image` with a mandatory `rights` field; the UI will show images when approved ones exist.
+- **Consequences:** Honest presentation; less visual appetite. The client pitch should include "we photograph your dishes" as a Release 2 item.
+
+## ADR-006 Temporary typographic identity, no official logo
+
+- **Decision:** "TheOne" set in the project display font with a red apostrophe. The official logo and artwork from the printed menu are not reproduced until brand permission is granted.
+
+## ADR-007 Prices shown, clearly marked as unconfirmed
+
+- **Decision:** Show transcribed prices (they are the main reason to open a menu) with a persistent "Unofficial concept" bar and an explanation on the info page. Handwritten-sticker and low-confidence prices are marked on the detail view; the single low-confidence price shows an asterisk in lists. Items without a price say "Ask staff for the price".
+- **Alternative rejected:** hiding all prices would make the demo far less convincing.
+- **Before public sharing:** owner should confirm this approach (see ROADMAP approval items).
+
+## ADR-008 Seven top-level groups, one group per screen
+
+- See UX-STRATEGY.md §Information architecture. The printed menu's ~30 sections become 7 groups and 27 categories, with all 187 entries preserved.
+
+## ADR-009 Performance budget and the LCP gap
+
+- **Measured:** Lighthouse mobile (simulated slow 4G) LCP 2.7–3.0 s, above the 2.5 s target, because the app renders client-side after ~130 KB (gzip) of JavaScript.
+- **Decision for now:** accept for the preview; field data on real phones over Wi-Fi will be measured after deployment.
+- **Planned fix (Milestone 5):** prerender each route to static HTML at build time (keeps hosting static) and preload the primary Latin font.
+
+## ADR-010 Tooling versions
+
+- TypeScript 6.0 (not 7.0) because `typescript-eslint` 8.x supports `<6.1`. React 19, React Router 7, Vite 8, Tailwind CSS 4, Vitest 5, Playwright 1.65, ESLint 9 (`@eslint/js` 10 requires ESLint 10, which other plugins don't support yet). Versions checked on npm on 8 Dec 2026.
+
+## ADR-011 Cloudflare Pages for the preview host (proposed, not deployed)
+
+- Free tier, HTTPS, custom headers (`public/_headers`) and SPA fallback (`public/_redirects`). Access control for a private preview: Cloudflare Access (included in the Zero Trust free plan for small teams; confirm current limits before setup) rather than relying on `noindex`. **Deployment awaits owner approval.**
+
+## ADR-012 No inlined assets, so the CSP can stay strict
+
+**Status:** accepted. **Context:** Vite inlines files under 4 KB as `data:` URIs. Several Arabic font subsets were inlined, and Chrome refused them under `font-src 'self'` (seen in a real browser check on 2026-12-08). **Decision:** set `build.assetsInlineLimit: 0` so every asset is a same-origin file, and keep `font-src 'self'` without `data:`. **Consequence:** a few more small requests (23 files in `dist/assets`), which HTTP/2 and immutable caching make cheap. Re-checked: 0 CSP errors on 6 routes and all three font families load.

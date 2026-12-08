@@ -1,0 +1,111 @@
+import { describe, expect, it } from 'vitest';
+import { LOCALES } from '../domain/types';
+import { menuSnapshot as m } from './menu';
+
+/**
+ * Content-integrity checks for the transcribed dataset. These do not prove the
+ * data is correct (only the restaurant can) but catch structural mistakes.
+ */
+describe('menu dataset integrity', () => {
+  it('has unique, URL-safe product ids', () => {
+    const ids = m.products.map((p) => p.id);
+    expect(new Set(ids).size).toBe(ids.length);
+    for (const id of ids) expect(id).toMatch(/^[a-z0-9-]+$/);
+  });
+
+  it('places every product in an existing category, and every category in an existing group', () => {
+    const cats = new Set(m.categories.map((c) => c.id));
+    const groups = new Set(m.groups.map((g) => g.id));
+    for (const p of m.products) expect(cats.has(p.categoryId), p.id).toBe(true);
+    for (const c of m.categories) expect(groups.has(c.groupId), c.id).toBe(true);
+  });
+
+  it('has a non-empty name in every locale for every product, category and group', () => {
+    const texts = [
+      ...m.products.flatMap((p) => [p.name, ...(p.description ? [p.description] : [])]),
+      ...m.categories.flatMap((c) => [c.name, ...(c.note ? [c.note] : [])]),
+      ...m.groups.flatMap((g) => [g.name, g.hint]),
+    ];
+    for (const t of texts)
+      for (const l of LOCALES) expect(t[l]?.trim(), JSON.stringify(t)).toBeTruthy();
+  });
+
+  it('uses Arabic script in Arabic product names', () => {
+    for (const p of m.products) expect(p.name.ar, p.id).toMatch(/[؀-ۿ]/);
+  });
+
+  it('only has whole, positive TRY prices, or an explicit null', () => {
+    for (const p of m.products) {
+      if (p.price === null) continue;
+      expect(Number.isInteger(p.price.amount), p.id).toBe(true);
+      expect(p.price.amount, p.id).toBeGreaterThan(0);
+      expect(p.price.amount, p.id).toBeLessThan(5000);
+      expect(p.price.currency).toBe('TRY');
+    }
+  });
+
+  it('never marks transcribed data as verified', () => {
+    for (const p of m.products) expect(p.price?.verification ?? 'transcribed').toBe('transcribed');
+  });
+
+  it('traces every product to one of the 15 source photos', () => {
+    for (const p of m.products) expect(p.source.photo, p.id).toMatch(/^P(0[1-9]|1[0-5])$/);
+  });
+
+  it('lists only nargile without prices', () => {
+    const unpriced = m.products.filter((p) => p.price === null);
+    expect(unpriced.every((p) => p.categoryId === 'nargile')).toBe(true);
+  });
+
+  it('does not claim allergens or images without approval', () => {
+    for (const p of m.products) {
+      expect(p.allergens, p.id).toBeUndefined();
+      expect(p.image, p.id).toBeUndefined();
+    }
+  });
+
+  it('only contains example promotions in the preview', () => {
+    expect(m.promotions.length).toBeGreaterThan(0);
+    for (const promo of m.promotions) {
+      expect(promo.isExample).toBe(true);
+      for (const id of promo.productIds)
+        expect(
+          m.products.some((p) => p.id === id),
+          id,
+        ).toBe(true);
+    }
+  });
+
+  it('keeps unconfirmed branch details empty rather than guessed', () => {
+    expect(m.branch.address).toBeNull();
+    expect(m.branch.phone).toBeNull();
+    expect(m.branch.googleReviewUrl).toBeNull();
+  });
+
+  it('matches the expected item count from the extraction log', () => {
+    expect(m.products.length).toMatchInlineSnapshot(`187`);
+  });
+
+  it('matches the reconciled counts in docs/DATA-SOURCES.md', () => {
+    const count = (f: (p: (typeof m.products)[number]) => boolean) => m.products.filter(f).length;
+    expect({
+      printed: count((p) => p.price?.origin === 'printed'),
+      sticker: count((p) => p.price?.origin === 'handwritten-sticker'),
+      stickerLowConfidence: count(
+        (p) => p.price?.origin === 'handwritten-sticker' && p.price.confidence === 'low',
+      ),
+      noPrice: count((p) => p.price === null),
+      noDescription: count((p) => !p.description),
+      translationReview: count((p) => !!p.translationNeedsReview),
+      sourcePhotos: new Set(m.products.map((p) => p.source.photo)).size,
+    }).toEqual({
+      printed: 140,
+      sticker: 40,
+      stickerLowConfidence: 1,
+      noPrice: 7,
+      noDescription: 70,
+      translationReview: 20,
+      sourcePhotos: 13,
+    });
+  });
+});

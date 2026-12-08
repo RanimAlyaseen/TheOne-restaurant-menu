@@ -1,0 +1,102 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+import { STORAGE_KEY } from '../i18n/locale';
+import { renderApp } from '../test/renderApp';
+
+describe('customer journeys (integration)', () => {
+  it('first visit shows the language choice; choosing Turkish opens the menu and remembers it', async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp('/');
+    expect(screen.getByRole('link', { name: /Türkçe/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /English/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: /العربية/ })).toBeInTheDocument();
+
+    await user.click(screen.getByRole('link', { name: /Türkçe/ }));
+    expect(router.state.location.pathname).toBe('/tr');
+    expect(await screen.findByRole('link', { name: /Kahvaltı/ })).toBeInTheDocument();
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBe('tr');
+  });
+
+  it('returning visitor skips the welcome screen', async () => {
+    window.localStorage.setItem(STORAGE_KEY, 'en');
+    const { router } = renderApp('/');
+    await screen.findByRole('link', { name: /Breakfast/ });
+    expect(router.state.location.pathname).toBe('/en');
+  });
+
+  it('Arabic sets RTL direction and Arabic UI text', async () => {
+    renderApp('/ar');
+    await screen.findByRole('link', { name: /الفطور/ });
+    expect(document.documentElement.dir).toBe('rtl');
+    expect(document.documentElement.lang).toBe('ar');
+  });
+
+  it('category navigation shows grouped sections with prices', async () => {
+    renderApp('/tr/menu/breakfast');
+    expect(await screen.findByRole('heading', { level: 1, name: 'Kahvaltı' })).toBeInTheDocument();
+    const section = document.getElementById('eggs')!;
+    expect(within(section).getByRole('link', { name: 'Sade Menemen' })).toBeInTheDocument();
+    expect(within(section).getAllByTestId('price').length).toBeGreaterThan(0);
+  });
+
+  it('search filters localized products, shows an empty state, and can be cleared', async () => {
+    const user = userEvent.setup();
+    renderApp('/en');
+    const box = await screen.findByRole('searchbox');
+    await user.type(box, 'menemen');
+    expect(await screen.findByRole('link', { name: 'Classic Menemen' })).toBeInTheDocument();
+
+    await user.clear(box);
+    await user.type(box, 'zzzz');
+    expect(await screen.findByTestId('search-empty')).toHaveTextContent('zzzz');
+
+    await user.click(screen.getByRole('button', { name: 'Clear search' }));
+    expect(box).toHaveValue('');
+    expect(screen.getByRole('link', { name: /Breakfast/ })).toBeInTheDocument();
+  });
+
+  it('switching language keeps the customer on the same page', async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp('/tr/item/waffle');
+    await screen.findByRole('heading', { level: 1, name: 'Waffle' });
+    await user.click(screen.getByRole('link', { name: /English/ }));
+    expect(router.state.location.pathname).toBe('/en/item/waffle');
+  });
+
+  it('example promotion is labelled as an example and links to its products', async () => {
+    renderApp('/en');
+    const promo = await screen.findByTestId('promo');
+    expect(within(promo).getByText('Example')).toBeInTheDocument();
+    expect(within(promo).getByRole('link', { name: 'Waffle' })).toHaveAttribute(
+      'href',
+      '/en/item/waffle',
+    );
+  });
+
+  it('product detail shows the Turkish name for the waiter and allergen guidance', async () => {
+    renderApp('/ar/item/karisik-izgara');
+    const card = await screen.findByTestId('show-waiter');
+    expect(card).toHaveTextContent('Karışık Izgara');
+    expect(screen.getByText(/مسببات الحساسية/)).toBeInTheDocument();
+  });
+
+  it('nargile items without a price ask the customer to check with staff', async () => {
+    renderApp('/en/menu/nargile');
+    expect((await screen.findAllByText('Ask staff for the price')).length).toBeGreaterThan(0);
+  });
+
+  it('review button stays disabled until a verified link exists', async () => {
+    renderApp('/en/info');
+    expect(await screen.findByRole('button', { name: 'Review on Google' })).toBeDisabled();
+    expect(screen.getAllByText(/Will be added once confirmed/).length).toBe(3);
+  });
+
+  it.each(['/xx', '/en/menu/unknown', '/en/item/unknown', '/en/nope/deeper', '/totally/unknown'])(
+    'unknown route %s shows a friendly 404',
+    async (path) => {
+      renderApp(path);
+      expect(await screen.findByText('404')).toBeInTheDocument();
+    },
+  );
+});
