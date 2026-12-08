@@ -33,7 +33,6 @@ export const ar: Messages = {
   'menu.sections': 'الأقسام الفرعية',
   'menu.groupNav': 'مجموعات القائمة',
   'product.priceUnavailable': 'اسأل الموظفين عن السعر',
-  'product.priceSticker': 'السعر معدّل يدوياً في القائمة',
   'product.priceUnclear': 'السعر غير واضح تماماً',
   'image.example': 'صورة توضيحية',
   'image.credit': 'تصوير: {credit}',
@@ -42,10 +41,7 @@ export const ar: Messages = {
   'image.exampleNote': 'ليست من أطباق هذا المطعم.',
   'product.breadcrumb': 'موقعك في القائمة',
   'product.details': 'التفاصيل',
-  'product.showWaiter': 'أرِه للنادل',
-  'product.showWaiterHint': 'يمكنك عرض هذا الاسم عند الطلب.',
   'product.originalName': 'الاسم في القائمة',
-  'product.translationReview': 'الترجمة بانتظار المراجعة',
   'product.noAllergenInfo':
     'لم يتم التحقق من معلومات مسببات الحساسية بعد. إذا كانت لديك حساسية، يرجى سؤال الموظفين.',
   'product.notFound': 'لم نتمكن من العثور على هذا الصنف.',

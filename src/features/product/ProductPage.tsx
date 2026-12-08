@@ -17,9 +17,9 @@ export function ProductPage() {
 }
 
 /**
- * Detail view adds what a list row can't: a large "show your waiter" card with
- * the Turkish menu name (useful for Arabic and English speakers), price status,
- * the source photo reference and allergen guidance.
+ * Detail view: large photo, name (plus the Turkish name for Arabic and English
+ * speakers, so they can order by it), price, description and allergen guidance.
+ * Internal notes (price origin, translation status) stay off this page.
  */
 function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const { productId = '' } = useParams();
@@ -80,12 +80,19 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           <h1 className="tile-name !text-[clamp(2rem,9vw,3rem)] !leading-[1.02]">
             {pick(product.name)}
           </h1>
-          <div className="mt-4">
-            <PriceTag price={product.price} size="lg" />
-          </div>
+          {locale !== 'tr' && product.name.tr !== pick(product.name) && (
+            <p lang="tr" className="mt-1.5 font-latin text-base text-subtle" data-testid="tr-name">
+              <bdi>{product.name.tr}</bdi>
+            </p>
+          )}
+          {!(product.price === null && category.note) && (
+            <div className="mt-4">
+              <PriceTag price={product.price} size="lg" />
+            </div>
+          )}
         </header>
 
-        {/* Only what the printed menu says; no placeholder when it says nothing (Ranim). */}
+        {/* Printed description, or a short one NemoTech wrote where the menu has none (ADR-018). */}
         {product.description && (
           <p className="mt-5 text-base leading-relaxed text-muted">{pick(product.description)}</p>
         )}
@@ -101,38 +108,11 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           </p>
         ))}
 
-        <section aria-labelledby="waiter-h" className="slip mt-9 p-5" data-testid="show-waiter">
-          <h2 id="waiter-h" className="kicker text-brand-strong">
-            {t('product.showWaiter')}
-          </h2>
-          <p
-            lang="tr"
-            dir="ltr"
-            className="mt-2 font-latin text-3xl leading-tight font-extrabold [font-stretch:80%]"
-          >
-            {product.name.tr}
-          </p>
-          <p className="mt-2 text-sm text-ink/70">{t('product.showWaiterHint')}</p>
-        </section>
-
         <section aria-label={t('product.details')} className="mt-6 space-y-3 text-sm text-muted">
           <p className="flex gap-2">
             <Icon name="info" className="mt-0.5 size-4 shrink-0 text-amber" />
             {t('product.noAllergenInfo')}
           </p>
-          {product.price?.origin === 'handwritten-sticker' && (
-            <p className="flex gap-2">
-              <Icon name="tag" className="mt-0.5 size-4 shrink-0 text-subtle" />
-              {t('product.priceSticker')}
-              {product.price.confidence === 'low' && ` · ${t('product.priceUnclear')}`}
-            </p>
-          )}
-          {locale !== 'tr' && product.translationNeedsReview && (
-            <p className="flex gap-2">
-              <Icon name="globe" className="mt-0.5 size-4 shrink-0 text-subtle" />
-              {t('product.translationReview')}
-            </p>
-          )}
           {isDisplayable(product.image, 'product') && product.image.isExample && (
             <p className="text-xs text-subtle">
               {t('image.example')} · {t('image.credit', { credit: product.image.credit })}

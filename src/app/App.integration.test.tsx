@@ -74,16 +74,17 @@ describe('customer journeys (integration)', () => {
     );
   });
 
-  it('product detail shows the Turkish name for the waiter and allergen guidance', async () => {
+  it('product detail shows the Turkish name for ordering and allergen guidance', async () => {
     renderApp('/ar/item/karisik-izgara');
-    const card = await screen.findByTestId('show-waiter');
-    expect(card).toHaveTextContent('Karışık Izgara');
+    const name = await screen.findByTestId('tr-name');
+    expect(name).toHaveTextContent('Karışık Izgara');
     expect(screen.getByText(/مسببات الحساسية/)).toBeInTheDocument();
   });
 
-  it('nargile items without a price ask the customer to check with staff', async () => {
+  it('nargile says once, in the section note, to ask staff for prices', async () => {
     renderApp('/en/menu/nargile');
-    expect((await screen.findAllByText('Ask staff for the price')).length).toBeGreaterThan(0);
+    expect(await screen.findByText(/ask (the )?staff/i)).toBeInTheDocument();
+    expect(screen.queryAllByText('Ask staff for the price')).toHaveLength(0);
   });
 
   it('info shows no unconfirmed details and no review button without a verified link', async () => {

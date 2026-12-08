@@ -9,7 +9,7 @@ Trilingual (TR/EN/AR) read-only digital menu for TheOne. NemoTech client-preview
 ## Hard rules
 
 - **No deployment** and no production backend without explicit approval from Ranim.
-- **Never invent** products, prices, descriptions or promotions. Every product needs `source` (photo ID). Uncertain prices use `confidence: 'low'`; sticker prices use `origin: 'handwritten-sticker'`. Nothing is `verified` until the restaurant confirms it.
+- **Never invent** products, prices or promotions. Descriptions come from the menu; only where it has none, a short generic line may go in `src/data/descriptions.ts` (ADR-018), with no weights, counts or house-specific ingredients. Every product needs `source` (photo ID). Uncertain prices use `confidence: 'low'`; sticker prices use `origin: 'handwritten-sticker'`. Nothing is `verified` until the restaurant confirms it.
 - The reference photos (`reference/`, `WhatsApp*/`) are internal. Never commit them, copy them into `public/` or `src/`, or upload them anywhere.
 - No official logo, restaurant photos or competitor images without written permission. Licensed stock photos only as labelled group-level examples that pass `imageProblems` (`src/lib/images.ts`, ADR-014) and that Ranim approved; never on a specific dish.
 - Never report a test as passing without running it.

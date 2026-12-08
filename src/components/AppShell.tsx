@@ -82,7 +82,6 @@ export function AppShell({ children }: { children: ReactNode }) {
       <footer className="mt-16 border-t border-line px-4 py-8 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <Wordmark />
-          <p className="mt-4 max-w-2xl text-sm text-muted">{t('concept.banner')}</p>
           <p className="mt-3 text-xs text-subtle">
             {t('footer.by')} ·{' '}
             <Link to={`/${locale}/info`} className="underline underline-offset-2 hover:text-cream">

@@ -81,6 +81,8 @@ export interface Product {
   categoryId: string;
   name: LocalizedText;
   description?: LocalizedText;
+  /** True when the description was written by NemoTech, not printed on the menu (ADR-018). */
+  descriptionWritten?: boolean;
   /** `null` when the menu shows no price (for example, nargile). */
   price: Price | null;
   /** Only restaurant-owned photos of the actual dish (never an example). */

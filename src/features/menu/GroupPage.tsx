@@ -245,7 +245,12 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
               {category.note && <p className="mt-2 text-sm text-subtle">{pick(category.note)}</p>}
               <div className="grid grid-cols-[minmax(0,1fr)] gap-2.5 md:grid-cols-2 md:gap-3">
                 {products.map((p) => (
-                  <ProductRow key={p.id} product={p} promoLabel={promoLabelByProduct.get(p.id)} />
+                  <ProductRow
+                    key={p.id}
+                    product={p}
+                    promoLabel={promoLabelByProduct.get(p.id)}
+                    hideMissingPrice={!!category.note}
+                  />
                 ))}
               </div>
             </section>

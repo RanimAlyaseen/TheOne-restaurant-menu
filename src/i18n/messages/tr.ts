@@ -32,7 +32,6 @@ export const tr = {
   'menu.sections': 'Bölümler',
   'menu.groupNav': 'Menü grupları',
   'product.priceUnavailable': 'Fiyat için personele sorunuz',
-  'product.priceSticker': 'Fiyat menüde elle güncellenmiş',
   'product.priceUnclear': 'Fiyat net okunamadı',
   'image.example': 'Temsili fotoğraf',
   'image.credit': 'Fotoğraf: {credit}',
@@ -41,10 +40,7 @@ export const tr = {
   'image.exampleNote': 'Restoranın kendi yemeği değildir.',
   'product.breadcrumb': 'Sayfa konumu',
   'product.details': 'Ayrıntılar',
-  'product.showWaiter': 'Garsona gösterin',
-  'product.showWaiterHint': 'Sipariş verirken bu adı gösterebilirsiniz.',
   'product.originalName': 'Menüdeki adı',
-  'product.translationReview': 'Çeviri gözden geçirilmeyi bekliyor',
   'product.noAllergenInfo':
     'Alerjen bilgisi henüz doğrulanmadı. Alerjiniz varsa lütfen personele danışınız.',
   'product.notFound': 'Bu ürün bulunamadı.',

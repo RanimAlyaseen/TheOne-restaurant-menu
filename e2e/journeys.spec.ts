@@ -45,7 +45,7 @@ test.describe('customer journeys', () => {
     await expect(page).toHaveURL(/\/ar\/item\/sucuklu-menemen$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await expect(page.locator('html')).toHaveAttribute('lang', 'ar');
-    await expect(page.getByTestId('show-waiter')).toContainText('Sucuklu Menemen');
+    await expect(page.getByTestId('tr-name')).toContainText('Sucuklu Menemen');
 
     // 9. Returns to the homepage via the wordmark
     await page

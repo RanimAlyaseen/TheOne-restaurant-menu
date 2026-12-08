@@ -13,11 +13,14 @@ export function ProductRow({
   product,
   promoLabel,
   context,
+  hideMissingPrice = false,
 }: {
   product: Product;
   promoLabel?: string;
   /** Where the item sits on the menu, shown in search results. */
   context?: string;
+  /** The section note already says to ask staff, so don't repeat it on every row. */
+  hideMissingPrice?: boolean;
 }) {
   const { locale, pick } = useI18n();
   const name = pick(product.name);
@@ -49,8 +52,8 @@ export function ProductRow({
             {description}
           </p>
         )}
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2.5">
-          <PriceTag price={product.price} />
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2.5 empty:hidden">
+          {!(hideMissingPrice && product.price === null) && <PriceTag price={product.price} />}
           {promoLabel && (
             <span className="kicker inline-flex bg-brand px-2 py-0.5 !text-[0.625rem] text-white">
               {promoLabel}

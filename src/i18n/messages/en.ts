@@ -33,7 +33,6 @@ export const en: Messages = {
   'menu.sections': 'Sections',
   'menu.groupNav': 'Menu groups',
   'product.priceUnavailable': 'Ask staff for the price',
-  'product.priceSticker': 'Price updated by hand on the menu',
   'product.priceUnclear': 'Price not clearly legible',
   'image.example': 'Illustrative photo',
   'image.credit': 'Photo: {credit}',
@@ -42,10 +41,7 @@ export const en: Messages = {
   'image.exampleNote': "Not this restaurant's food.",
   'product.breadcrumb': 'You are here',
   'product.details': 'Details',
-  'product.showWaiter': 'Show your waiter',
-  'product.showWaiterHint': 'Show this name when you order.',
   'product.originalName': 'Name on the menu',
-  'product.translationReview': 'Translation awaiting review',
   'product.noAllergenInfo':
     'Allergen information has not been verified yet. If you have an allergy, please ask the staff.',
   'product.notFound': 'We couldn’t find this item.',

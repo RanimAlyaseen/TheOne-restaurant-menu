@@ -3,6 +3,11 @@ import { LOCALES } from '../domain/types';
 import { rejectedPhotos } from './photoAssignments';
 import { menuSnapshot as m } from './menu';
 import { imageProblems } from '../lib/images';
+import { writtenDescriptions } from './descriptions';
+import { breakfastProducts } from './products/breakfast';
+import { mainsProducts } from './products/mains';
+import { quickProducts, saladProducts } from './products/quick';
+import { dessertProducts, drinkProducts, nargileProducts } from './products/desserts-drinks';
 
 /**
  * Content-integrity checks for the transcribed dataset. These do not prove the
@@ -115,6 +120,7 @@ describe('menu dataset integrity', () => {
       ),
       noPrice: count((p) => p.price === null),
       noDescription: count((p) => !p.description),
+      writtenDescription: count((p) => !!p.descriptionWritten),
       translationReview: count((p) => !!p.translationNeedsReview),
       sourcePhotos: new Set(m.products.map((p) => p.source.photo)).size,
     }).toEqual({
@@ -122,9 +128,25 @@ describe('menu dataset integrity', () => {
       sticker: 40,
       stickerLowConfidence: 1,
       noPrice: 7,
-      noDescription: 70,
+      noDescription: 0,
+      writtenDescription: 70,
       translationReview: 20,
       sourcePhotos: 13,
     });
+  });
+
+  it('only fills descriptions the printed menu leaves blank (ADR-018)', () => {
+    const ids = new Set(m.products.map((p) => p.id));
+    for (const id of Object.keys(writtenDescriptions)) expect(ids).toContain(id);
+    for (const p of [
+      ...breakfastProducts,
+      ...quickProducts,
+      ...mainsProducts,
+      ...saladProducts,
+      ...dessertProducts,
+      ...drinkProducts,
+      ...nargileProducts,
+    ])
+      if (p.description) expect(writtenDescriptions[p.id]).toBeUndefined();
   });
 });
