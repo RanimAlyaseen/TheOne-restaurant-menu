@@ -42,12 +42,12 @@ function Info({ menu }: { menu: MenuSnapshot }) {
 
   return (
     <div className="mx-auto max-w-2xl px-4 pt-6">
-      <h1 className="font-display text-4xl font-extrabold tracking-tight">{t('info.title')}</h1>
+      <h1 className="headline text-5xl">{t('info.title')}</h1>
       <p className="mt-1 text-muted">
         {b.restaurantName} · {pick(b.branchName)}, {b.city}
       </p>
 
-      <dl className="mt-6 divide-y divide-line rounded-card border border-line px-4">
+      <dl className="mt-6 divide-y divide-line border border-line px-4">
         <Row icon="pin" label={t('info.address')}>
           {b.address ?? pending}
         </Row>
@@ -69,13 +69,13 @@ function Info({ menu }: { menu: MenuSnapshot }) {
           href={mapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="mt-4 inline-flex min-h-12 items-center rounded-full bg-cream px-5 font-semibold text-ink"
+          className="mt-4 inline-flex min-h-12 items-center bg-cream px-5 font-semibold text-ink"
         >
           {t('info.directions')}
         </a>
       )}
 
-      <section aria-labelledby="review-h" className="mt-10 rounded-card border border-line p-5">
+      <section aria-labelledby="review-h" className="mt-10 border border-line p-5">
         <h2 id="review-h" className="flex items-center gap-2 font-display text-xl font-bold">
           <Icon name="star" className="size-5 text-amber" />
           {t('info.review.title')}
@@ -86,7 +86,7 @@ function Info({ menu }: { menu: MenuSnapshot }) {
             href={reviewUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="mt-4 inline-flex min-h-12 items-center rounded-full border border-cream px-5 font-semibold"
+            className="mt-4 inline-flex min-h-12 items-center border border-cream px-5 font-semibold"
           >
             {t('info.review.cta')}
           </a>
@@ -96,7 +96,7 @@ function Info({ menu }: { menu: MenuSnapshot }) {
               type="button"
               disabled
               aria-describedby="review-pending"
-              className="min-h-12 cursor-not-allowed rounded-full border border-line px-5 font-semibold text-subtle"
+              className="min-h-12 cursor-not-allowed border border-line px-5 font-semibold text-subtle"
             >
               {t('info.review.cta')}
             </button>
@@ -107,11 +107,7 @@ function Info({ menu }: { menu: MenuSnapshot }) {
         )}
       </section>
 
-      <section
-        id="about"
-        aria-labelledby="about-h"
-        className="mt-10 scroll-mt-6 rounded-card bg-surface p-5"
-      >
+      <section id="about" aria-labelledby="about-h" className="mt-10 scroll-mt-6 bg-surface p-5">
         <h2 id="about-h" className="font-display text-xl font-bold">
           {t('info.about.title')}
         </h2>

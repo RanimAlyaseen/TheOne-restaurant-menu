@@ -1,29 +1,24 @@
-import { useI18n } from '../i18n/context';
-
-const BRANCH = { tr: 'Demo', en: 'Demo', ar: 'التجريبي' };
-
 /**
- * Temporary typographic identity. The official TheOne logo is NOT used
- * until brand permission is granted (docs/DECISIONS.md, ADR-006).
+ * Temporary typographic identity in condensed capitals. The official Big
+ * TheOne's logo is NOT used until brand permission is granted (ADR-006).
  */
-export function Wordmark({ compact = false }: { compact?: boolean }) {
-  const { pick } = useI18n();
+export function Wordmark({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
+  const lg = size === 'lg';
   return (
-    <span className={`flex flex-col ${compact ? 'items-start' : 'items-center'}`}>
+    <span className="inline-flex flex-col leading-none" lang="en" dir="ltr">
       <span
-        dir="ltr"
-        className={`font-display font-extrabold tracking-tight whitespace-nowrap text-cream ${
-          compact ? 'text-xl leading-none' : 'text-5xl leading-none sm:text-6xl'
+        className={`font-latin font-extrabold whitespace-nowrap text-cream [font-stretch:62%] ${
+          lg ? 'text-5xl tracking-[0.005em] sm:text-6xl' : 'text-[1.375rem] tracking-[0.01em]'
         }`}
       >
-        TheOne<span className="text-brand-text">’</span>s
+        THEONE
       </span>
       <span
-        className={`font-sans font-semibold uppercase text-muted ${
-          compact ? 'mt-1 text-[0.65rem] tracking-[0.2em]' : 'mt-3 text-sm tracking-[0.3em]'
+        className={`font-latin font-semibold text-muted ${
+          lg ? 'mt-2 text-xs tracking-[0.5em]' : 'mt-1 text-[0.53rem] tracking-[0.42em]'
         }`}
       >
-        {pick(BRANCH)}
+        DIGITAL MENU
       </span>
     </span>
   );

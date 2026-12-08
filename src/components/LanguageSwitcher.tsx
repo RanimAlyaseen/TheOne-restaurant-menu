@@ -15,7 +15,7 @@ export function LanguageSwitcher() {
 
   return (
     <nav aria-label={t('language.change')}>
-      <ul className="flex rounded-full border border-line bg-surface p-0.5">
+      <ul className="flex">
         {LOCALES.map((l) => {
           const active = l === locale;
           return (
@@ -27,8 +27,10 @@ export function LanguageSwitcher() {
                 lang={LOCALE_META[l].htmlLang}
                 hrefLang={LOCALE_META[l].htmlLang}
                 aria-current={active ? 'true' : undefined}
-                className={`grid min-h-10 min-w-11 place-items-center rounded-full px-2 text-sm font-semibold transition-colors ${
-                  active ? 'bg-cream text-ink' : 'text-muted hover:text-cream'
+                className={`grid min-h-11 min-w-10 place-items-center border-b-2 px-1.5 font-latin text-[0.8125rem] font-bold transition-colors ${
+                  active
+                    ? 'border-brand text-cream'
+                    : 'border-transparent text-muted hover:text-cream'
                 }`}
               >
                 <span>{SHORT[l]}</span>

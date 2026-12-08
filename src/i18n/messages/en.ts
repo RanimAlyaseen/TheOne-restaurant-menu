@@ -3,6 +3,7 @@ import type { Messages } from './tr';
 export const en: Messages = {
   'app.skipToContent': 'Skip to content',
   'concept.badge': 'Unofficial concept',
+  'concept.short': 'Concept',
   'concept.banner':
     'This is an unofficial preview prepared by NemoTech. Dishes and prices were transcribed from the printed menu on 8 December 2026 and have not yet been confirmed by the restaurant. Please order from the staff.',
   'welcome.title': 'Welcome',
@@ -14,6 +15,7 @@ export const en: Messages = {
   'home.searchPlaceholder': 'Search dishes or drinks…',
   'home.browse': 'Browse the menu',
   'home.itemCount': '{count} items',
+  'home.from': 'from {price}',
   'home.info': 'Location & contact',
   'search.clear': 'Clear search',
   'search.results': '{count} results for “{query}”',
@@ -28,7 +30,7 @@ export const en: Messages = {
   'product.priceUnclear': 'Price not clearly legible',
   'product.noDescription':
     'The printed menu has no description for this item. Staff can tell you what is in it.',
-  'image.example': 'Example photo',
+  'image.example': 'Illustrative photo',
   'image.credit': 'Photo: {credit}',
   'image.exampleNote': "Not this restaurant's food.",
   'product.breadcrumb': 'You are here',

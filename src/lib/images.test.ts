@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { MenuImage } from '../domain/types';
-import { imageProblems, isDisplayable } from './images';
+import { imageProblems, isDisplayable, srcSetFor } from './images';
 
 const example: MenuImage = {
   src: '/images/groups/breakfast.webp',
@@ -19,8 +19,17 @@ describe('image rights gate', () => {
     expect(isDisplayable(example, 'group')).toBe(true);
   });
 
-  it('never shows an example photo for a specific dish', () => {
-    expect(isDisplayable(example, 'product')).toBe(false);
+  it('allows a labelled illustrative photo on a dish (ADR-016), never an unlabelled one', () => {
+    expect(isDisplayable(example, 'product')).toBe(true);
+    expect(isDisplayable({ ...example, isExample: false }, 'product')).toBe(false);
+  });
+
+  it('builds AVIF and WebP srcsets from the width list', () => {
+    const multi: MenuImage = { ...example, src: '/images/stock/x-960.webp', widths: [480, 960] };
+    expect(srcSetFor(multi, 'avif')).toBe(
+      '/images/stock/x-480.avif 480w, /images/stock/x-960.avif 960w',
+    );
+    expect(isDisplayable({ ...multi, src: '/images/stock/x-480.webp' }, 'product')).toBe(false);
   });
 
   it('accepts a restaurant-owned photo of the dish', () => {

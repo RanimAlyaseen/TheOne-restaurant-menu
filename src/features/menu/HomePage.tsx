@@ -43,50 +43,49 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   };
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-6">
+    <div className="mx-auto max-w-7xl pt-4">
       <h1 className="sr-only">
         TheOne {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
       </h1>
 
-      <div className="mx-auto max-w-2xl">
+      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:mx-0 lg:max-w-xl">
         <SearchBox value={query} onChange={setQuery} focusOnMount={autoFocus} />
       </div>
 
       {searching ? (
-        <div className="mx-auto max-w-2xl">
+        <div className="mx-auto max-w-3xl px-4 sm:px-6">
           <SearchResults query={deferredQuery.trim()} results={results} menu={menu} />
         </div>
       ) : (
         <>
           {/* Menu first: finding food is the main job; the promotion comes after (UX-REVIEW). */}
-          <section aria-labelledby="browse-heading" className="mt-6">
-            <h2
-              id="browse-heading"
-              className="mb-3 font-display text-sm font-semibold uppercase tracking-[0.16em] text-subtle"
-            >
+          <section aria-labelledby="browse-heading" className="mt-4">
+            <h2 id="browse-heading" className="sr-only">
               {t('home.browse')}
             </h2>
             <GroupTiles groups={groups} />
           </section>
 
           {promos.length > 0 && (
-            <div className="mt-6 grid gap-3 md:grid-cols-2">
+            <div className="mt-8 grid gap-3 px-4 sm:px-6 md:grid-cols-2">
               {promos.map((p) => (
                 <PromoCard key={p.id} promo={p} menu={menu} />
               ))}
             </div>
           )}
 
-          <Link
-            to={`/${locale}/info`}
-            className="mt-6 flex min-h-14 items-center justify-between gap-3 rounded-card border border-line px-4 text-muted hover:text-cream"
-          >
-            <span className="flex items-center gap-3">
-              <Icon name="pin" className="size-5 text-brand-text" />
-              {t('home.info')}
-            </span>
-            <Icon name="chevron" className="size-5 rtl:rotate-180" />
-          </Link>
+          <div className="px-4 sm:px-6">
+            <Link
+              to={`/${locale}/info`}
+              className="mt-8 flex min-h-14 items-center justify-between gap-3 border-y border-line text-muted hover:text-cream"
+            >
+              <span className="flex items-center gap-3">
+                <Icon name="pin" className="size-5 text-brand-text" />
+                {t('home.info')}
+              </span>
+              <Icon name="chevron" className="size-5 rtl:rotate-180" />
+            </Link>
+          </div>
         </>
       )}
       {searching && results.length === 0 && (

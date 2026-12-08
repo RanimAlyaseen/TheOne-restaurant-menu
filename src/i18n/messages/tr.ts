@@ -2,6 +2,7 @@
 export const tr = {
   'app.skipToContent': 'İçeriğe geç',
   'concept.badge': 'Resmi olmayan konsept',
+  'concept.short': 'Konsept',
   'concept.banner':
     'Bu, NemoTech tarafından hazırlanmış resmi olmayan bir önizlemedir. Ürün ve fiyatlar 8 Aralık 2026 tarihli basılı menüden aktarılmıştır; restoran tarafından henüz onaylanmamıştır. Siparişinizi lütfen personele veriniz.',
   'welcome.title': 'Hoş geldiniz',
@@ -13,6 +14,7 @@ export const tr = {
   'home.searchPlaceholder': 'Yemek veya içecek ara…',
   'home.browse': 'Menüye göz atın',
   'home.itemCount': '{count} ürün',
+  'home.from': '{price} ve üzeri',
   'home.info': 'Konum ve iletişim',
   'search.clear': 'Aramayı temizle',
   'search.results': '“{query}” için {count} sonuç',
@@ -27,7 +29,7 @@ export const tr = {
   'product.priceUnclear': 'Fiyat net okunamadı',
   'product.noDescription':
     'Basılı menüde bu ürün için açıklama yok. İçeriği personele sorabilirsiniz.',
-  'image.example': 'Örnek fotoğraf',
+  'image.example': 'Temsili fotoğraf',
   'image.credit': 'Fotoğraf: {credit}',
   'image.exampleNote': 'Restoranın kendi yemeği değildir.',
   'product.breadcrumb': 'Sayfa konumu',

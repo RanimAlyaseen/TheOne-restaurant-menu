@@ -1,15 +1,19 @@
 import type { MenuImage } from '../domain/types';
 
-/** Where an image is used. Example photos are allowed only for whole groups. */
+/** Where an image is used. */
 export type ImageUse = 'group' | 'product';
 
 /**
- * Rights and safety gate for every photo (ADR-014). Returns the reasons an
- * image must not be shown; an empty list means it may be displayed.
+ * Rights and safety gate for every photo (ADR-014, changed by ADR-016).
+ * Returns the reasons an image must not be shown; an empty list means it may
+ * be displayed. Stock photos may now illustrate a single dish too (Ranim's
+ * decision, 8 Dec 2026), but they must always be labelled as illustrative and
+ * carry their licence source.
  */
 export function imageProblems(image: MenuImage, use: ImageUse): string[] {
+  void use;
   const problems: string[] = [];
-  if (!/^\/images\/[a-z0-9/_-]+\.(webp|avif|jpg)$/.test(image.src)) {
+  if (!/^\/images\/[a-z0-9/_-]+\.(webp|avif|jpg)$/i.test(image.src)) {
     problems.push('src must be a same-origin file under /images/');
   }
   if (!(image.width > 0 && image.height > 0)) problems.push('width and height are required');
@@ -25,11 +29,20 @@ export function imageProblems(image: MenuImage, use: ImageUse): string[] {
   if (image.license !== 'restaurant-owned' && !image.isExample) {
     problems.push('stock photos must be labelled as examples');
   }
-  if (use === 'product' && image.isExample) {
-    problems.push('a specific dish may only show a photo of that dish from the restaurant');
+  if (image.widths) {
+    const max = Math.max(...image.widths);
+    if (!image.src.endsWith(`-${max}.webp`)) problems.push('src must be the largest WebP variant');
   }
   return problems;
 }
 
 export const isDisplayable = (image: MenuImage | undefined, use: ImageUse): image is MenuImage =>
   !!image && imageProblems(image, use).length === 0;
+
+/** `srcset` for one format, or undefined when the image has a single file. */
+export function srcSetFor(image: MenuImage, format: 'avif' | 'webp'): string | undefined {
+  if (!image.widths?.length) return undefined;
+  const max = Math.max(...image.widths);
+  const base = image.src.slice(0, -`-${max}.webp`.length);
+  return image.widths.map((w) => `${base}-${w}.${format} ${w}w`).join(', ');
+}

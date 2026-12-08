@@ -1,9 +1,8 @@
 import { Link } from 'react-router';
 import type { MenuSnapshot, Promotion } from '../../domain/types';
-import { Icon } from '../../components/Icon';
 import { useI18n } from '../../i18n/context';
 
-/** Compact campaign card. Example campaigns are always labelled as examples. */
+/** A red campaign slab. Example campaigns are always stamped as examples. */
 export function PromoCard({ promo, menu }: { promo: Promotion; menu: MenuSnapshot }) {
   const { locale, pick, t } = useI18n();
   const products = promo.productIds
@@ -13,32 +12,30 @@ export function PromoCard({ promo, menu }: { promo: Promotion; menu: MenuSnapsho
   return (
     <section
       aria-labelledby={`promo-${promo.id}`}
-      className="relative overflow-hidden rounded-card border border-brand/50 bg-gradient-to-br from-brand-strong/35 to-surface p-5"
+      className="bg-brand-strong p-5 text-white"
       data-testid="promo"
     >
-      <p className="flex flex-wrap items-center gap-2 text-xs font-semibold uppercase tracking-wider">
-        <span className="inline-flex items-center gap-1 text-brand-text">
-          <Icon name="tag" className="size-4" /> {t('promo.label')}
-        </span>
+      <p className="flex flex-wrap items-center gap-2">
+        <span className="kicker bg-ink px-2 py-1 text-cream">{t('promo.label')}</span>
         {promo.isExample && (
-          <span className="rounded-full border border-amber/70 px-2 py-0.5 text-amber">
+          <span className="kicker border border-white/80 px-2 py-0.5 text-white">
             {t('promo.example')}
           </span>
         )}
       </p>
-      <h2 id={`promo-${promo.id}`} className="mt-2 font-display text-2xl font-bold text-cream">
+      <h2 id={`promo-${promo.id}`} className="headline mt-3 text-[clamp(2rem,9vw,3rem)]">
         {pick(promo.title)}
       </h2>
-      <p className="mt-1 text-muted">{pick(promo.description)}</p>
+      <p className="mt-2">{pick(promo.description)}</p>
       {products.length > 0 && (
-        <p className="mt-3 text-sm text-muted">
+        <p className="mt-3 text-sm">
           {t('promo.appliesTo')}:{' '}
           {products.map((p, i) => (
             <span key={p.id}>
               {i > 0 && ', '}
               <Link
                 to={`/${locale}/item/${p.id}`}
-                className="font-semibold text-cream underline underline-offset-2"
+                className="font-semibold underline underline-offset-2"
               >
                 {pick(p.name)}
               </Link>
@@ -46,7 +43,7 @@ export function PromoCard({ promo, menu }: { promo: Promotion; menu: MenuSnapsho
           ))}
         </p>
       )}
-      <p className="mt-3 text-xs text-subtle">{pick(promo.terms)}</p>
+      <p className="mt-3 text-xs text-white/90">{pick(promo.terms)}</p>
     </section>
   );
 }

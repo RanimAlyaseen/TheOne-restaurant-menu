@@ -1,16 +1,20 @@
 import type { MenuSnapshot } from '../domain/types';
 import { branch } from './branch';
 import { categories, groups } from './categories';
+import { groupPhotos, productPhotos, welcomePhoto } from './photoAssignments';
+import { photos } from './photos';
 import { breakfastProducts } from './products/breakfast';
 import { mainsProducts } from './products/mains';
 import { quickProducts, saladProducts } from './products/quick';
 import { dessertProducts, drinkProducts, nargileProducts } from './products/desserts-drinks';
 import { promotions } from './promotions';
 
+const photo = (id: string | undefined) => (id ? photos[id] : undefined);
+
 /** The complete static dataset, transcribed from the 15 reference photos (8 Dec 2026). */
 export const menuSnapshot: MenuSnapshot = {
-  branch,
-  groups,
+  branch: { ...branch, coverImage: photo(welcomePhoto) },
+  groups: groups.map((g) => ({ ...g, image: g.image ?? photo(groupPhotos[g.id]) })),
   categories,
   products: [
     ...breakfastProducts,
@@ -20,7 +24,7 @@ export const menuSnapshot: MenuSnapshot = {
     ...dessertProducts,
     ...drinkProducts,
     ...nargileProducts,
-  ],
+  ].map((p) => ({ ...p, image: p.image ?? photo(productPhotos[p.id]) })),
   promotions,
   sourceDate: '2026-12-08',
 };

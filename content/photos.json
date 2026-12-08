@@ -1,0 +1,114 @@
+[
+  {
+    "id": "64zZ_h_HCTs",
+    "file": "64zZ_h_HCTs.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Igor Sporynin",
+    "sourceUrl": "https://unsplash.com/photos/64zZ_h_HCTs",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Masada küçük kaselerde serpme kahvaltı",
+      "en": "A spread of small breakfast dishes on the table",
+      "ar": "تشكيلة فطور في أطباق صغيرة على الطاولة"
+    }
+  },
+  {
+    "id": "pe9dvM1rQkM",
+    "file": "pe9dvM1rQkM.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Tim Toomey",
+    "sourceUrl": "https://unsplash.com/photos/pe9dvM1rQkM",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Patates kızartmalı dilimlenmiş ızgara et",
+      "en": "Sliced grilled steak with fries",
+      "ar": "شرائح لحم مشوي مع بطاطا مقلية"
+    }
+  },
+  {
+    "id": "AFX6POIAG-w",
+    "file": "AFX6POIAG-w.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Diego Arenas de Rodrigo",
+    "sourceUrl": "https://unsplash.com/photos/AFX6POIAG-w",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Ahşap tahtada burger ve patates kızartması",
+      "en": "A burger with fries on a wooden board",
+      "ar": "برغر مع بطاطا مقلية على لوح خشبي"
+    }
+  },
+  {
+    "id": "FK-UKNip0pE",
+    "file": "FK-UKNip0pE.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Chris Tweten",
+    "sourceUrl": "https://unsplash.com/photos/FK-UKNip0pE",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Krutonlu sezar salata",
+      "en": "Caesar salad with croutons",
+      "ar": "سلطة سيزر مع خبز محمص"
+    }
+  },
+  {
+    "id": "hszGPnZGB3A",
+    "file": "hszGPnZGB3A.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Med Wael Laraiedh",
+    "sourceUrl": "https://unsplash.com/photos/hszGPnZGB3A",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Ahşap masada bir dilim cheesecake",
+      "en": "A slice of cheesecake on a wooden table",
+      "ar": "قطعة تشيز كيك على طاولة خشبية"
+    }
+  },
+  {
+    "id": "_tLxpvQtrDE",
+    "file": "_tLxpvQtrDE.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Zeki Okur",
+    "sourceUrl": "https://unsplash.com/photos/_tLxpvQtrDE",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Kilim desenli masada ince belli bardakta çay",
+      "en": "Turkish tea in a tulip glass on a kilim",
+      "ar": "شاي تركي في كأس على سجادة كليم"
+    }
+  },
+  {
+    "id": "Sw7dClRfLk0",
+    "file": "Sw7dClRfLk0.jpg",
+    "use": "cover",
+    "ratio": 1.3333333333333333,
+    "photographer": "Alena Plotnikova",
+    "sourceUrl": "https://unsplash.com/photos/Sw7dClRfLk0",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Masada dumanı tüten nargile",
+      "en": "A hookah with smoke on a table",
+      "ar": "نرجيلة يتصاعد منها الدخان على طاولة"
+    }
+  },
+  {
+    "id": "dZ-HI4EuWcA",
+    "file": "dZ-HI4EuWcA.jpg",
+    "use": "cover",
+    "ratio": null,
+    "photographer": "Madie Hamilton",
+    "sourceUrl": "https://unsplash.com/photos/dZ-HI4EuWcA",
+    "license": "Unsplash License",
+    "alt": {
+      "tr": "Döküm tavada biftek ve patates",
+      "en": "Steak and potatoes in a cast-iron pan",
+      "ar": "ستيك وبطاطا في مقلاة حديدية"
+    }
+  }
+]

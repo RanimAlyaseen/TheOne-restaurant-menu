@@ -28,7 +28,7 @@ export function MenuGate({
         <button
           type="button"
           onClick={retry}
-          className="mt-6 min-h-12 rounded-full bg-cream px-6 font-semibold text-ink"
+          className="mt-6 min-h-12 bg-cream px-6 font-semibold text-ink"
         >
           {t('error.retry')}
         </button>

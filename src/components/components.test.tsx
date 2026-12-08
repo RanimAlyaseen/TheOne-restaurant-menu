@@ -108,7 +108,7 @@ describe('MenuPhoto', () => {
     expect(img).toHaveAttribute('width', '1200');
     expect(img).toHaveAttribute('height', '675');
     expect(img).toHaveAttribute('loading', 'lazy');
-    expect(screen.getByText('Example photo')).toBeVisible();
+    expect(screen.getByText('Illustrative photo')).toBeVisible();
   });
 
   it('shows no example label on restaurant-owned photos', () => {
@@ -117,7 +117,7 @@ describe('MenuPhoto', () => {
         image={{ ...image, license: 'restaurant-owned', sourceUrl: null, isExample: false }}
       />,
     );
-    expect(screen.queryByText('Example photo')).toBeNull();
+    expect(screen.queryByText('Illustrative photo')).toBeNull();
   });
 });
 

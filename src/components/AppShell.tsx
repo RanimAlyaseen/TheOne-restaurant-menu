@@ -28,31 +28,40 @@ function useFocusHeadingOnNavigate() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { locale, t } = useI18n();
   useFocusHeadingOnNavigate();
+
   return (
     <div className="flex min-h-dvh flex-col">
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:rounded-lg focus:bg-cream focus:px-4 focus:py-2 focus:text-ink"
+        className="sr-only focus:not-sr-only focus:fixed focus:start-3 focus:top-3 focus:z-50 focus:bg-brand focus:px-4 focus:py-2 focus:text-white"
       >
         {t('app.skipToContent')}
       </a>
 
-      <p className="bg-brand px-4 py-1.5 text-center text-xs font-medium text-white">
-        <Link to={`/${locale}/info#about`} className="underline-offset-2 hover:underline">
-          <Icon name="info" className="me-1 inline size-3.5 align-[-2px]" />
-          {t('concept.badge')}
-        </Link>
-      </p>
-
       <header className="border-b border-line bg-ink">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-3 px-4 py-3">
-          <Link to={`/${locale}`} className="min-w-0 rounded-md">
-            <Wordmark compact />
-          </Link>
-          <div className="flex flex-wrap items-center gap-2">
+        <div className="mx-auto flex min-h-14 max-w-7xl items-center justify-between gap-3 px-4 sm:px-6">
+          <div className="flex min-w-0 items-center gap-2.5">
+            <Link
+              to={`/${locale}`}
+              className="block shrink-0"
+              aria-label={`TheOne, ${t('menu.backToMenu')}`}
+            >
+              <Wordmark />
+            </Link>
+            <Link
+              to={`/${locale}/info#about`}
+              title={t('concept.badge')}
+              className="kicker shrink-0 border border-brand-text/70 px-1.5 py-0.5 !text-[0.625rem] text-brand-text hover:bg-brand hover:text-white"
+            >
+              {t('concept.short')}
+              <span className="sr-only"> · {t('concept.badge')}</span>
+            </Link>
+          </div>
+
+          <div className="flex items-center gap-1">
             <Link
               to={`/${locale}?focus=search`}
-              className="hidden size-10 place-items-center rounded-full border border-line text-muted hover:text-cream min-[360px]:grid"
+              className="hidden size-11 place-items-center text-muted hover:text-cream min-[360px]:grid"
               aria-label={t('home.searchLabel')}
             >
               <Icon name="search" className="size-5" />
@@ -66,13 +75,17 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="mt-12 border-t border-line px-4 py-6 text-center text-xs text-subtle">
-        <p>
-          {t('footer.by')} ·{' '}
-          <Link to={`/${locale}/info`} className="underline underline-offset-2">
-            {t('home.info')}
-          </Link>
-        </p>
+      <footer className="mt-16 border-t border-line px-4 py-8 sm:px-6">
+        <div className="mx-auto max-w-7xl">
+          <Wordmark />
+          <p className="mt-4 max-w-2xl text-sm text-muted">{t('concept.banner')}</p>
+          <p className="mt-3 text-xs text-subtle">
+            {t('footer.by')} ·{' '}
+            <Link to={`/${locale}/info`} className="underline underline-offset-2 hover:text-cream">
+              {t('home.info')}
+            </Link>
+          </p>
+        </div>
       </footer>
     </div>
   );

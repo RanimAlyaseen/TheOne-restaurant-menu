@@ -6,6 +6,8 @@ import { useI18n } from '../../i18n/context';
 import type { GroupView } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { ProductRow } from '../product/ProductRow';
+import { MenuPhoto } from '../../components/MenuPhoto';
+import { isDisplayable } from '../../lib/images';
 import { NotFoundPage } from './NotFoundPage';
 
 export function GroupPage() {
@@ -97,9 +99,9 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
 
   return (
     <>
-      <div className="sticky top-0 z-30 [@media(max-height:480px)]:static border-b border-line bg-ink/95 backdrop-blur supports-[backdrop-filter]:bg-ink/85">
-        <nav aria-label={t('menu.groupNav')} className="mx-auto max-w-6xl">
-          <ul className="scroller flex gap-1 overflow-x-auto px-3 pt-2">
+      <div className="sticky top-0 z-30 border-b border-line bg-ink/95 backdrop-blur supports-[backdrop-filter]:bg-ink/85 [@media(max-height:480px)]:static">
+        <nav aria-label={t('menu.groupNav')} className="mx-auto max-w-7xl">
+          <ul className="scroller flex gap-1 overflow-x-auto px-2.5">
             {groups.map(({ group }) => {
               const active = group.id === view.group.id;
               return (
@@ -107,7 +109,7 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
                   <Link
                     to={`/${locale}/menu/${group.id}`}
                     aria-current={active ? 'page' : undefined}
-                    className={`inline-flex min-h-11 items-center border-b-[3px] px-3 font-display text-[0.95rem] font-semibold whitespace-nowrap transition-colors ${
+                    className={`kicker inline-flex min-h-11 items-center border-b-2 px-2.5 whitespace-nowrap transition-colors ${
                       active
                         ? 'border-brand text-cream'
                         : 'border-transparent text-muted hover:text-cream'
@@ -121,8 +123,8 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
           </ul>
         </nav>
         {view.sections.length > 1 && (
-          <nav aria-label={t('menu.sections')} className="mx-auto max-w-6xl">
-            <ul ref={chipsRef} className="scroller flex gap-2 overflow-x-auto px-4 py-2.5">
+          <nav aria-label={t('menu.sections')} className="mx-auto max-w-7xl">
+            <ul ref={chipsRef} className="scroller flex gap-1.5 overflow-x-auto px-4 py-2 sm:px-6">
               {view.sections.map(({ category }) => {
                 const active = category.id === current;
                 return (
@@ -132,7 +134,7 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
                       onClick={(e) => jumpToSection(e, category.id)}
                       data-section={category.id}
                       aria-current={active ? 'location' : undefined}
-                      className={`inline-flex min-h-10 items-center rounded-full border px-3.5 text-sm font-medium whitespace-nowrap transition-colors ${
+                      className={`inline-flex min-h-10 items-center border px-3 text-sm font-semibold whitespace-nowrap transition-colors ${
                         active
                           ? 'border-cream bg-cream text-ink'
                           : 'border-line text-muted hover:border-muted hover:text-cream'
@@ -148,29 +150,50 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
         )}
       </div>
 
-      <div className="mx-auto max-w-6xl px-2 pt-4 sm:px-4">
-        <h1 className="px-2 pt-2 font-display text-4xl font-extrabold tracking-tight sm:text-5xl">
-          {pick(view.group.name)}
-        </h1>
-        <div>
-          {view.sections.map(({ category, products }) => (
+      <div className="mx-auto max-w-7xl">
+        <header className="lg:grid lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-8 lg:px-6 lg:pt-8">
+          {isDisplayable(view.group.image, 'group') && (
+            <MenuPhoto
+              image={view.group.image}
+              eager
+              sizes="(min-width: 1024px) 50vw, 100vw"
+              className="aspect-[16/9] w-full lg:order-2 lg:max-h-[380px]"
+            />
+          )}
+          <div className="relative -mt-8 bg-ink px-4 pt-4 me-[12%] sm:px-6 lg:m-0 lg:p-0">
+            <p className="index-n">
+              {String(groups.findIndex((g) => g.group.id === view.group.id) + 1).padStart(2, '0')}
+            </p>
+            <h1 className="headline mt-2 text-[clamp(2.75rem,13vw,5.5rem)]">
+              {pick(view.group.name)}
+            </h1>
+            <p className="mt-2 text-sm text-muted">
+              {pick(view.group.hint)} · {t('home.itemCount', { count: view.productCount })}
+            </p>
+          </div>
+        </header>
+
+        <div className="px-4 sm:px-6">
+          {view.sections.map(({ category, products }, i) => (
             <section
               key={category.id}
               id={category.id}
               aria-labelledby={`${category.id}-h`}
-              className="mt-8"
+              className="mt-10"
             >
-              <h2
-                id={`${category.id}-h`}
-                className="flex items-center gap-3 px-2 font-display text-2xl font-bold"
-              >
-                <span aria-hidden="true" className="h-6 w-1.5 rounded-full bg-brand" />
-                {pick(category.name)}
-              </h2>
-              {category.note && (
-                <p className="mt-1 px-2 ps-6.5 text-sm text-subtle">{pick(category.note)}</p>
-              )}
-              <div className="mt-2 grid divide-y divide-line/60 md:grid-cols-2 md:gap-x-4 md:gap-y-1 md:divide-y-0">
+              <div className="flex items-baseline gap-3 border-b-2 border-cream pb-2">
+                <span className="index-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
+                </span>
+                <h2 id={`${category.id}-h`} className="headline text-[clamp(1.75rem,7vw,2.5rem)]">
+                  {pick(category.name)}
+                </h2>
+                <span className="ms-auto shrink-0 text-xs text-subtle">
+                  {t('home.itemCount', { count: products.length })}
+                </span>
+              </div>
+              {category.note && <p className="mt-2 text-sm text-subtle">{pick(category.note)}</p>}
+              <div className="md:grid md:grid-cols-2 md:gap-x-10">
                 {products.map((p) => (
                   <ProductRow key={p.id} product={p} promoLabel={promoLabelByProduct.get(p.id)} />
                 ))}

@@ -3,6 +3,7 @@ import type { Messages } from './tr';
 export const ar: Messages = {
   'app.skipToContent': 'انتقل إلى المحتوى',
   'concept.badge': 'نموذج غير رسمي',
+  'concept.short': 'نموذج',
   'concept.banner':
     'هذه معاينة غير رسمية أعدّتها NemoTech. نُقلت الأطباق والأسعار من القائمة المطبوعة بتاريخ 8 ديسمبر 2026 ولم يؤكدها المطعم بعد. يرجى الطلب من الموظفين.',
   'welcome.title': 'أهلاً وسهلاً',
@@ -14,6 +15,7 @@ export const ar: Messages = {
   'home.searchPlaceholder': 'ابحث عن طبق أو مشروب…',
   'home.browse': 'تصفّح القائمة',
   'home.itemCount': '{count} صنفاً',
+  'home.from': 'ابتداءً من {price}',
   'home.info': 'الموقع والتواصل',
   'search.clear': 'مسح البحث',
   'search.results': '{count} نتيجة لـ «{query}»',

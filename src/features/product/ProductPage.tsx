@@ -40,10 +40,10 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const backHref = `/${locale}/menu/${group.id}#${category.id}`;
 
   return (
-    <article className="mx-auto max-w-2xl px-4 pt-4">
+    <article className="mx-auto max-w-5xl px-4 pt-3 sm:px-6 md:grid md:grid-cols-2 md:gap-x-10">
       <nav
         aria-label={t('product.breadcrumb')}
-        className="flex items-center gap-1 text-sm text-muted"
+        className="flex items-center gap-1 text-sm text-muted md:col-span-2"
       >
         <Link
           to={backHref}
@@ -54,7 +54,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
               navigate(-1);
             }
           }}
-          className="inline-flex min-h-11 items-center gap-1 rounded-full pe-3 hover:text-cream"
+          className="inline-flex min-h-11 items-center gap-1 pe-3 font-semibold hover:text-cream"
         >
           <Icon name="back" className="size-5 rtl:rotate-180" />
           {t('product.back')}
@@ -66,76 +66,79 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
       </nav>
 
       {isDisplayable(product.image, 'product') && (
-        <MenuPhoto image={product.image} eager className="mt-4 aspect-[4/3] w-full rounded-card" />
+        <MenuPhoto
+          image={product.image}
+          eager
+          sizes="(min-width: 768px) 480px, 100vw"
+          className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 md:row-span-6 md:mt-4"
+        />
       )}
-      <header className="mt-4">
-        <h1 className="font-display text-4xl leading-tight font-extrabold tracking-tight">
-          {pick(product.name)}
-        </h1>
-        <div className="mt-3">
-          <PriceTag price={product.price} size="lg" />
-        </div>
-      </header>
+      <div>
+        <header className="mt-5 md:mt-4">
+          <h1 className="headline text-[clamp(2.5rem,11vw,4rem)]">{pick(product.name)}</h1>
+          <div className="mt-4">
+            <PriceTag price={product.price} size="lg" />
+          </div>
+        </header>
 
-      {product.description ? (
-        <p className="mt-5 text-lg leading-relaxed text-muted">{pick(product.description)}</p>
-      ) : (
-        <p className="mt-5 text-base leading-relaxed text-subtle">{t('product.noDescription')}</p>
-      )}
-      {category.note && <p className="mt-3 text-sm text-subtle">{pick(category.note)}</p>}
-
-      {promos.map((promo) => (
-        <p
-          key={promo.id}
-          className="mt-5 rounded-xl border border-brand/50 bg-brand/10 px-4 py-3 text-sm"
-        >
-          <span className="font-semibold text-brand-text">
-            {t('promo.label')}
-            {promo.isExample && ` · ${t('promo.example')}`}:
-          </span>{' '}
-          {pick(promo.title)}
-        </p>
-      ))}
-
-      <section
-        aria-labelledby="waiter-h"
-        className="mt-8 rounded-card bg-cream p-5 text-ink"
-        data-testid="show-waiter"
-      >
-        <h2
-          id="waiter-h"
-          className="text-xs font-bold uppercase tracking-[0.16em] text-brand-strong"
-        >
-          {t('product.showWaiter')}
-        </h2>
-        <p lang="tr" dir="ltr" className="mt-2 font-display text-3xl leading-tight font-extrabold">
-          {product.name.tr}
-        </p>
-        <p className="mt-2 text-sm text-ink/70">{t('product.showWaiterHint')}</p>
-      </section>
-
-      <section aria-label={t('product.details')} className="mt-6 space-y-3 text-sm text-muted">
-        <p className="flex gap-2">
-          <Icon name="info" className="mt-0.5 size-4 shrink-0 text-amber" />
-          {t('product.noAllergenInfo')}
-        </p>
-        {product.price?.origin === 'handwritten-sticker' && (
-          <p className="flex gap-2">
-            <Icon name="tag" className="mt-0.5 size-4 shrink-0 text-subtle" />
-            {t('product.priceSticker')}
-            {product.price.confidence === 'low' && ` · ${t('product.priceUnclear')}`}
-          </p>
+        {product.description ? (
+          <p className="mt-5 text-lg leading-relaxed text-muted">{pick(product.description)}</p>
+        ) : (
+          <p className="mt-5 text-base leading-relaxed text-subtle">{t('product.noDescription')}</p>
         )}
-        {locale !== 'tr' && product.translationNeedsReview && (
-          <p className="flex gap-2">
-            <Icon name="globe" className="mt-0.5 size-4 shrink-0 text-subtle" />
-            {t('product.translationReview')}
+        {category.note && <p className="mt-3 text-sm text-subtle">{pick(category.note)}</p>}
+
+        {promos.map((promo) => (
+          <p key={promo.id} className="mt-5 border-s-4 border-brand bg-surface px-4 py-3 text-sm">
+            <span className="font-semibold text-brand-text">
+              {t('promo.label')}
+              {promo.isExample && ` · ${t('promo.example')}`}:
+            </span>{' '}
+            {pick(promo.title)}
           </p>
-        )}
-        <p className="text-xs text-subtle">
-          {t('product.source', { photo: product.source.photo })}
-        </p>
-      </section>
+        ))}
+
+        <section
+          aria-labelledby="waiter-h"
+          className="mt-8 bg-cream p-5 text-ink"
+          data-testid="show-waiter"
+        >
+          <h2 id="waiter-h" className="kicker text-brand-strong">
+            {t('product.showWaiter')}
+          </h2>
+          <p
+            lang="tr"
+            dir="ltr"
+            className="mt-2 font-latin text-3xl leading-tight font-extrabold [font-stretch:80%]"
+          >
+            {product.name.tr}
+          </p>
+          <p className="mt-2 text-sm text-ink/70">{t('product.showWaiterHint')}</p>
+        </section>
+
+        <section aria-label={t('product.details')} className="mt-6 space-y-3 text-sm text-muted">
+          <p className="flex gap-2">
+            <Icon name="info" className="mt-0.5 size-4 shrink-0 text-amber" />
+            {t('product.noAllergenInfo')}
+          </p>
+          {product.price?.origin === 'handwritten-sticker' && (
+            <p className="flex gap-2">
+              <Icon name="tag" className="mt-0.5 size-4 shrink-0 text-subtle" />
+              {t('product.priceSticker')}
+              {product.price.confidence === 'low' && ` · ${t('product.priceUnclear')}`}
+            </p>
+          )}
+          {locale !== 'tr' && product.translationNeedsReview && (
+            <p className="flex gap-2">
+              <Icon name="globe" className="mt-0.5 size-4 shrink-0 text-subtle" />
+              {t('product.translationReview')}
+            </p>
+          )}
+          <p className="text-xs text-subtle">
+            {t('product.source', { photo: product.source.photo })}
+          </p>
+        </section>
+      </div>
     </article>
   );
 }

@@ -26,7 +26,7 @@ export function SearchResults({
     <section aria-live="polite" aria-atomic="false" className="mt-4">
       {results.length === 0 ? (
         <div
-          className="rounded-card border border-dashed border-line px-5 py-8 text-center"
+          className="border border-dashed border-line px-5 py-8 text-center"
           data-testid="search-empty"
         >
           <h2 className="font-display text-xl font-semibold">
@@ -37,10 +37,10 @@ export function SearchResults({
         </div>
       ) : (
         <>
-          <h2 className="px-1 text-sm text-muted" data-testid="search-count">
+          <h2 className="kicker mt-2 text-muted" data-testid="search-count">
             {t('search.results', { count: results.length, query })}
           </h2>
-          <div className="mt-2 divide-y divide-line/60">
+          <div className="mt-1">
             {results.map((p) => (
               <ProductRow key={p.id} product={p} context={contextFor(p)} />
             ))}

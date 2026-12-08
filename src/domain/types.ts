@@ -45,7 +45,8 @@ export interface SourceReference {
 
 export type Availability = 'available' | 'unavailable' | 'unknown';
 
-export type ImageLicense = 'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0';
+export type ImageLicense =
+  'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0' | 'public-domain' | 'cc-by';
 
 /**
  * A photo with its rights recorded next to it. `src` must be a same-origin
@@ -64,6 +65,11 @@ export interface MenuImage {
   sourceUrl: string | null;
   /** True for illustrative stock photos that do not show this restaurant's food. */
   isExample: boolean;
+  /**
+   * Widths available as `<base>-<w>.avif` and `<base>-<w>.webp` next to `src`,
+   * where `src` is the largest WebP. Omit for a single file.
+   */
+  widths?: number[];
 }
 
 export interface Product {
@@ -136,6 +142,8 @@ export interface Branch {
   mapsUrl: string | null;
   googleReviewUrl: string | null;
   openingHours: LocalizedText | null;
+  /** Photo for the language screen; a labelled example until the restaurant sends its own. */
+  coverImage?: MenuImage;
 }
 
 export interface MenuSnapshot {

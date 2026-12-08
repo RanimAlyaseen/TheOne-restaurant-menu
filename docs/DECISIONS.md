@@ -73,3 +73,10 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 ## ADR-015 Private preview behind Cloudflare Access (prepared, not applied)
 
 **Status:** proposed; configuration in `deploy/cloudflare/`. Supersedes the hosting part of ADR-011. **Decision:** Direct Upload Pages project (no Git integration, so nothing deploys automatically), two Access applications covering the production hostname and `*.` preview hostnames, One-time PIN login, named-email allowlist only, 24 h sessions. `npm run check:dist` guards what is uploaded; `scripts/verify-private-preview.sh` proves anonymous visitors are redirected to Access. Nothing is created until Ranim approves.
+
+## ADR-016 Concept B design and a labelled photo on every dish
+
+**Status:** accepted by Ranim on 8 Dec 2026 (Gate 2). Changes ADR-014 and the visual parts of `docs/DESIGN-SYSTEM.md`.
+**Context:** The Gate 2 prototypes (`design/concepts/`, branch `design/concepts`) compared a warm cream direction (A) with a bold black and red editorial one (B). Ranim chose B and asked for a photo on every dish and drink.
+**Decision:** The app uses Concept B: black, cream and one signal red; Archivo condensed capitals for headings; Alexandria for Arabic headings and Noto Naskh Arabic for Arabic reading text (from Concept A); numbered index; printed-menu rows with dotted price leaders. Every product may now carry a licensed stock photo. The rights gate (`imageProblems`) still requires a same-origin file, fixed size, alt text in three languages, a credit, the licence page, and `isExample: true` for every stock photo, which shows a visible "Illustrative photo" label. Licence evidence is in `content/photos.json` and `docs/PHOTOS.md`; `scripts/process-photos.py` makes the AVIF and WebP variants and `src/data/photos.ts`.
+**Consequences:** Guests see food everywhere, but none of the photos shows this restaurant's own dishes. They must be replaced with the restaurant's photos before any public launch, and the label stays until then.

@@ -9,17 +9,24 @@ import { formatPrice, isValidPrice } from '../lib/price';
 export function PriceTag({ price, size = 'md' }: { price: Price | null; size?: 'md' | 'lg' }) {
   const { locale, t } = useI18n();
   if (!isValidPrice(price)) {
-    return <span className="text-sm text-muted">{t('product.priceUnavailable')}</span>;
+    return <span className="shrink-0 text-sm text-muted">{t('product.priceUnavailable')}</span>;
   }
   const unclear = price.confidence === 'low';
   return (
     <span
-      className={`price inline-flex items-center gap-1 font-display font-bold text-cream ${size === 'lg' ? 'text-3xl' : 'text-lg'}`}
+      className={`price inline-flex shrink-0 items-center gap-1 font-latin font-bold ${
+        size === 'lg'
+          ? 'bg-brand px-3 py-1.5 text-3xl text-white'
+          : 'text-[1.0625rem] text-brand-text'
+      }`}
       data-testid="price"
     >
       {formatPrice(price, locale)}
       {unclear && (
-        <span className="text-amber" title={t('product.priceUnclear')}>
+        <span
+          className={size === 'lg' ? 'text-white' : 'text-amber'}
+          title={t('product.priceUnclear')}
+        >
           <span aria-hidden="true">*</span>
           <span className="sr-only">({t('product.priceUnclear')})</span>
         </span>

@@ -5,6 +5,8 @@ import { I18nProvider } from '../../i18n/I18nProvider';
 import { messages } from '../../i18n/messages';
 import { LOCALE_META, readStoredLocale, storeLocale } from '../../i18n/locale';
 import { Wordmark } from '../../components/Wordmark';
+import { MenuPhoto } from '../../components/MenuPhoto';
+import { useMenuState } from '../../app/menuContext';
 
 /**
  * First visit: choose a language. Returning visitors skip straight to their
@@ -23,54 +25,62 @@ export function WelcomePage() {
 
 function Welcome() {
   const navigate = useNavigate();
+  const { state } = useMenuState();
+  const cover = state.status === 'ready' ? state.menu.branch.coverImage : undefined;
   useEffect(() => {
     document.title = "TheOne · Menü";
   }, []);
 
   return (
-    <main
-      id="main"
-      className="relative flex min-h-dvh flex-col items-center justify-center overflow-hidden px-5 py-10"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute -top-40 start-1/2 size-[36rem] -translate-x-1/2 rounded-full border-[3.5rem] border-brand/15 rtl:translate-x-1/2"
-      />
-      <div className="relative w-full max-w-md text-center">
-        <p className="mx-auto mb-8 inline-block rounded-full border border-brand/60 px-3 py-1 text-xs font-medium text-brand-text">
-          {messages.tr['concept.badge']} · {messages.en['concept.badge']}
-        </p>
-        <h1 className="flex justify-center">
-          <Wordmark />
+    <main id="main" className="min-h-dvh md:grid md:grid-cols-[1.1fr_1fr] md:items-stretch">
+      {cover && (
+        <MenuPhoto
+          image={cover}
+          eager
+          sizes="(min-width: 768px) 55vw, 100vw"
+          className="aspect-[4/3] max-h-[46vh] w-full md:aspect-auto md:h-dvh md:max-h-none"
+        />
+      )}
+      <div className="relative -mt-8 bg-ink px-5 pt-6 pb-10 me-[10%] md:m-0 md:flex md:flex-col md:justify-center md:px-12">
+        <h1>
+          <Wordmark size="lg" />
         </h1>
-        <p className="mt-3 text-sm tracking-wide text-muted">İstanbul</p>
+        <p className="kicker mt-5 text-brand-text">
+          {messages.tr['concept.badge']} · <span lang="en">{messages.en['concept.badge']}</span>
+        </p>
 
-        <div className="mt-12 space-y-3">
-          {LOCALES.map((l) => (
-            <Link
-              key={l}
-              to={`/${l}`}
-              onClick={(e) => {
-                e.preventDefault();
-                storeLocale(l);
-                navigate(`/${l}`);
-              }}
-              lang={LOCALE_META[l].htmlLang}
-              dir={LOCALE_META[l].dir}
-              className="flex min-h-16 w-full items-center justify-between gap-4 rounded-2xl border border-line bg-surface px-5 text-start transition-colors hover:border-cream focus-visible:border-cream"
-            >
-              <span>
-                <span className="block font-display text-xl font-semibold text-cream">
-                  {LOCALE_META[l].nativeName}
+        <ol className="mt-8 border-t border-line">
+          {LOCALES.map((l, i) => (
+            <li key={l}>
+              <Link
+                to={`/${l}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  storeLocale(l);
+                  navigate(`/${l}`);
+                }}
+                lang={LOCALE_META[l].htmlLang}
+                dir={LOCALE_META[l].dir}
+                className="group grid min-h-18 grid-cols-[2rem_1fr_auto] items-center gap-3 border-b border-line text-start"
+              >
+                <span className="index-n" aria-hidden="true">
+                  {String(i + 1).padStart(2, '0')}
                 </span>
-                <span className="block text-sm text-muted">{messages[l]['welcome.subtitle']}</span>
-              </span>
-              <span aria-hidden="true" className="text-2xl text-brand-text rtl:rotate-180">
-                →
-              </span>
-            </Link>
+                <span>
+                  <span className="headline block text-[1.75rem] text-cream group-hover:text-brand-text">
+                    {LOCALE_META[l].nativeName}
+                  </span>
+                  <span className="mt-1 block text-sm text-muted">
+                    {messages[l]['welcome.subtitle']}
+                  </span>
+                </span>
+                <span aria-hidden="true" className="text-xl text-brand-text rtl:rotate-180">
+                  →
+                </span>
+              </Link>
+            </li>
           ))}
-        </div>
+        </ol>
 
         <p className="mt-8 text-xs leading-relaxed text-subtle">
           {messages.tr['welcome.remember']}
