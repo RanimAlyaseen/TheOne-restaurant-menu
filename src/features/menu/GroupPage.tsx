@@ -6,8 +6,6 @@ import { useI18n } from '../../i18n/context';
 import type { GroupView } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { ProductRow } from '../product/ProductRow';
-import { MenuPhoto } from '../../components/MenuPhoto';
-import { isDisplayable } from '../../lib/images';
 import { NotFoundPage } from './NotFoundPage';
 
 export function GroupPage() {
@@ -151,44 +149,22 @@ function Group({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
       </div>
 
       <div className="mx-auto max-w-7xl">
-        <header className="lg:grid lg:grid-cols-[1fr_1.2fr] lg:items-end lg:gap-8 lg:px-6 lg:pt-8">
-          {isDisplayable(view.group.image, 'group') && (
-            <MenuPhoto
-              image={view.group.image}
-              labelAt="top"
-              eager
-              sizes="(min-width: 1024px) 50vw, 100vw"
-              className="aspect-[16/9] w-full lg:order-2 lg:max-h-[380px]"
-            />
-          )}
-          <div className="relative -mt-8 bg-ink px-4 pt-4 me-[12%] sm:px-6 lg:m-0 lg:p-0">
-            <p className="index-n">
-              {String(groups.findIndex((g) => g.group.id === view.group.id) + 1).padStart(2, '0')}
-            </p>
-            <h1 className="headline mt-2 text-[clamp(2.75rem,13vw,5.5rem)]">
-              {pick(view.group.name)}
-            </h1>
-            <p className="mt-2 text-sm text-muted">
-              {pick(view.group.hint)} · {t('home.itemCount', { count: view.productCount })}
-            </p>
-          </div>
-        </header>
+        {/* The active tab already names the group, so the title is for screen readers
+            only: no banner between the guest and the dishes (Ranim's review). */}
+        <h1 className="sr-only">{pick(view.group.name)}</h1>
 
         <div className="px-4 sm:px-6">
-          {view.sections.map(({ category, products }, i) => (
+          {view.sections.map(({ category, products }) => (
             <section
               key={category.id}
               id={category.id}
               aria-labelledby={`${category.id}-h`}
-              className="mt-10"
+              className="pt-4 first:pt-3"
             >
-              <div className="flex flex-wrap items-baseline gap-x-3 border-b-2 border-cream pb-2">
-                <span className="index-n" aria-hidden="true">
-                  {String(i + 1).padStart(2, '0')}
-                </span>
+              <div className="flex items-baseline gap-x-3 border-b border-line pb-1.5">
                 <h2
                   id={`${category.id}-h`}
-                  className="headline min-w-0 text-[clamp(1.75rem,7vw,2.5rem)] break-words"
+                  className="min-w-0 text-lg leading-tight font-bold text-cream [overflow-wrap:break-word]"
                 >
                   {pick(category.name)}
                 </h2>

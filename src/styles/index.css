@@ -36,7 +36,7 @@
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
     text-rendering: optimizeLegibility;
-    scroll-padding-top: 8.5rem;
+    scroll-padding-top: 7.25rem;
   }
 
   /* Arabic is designed, not mirrored: Alexandria for headings, Noto Naskh for
@@ -99,7 +99,7 @@
     letter-spacing: -0.005em;
     line-height: 0.95;
     /* Long words break instead of widening the page at 200% text zoom. */
-    overflow-wrap: anywhere;
+    overflow-wrap: break-word;
     hyphens: auto;
   }
   :where(html[dir='rtl']) .headline {

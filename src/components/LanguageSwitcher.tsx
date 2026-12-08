@@ -27,7 +27,7 @@ export function LanguageSwitcher() {
                 lang={LOCALE_META[l].htmlLang}
                 hrefLang={LOCALE_META[l].htmlLang}
                 aria-current={active ? 'true' : undefined}
-                className={`grid min-h-11 min-w-10 place-items-center border-b-2 px-1.5 font-latin text-[0.8125rem] font-bold transition-colors ${
+                className={`grid min-h-11 min-w-10 place-items-center border-b-2 px-1 font-latin text-[0.8125rem] font-bold transition-colors ${
                   active
                     ? 'border-brand text-cream'
                     : 'border-transparent text-muted hover:text-cream'

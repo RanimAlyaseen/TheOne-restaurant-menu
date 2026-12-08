@@ -20,7 +20,7 @@ export const groups: CategoryGroup[] = [
   },
   {
     id: 'mains',
-    order: 2,
+    order: 3,
     icon: 'mains',
     name: { tr: 'Ana Yemekler', en: 'Main Dishes', ar: 'الأطباق الرئيسية' },
     hint: {
@@ -31,7 +31,7 @@ export const groups: CategoryGroup[] = [
   },
   {
     id: 'quick',
-    order: 3,
+    order: 2,
     icon: 'quick',
     name: { tr: 'Atıştırmalıklar', en: 'Quick Bites', ar: 'وجبات سريعة' },
     hint: {

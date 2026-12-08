@@ -8,7 +8,7 @@ export function Wordmark({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
     <span className="inline-flex flex-col leading-none" lang="en" dir="ltr">
       <span
         className={`font-latin font-extrabold whitespace-nowrap text-cream [font-stretch:62%] ${
-          lg ? 'text-5xl tracking-[0.005em] sm:text-6xl' : 'text-[1.375rem] tracking-[0.01em]'
+          lg ? 'text-5xl tracking-[0.005em] sm:text-6xl' : 'text-[1.25rem] tracking-[0.01em]'
         }`}
       >
         THEONE

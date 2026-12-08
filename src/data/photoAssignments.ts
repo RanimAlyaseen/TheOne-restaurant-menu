@@ -205,3 +205,33 @@ export const productPhotos: Record<string, string> = {
   'nargile-masaustu': 'dish-nargile-masaustu',
   'nargile-agir-abiler': 'dish-nargile-agir-abiler',
 };
+
+/**
+ * Photos removed after the visual audit (Ranim's review, Dec 2026): the dish
+ * shown does not match the menu item, has the wrong ingredients (pork, no
+ * sucuk, mushrooms instead of kavurma) or its licence chain is unclear. A dish
+ * with no fitting photo shows none: never a generic photo just for coverage.
+ * Only breakfast and the rawpixel picks are audited so far.
+ */
+export const rejectedPhotos: Record<string, string> = {
+  'beyaz-peynirli-omlet': 'Drink in the photo is a mimosa (alcohol)',
+  'kavurmali-omlet': 'Mushroom omelette, no kavurma',
+  'sucuklu-yumurta': 'Plain fried eggs, no sucuk',
+  'biberli-yumurta': 'Shakshuka, not eggs with village peppers',
+  'kavurmali-yumurta': 'Eggs with ham',
+  'sade-menemen': 'Shakshuka with poached eggs, not menemen',
+  'sucuklu-menemen': 'No sucuk; poached eggs, not menemen',
+  'kavurmali-menemen': 'Pizza-like dish, not menemen',
+  'beyaz-peynirli-domatesli-tost': 'Ham toast',
+  'ayvalik-tostu': 'Generic cheese sandwich, not an Ayvalık tost',
+  'kavurmali-tost': 'Reuben sandwich (pastrami)',
+  'kasar-bazlamali-tost': 'Cheese flatbread squares, not a bazlama toast',
+  'karisik-bazlamali-tost': 'Chicken calzone flatbread',
+  'kavurma-bazlamali-tost': 'Wraps, not a bazlama toast',
+  'patatesli-gozleme': 'Salami and egg gözleme, and too small',
+  'beyaz-peynirli-gozleme': 'Spinach gözleme',
+  'kasarli-sucuklu-gozleme': 'Naan bread',
+  katmer: 'rawpixel re-host of a Wikimedia file: original licence unverified',
+  trilece: 'rawpixel re-host: original licence unverified',
+  'cajun-chicken-basket': 'rawpixel re-host: original licence unverified',
+};

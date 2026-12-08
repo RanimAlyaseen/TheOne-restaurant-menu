@@ -39,8 +39,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </a>
 
       <header className="border-b border-line bg-ink">
-        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-3 px-4 sm:px-6">
-          <div className="flex min-w-0 flex-wrap items-center gap-x-2.5 gap-y-1 py-1">
+        <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-2 ps-4 pe-2 sm:px-6">
+          <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
             <Link
               to={`/${locale}`}
               className="block shrink-0"
@@ -51,17 +51,17 @@ export function AppShell({ children }: { children: ReactNode }) {
             <Link
               to={`/${locale}/info#about`}
               title={t('concept.badge')}
-              className="kicker shrink-0 border border-brand-text/70 px-1.5 py-0.5 !text-[0.625rem] text-brand-text hover:bg-brand hover:text-white"
+              className="kicker shrink-0 border border-brand-text/70 px-1 py-px !text-[0.5625rem] text-brand-text hover:bg-brand hover:text-white"
             >
               {t('concept.short')}
               <span className="sr-only"> · {t('concept.badge')}</span>
             </Link>
           </div>
 
-          <div className="ms-auto flex items-center gap-1">
+          <div className="ms-auto flex items-center">
             <Link
               to={`/${locale}?focus=search`}
-              className="hidden size-11 place-items-center text-muted hover:text-cream min-[360px]:grid"
+              className="hidden size-11 place-items-center text-muted hover:text-cream min-[340px]:grid"
               aria-label={t('home.searchLabel')}
             >
               <Icon name="search" className="size-5" />

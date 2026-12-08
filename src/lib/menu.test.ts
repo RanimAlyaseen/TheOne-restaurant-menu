@@ -4,12 +4,12 @@ import type { MenuSnapshot } from '../domain/types';
 import { buildGroupViews, findProduct } from './menu';
 
 describe('buildGroupViews', () => {
-  it('returns the 7 groups in order with every product placed exactly once', () => {
+  it('returns the 7 groups in the order Ranim set (quick bites before mains) with every product placed exactly once', () => {
     const views = buildGroupViews(menuSnapshot);
     expect(views.map((v) => v.group.id)).toEqual([
       'breakfast',
-      'mains',
       'quick',
+      'mains',
       'salads',
       'desserts',
       'drinks',

@@ -6,9 +6,8 @@ import { MenuPhoto } from '../../components/MenuPhoto';
 import { isDisplayable } from '../../lib/images';
 
 /**
- * A scannable menu line like a printed card: name ····· price on one line,
- * then the original Turkish name (for ordering) and a short description, with
- * the dish photo beside it. The whole row is a link to the detail view.
+ * A compact menu line: name, original Turkish name (for ordering), a short
+ * description and the price, with the dish photo beside it. The whole row is a link to the detail view.
  */
 export function ProductRow({
   product,
@@ -27,44 +26,42 @@ export function ProductRow({
   const photo = isDisplayable(product.image, 'product') ? product.image : null;
 
   return (
-    <article className="group relative flex gap-3.5 border-b border-line py-4 transition-colors hover:bg-surface/60 focus-within:bg-surface/60 sm:gap-4">
-      <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
+    <article className="group relative flex gap-3 border-b border-line py-3 transition-colors hover:bg-surface/60 focus-within:bg-surface/60 sm:gap-4">
+      <div className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">
         {context && <p className="kicker mb-1 !text-[0.625rem] text-brand-text">{context}</p>}
-        <div className="flex items-baseline gap-2">
-          <h3 className="min-w-0 text-[1.0625rem] leading-snug font-semibold text-cream">
-            <Link
-              to={`/${locale}/item/${product.id}`}
-              className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-3 focus-visible:after:outline-amber"
-            >
-              {name}
-            </Link>
-          </h3>
-          <span
-            aria-hidden="true"
-            className="min-w-4 flex-1 translate-y-[-0.3em] border-b border-dotted border-subtle/70"
-          />
-          <PriceTag price={product.price} />
-        </div>
+        <h3 className="text-base leading-snug font-bold text-cream">
+          <Link
+            to={`/${locale}/item/${product.id}`}
+            className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-3 focus-visible:after:outline-amber"
+          >
+            {name}
+          </Link>
+        </h3>
         {showOriginal && (
           <p className="mt-0.5 text-xs text-subtle" lang="tr">
             <bdi>{product.name.tr}</bdi>
           </p>
         )}
         {description && (
-          <p className="mt-1 line-clamp-2 text-sm leading-relaxed text-muted">{description}</p>
-        )}
-        {promoLabel && (
-          <p className="kicker mt-2 inline-flex bg-brand px-2 py-0.5 !text-[0.625rem] text-white">
-            {promoLabel}
+          <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-muted">
+            {description}
           </p>
         )}
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+          <PriceTag price={product.price} />
+          {promoLabel && (
+            <span className="kicker inline-flex bg-brand px-2 py-0.5 !text-[0.625rem] text-white">
+              {promoLabel}
+            </span>
+          )}
+        </div>
       </div>
       {photo && (
         <MenuPhoto
           image={photo}
-          sizes="(min-width: 640px) 112px, 88px"
+          sizes="(min-width: 640px) 128px, 104px"
           label="tag"
-          className="aspect-square w-22 shrink-0 self-start sm:w-28"
+          className="aspect-square w-26 shrink-0 self-start sm:w-32"
         />
       )}
     </article>

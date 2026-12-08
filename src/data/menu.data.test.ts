@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES } from '../domain/types';
+import { rejectedPhotos } from './photoAssignments';
 import { menuSnapshot as m } from './menu';
 import { imageProblems } from '../lib/images';
 
@@ -69,8 +70,12 @@ describe('menu dataset integrity', () => {
       if (g.image) expect(imageProblems(g.image, 'group'), g.id).toEqual([]);
   });
 
-  it('gives every dish and drink a labelled photo with a licence (ADR-016)', () => {
+  it('labels every dish photo and drops the ones rejected in the audit (ADR-016, ADR-017)', () => {
     for (const p of m.products) {
+      if (rejectedPhotos[p.id]) {
+        expect(p.image, p.id).toBeUndefined();
+        continue;
+      }
       expect(p.image, p.id).toBeDefined();
       expect(p.image!.isExample, p.id).toBe(true);
       expect(p.image!.licenseLabel, p.id).toBeTruthy();
