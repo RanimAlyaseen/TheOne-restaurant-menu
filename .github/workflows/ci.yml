@@ -3,7 +3,7 @@ name: CI
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, milestone-2-review]
   workflow_dispatch:
 
 permissions:
