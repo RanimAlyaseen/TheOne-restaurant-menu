@@ -54,19 +54,12 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
 
       {searching ? (
         <div className="mx-auto max-w-2xl">
-          <SearchResults query={deferredQuery.trim()} results={results} />
+          <SearchResults query={deferredQuery.trim()} results={results} menu={menu} />
         </div>
       ) : (
         <>
-          {promos.length > 0 && (
-            <div className="mx-auto mt-6 max-w-2xl space-y-3">
-              {promos.map((p) => (
-                <PromoCard key={p.id} promo={p} menu={menu} />
-              ))}
-            </div>
-          )}
-
-          <section aria-labelledby="browse-heading" className="mt-8">
+          {/* Menu first: finding food is the main job; the promotion comes after (UX-REVIEW). */}
+          <section aria-labelledby="browse-heading" className="mt-6">
             <h2
               id="browse-heading"
               className="mb-3 font-display text-sm font-semibold uppercase tracking-[0.16em] text-subtle"
@@ -75,6 +68,14 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
             </h2>
             <GroupTiles groups={groups} />
           </section>
+
+          {promos.length > 0 && (
+            <div className="mt-6 grid gap-3 md:grid-cols-2">
+              {promos.map((p) => (
+                <PromoCard key={p.id} promo={p} menu={menu} />
+              ))}
+            </div>
+          )}
 
           <Link
             to={`/${locale}/info`}

@@ -28,6 +28,9 @@ export const en: Messages = {
   'product.priceUnclear': 'Price not clearly legible',
   'product.noDescription':
     'The printed menu has no description for this item. Staff can tell you what is in it.',
+  'image.example': 'Example photo',
+  'image.credit': 'Photo: {credit}',
+  'image.exampleNote': "Not this restaurant's food.",
   'product.details': 'Details',
   'product.showWaiter': 'Show your waiter',
   'product.showWaiterHint': 'Show this name when you order.',

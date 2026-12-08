@@ -27,6 +27,9 @@ export const tr = {
   'product.priceUnclear': 'Fiyat net okunamadı',
   'product.noDescription':
     'Basılı menüde bu ürün için açıklama yok. İçeriği personele sorabilirsiniz.',
+  'image.example': 'Örnek fotoğraf',
+  'image.credit': 'Fotoğraf: {credit}',
+  'image.exampleNote': 'Restoranın kendi yemeği değildir.',
   'product.details': 'Ayrıntılar',
   'product.showWaiter': 'Garsona gösterin',
   'product.showWaiterHint': 'Sipariş verirken bu adı gösterebilirsiniz.',

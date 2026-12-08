@@ -5,6 +5,8 @@ import { MenuGate } from '../../components/MenuGate';
 import { PriceTag } from '../../components/PriceTag';
 import type { MenuSnapshot } from '../../domain/types';
 import { useI18n } from '../../i18n/context';
+import { MenuPhoto } from '../../components/MenuPhoto';
+import { isDisplayable } from '../../lib/images';
 import { findCategory, findGroup, findProduct } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { NotFoundPage } from '../menu/NotFoundPage';
@@ -60,6 +62,9 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
         </Link>
       </nav>
 
+      {isDisplayable(product.image, 'product') && (
+        <MenuPhoto image={product.image} eager className="mt-4 aspect-[4/3] w-full rounded-card" />
+      )}
       <header className="mt-4">
         <h1 className="font-display text-4xl leading-tight font-extrabold tracking-tight">
           {pick(product.name)}

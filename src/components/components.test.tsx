@@ -8,6 +8,7 @@ import { I18nProvider } from '../i18n/I18nProvider';
 import { ProductRow } from '../features/product/ProductRow';
 import { PriceTag } from './PriceTag';
 import { SearchBox } from './SearchBox';
+import { MenuPhoto } from './MenuPhoto';
 
 const wrap = (ui: React.ReactNode, locale: Locale = 'en') =>
   render(
@@ -86,5 +87,43 @@ describe('SearchBox', () => {
     expect(box).toHaveFocus();
     await user.type(box, 'abc{Escape}');
     expect(box).toHaveValue('');
+  });
+});
+
+describe('MenuPhoto', () => {
+  const image = {
+    src: '/images/groups/breakfast.webp',
+    width: 1200,
+    height: 675,
+    alt: { tr: 'Kahvaltı sofrası', en: 'A breakfast spread', ar: 'مائدة فطور' },
+    license: 'unsplash' as const,
+    credit: 'Example Photographer',
+    sourceUrl: 'https://unsplash.com/photos/example',
+    isExample: true,
+  };
+
+  it('labels example photos visibly and reserves their size', () => {
+    wrap(<MenuPhoto image={image} />);
+    const img = screen.getByRole('img', { name: 'A breakfast spread' });
+    expect(img).toHaveAttribute('width', '1200');
+    expect(img).toHaveAttribute('height', '675');
+    expect(img).toHaveAttribute('loading', 'lazy');
+    expect(screen.getByText('Example photo')).toBeVisible();
+  });
+
+  it('shows no example label on restaurant-owned photos', () => {
+    wrap(
+      <MenuPhoto
+        image={{ ...image, license: 'restaurant-owned', sourceUrl: null, isExample: false }}
+      />,
+    );
+    expect(screen.queryByText('Example photo')).toBeNull();
+  });
+});
+
+describe('ProductRow in search results', () => {
+  it('shows where the item sits on the menu', () => {
+    wrap(<ProductRow product={product} context="Breakfast · Eggs" />);
+    expect(screen.getByText('Breakfast · Eggs')).toBeVisible();
   });
 });

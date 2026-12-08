@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES } from '../domain/types';
 import { menuSnapshot as m } from './menu';
+import { imageProblems } from '../lib/images';
 
 /**
  * Content-integrity checks for the transcribed dataset. These do not prove the
@@ -57,11 +58,15 @@ describe('menu dataset integrity', () => {
     expect(unpriced.every((p) => p.categoryId === 'nargile')).toBe(true);
   });
 
-  it('does not claim allergens or images without approval', () => {
-    for (const p of m.products) {
-      expect(p.allergens, p.id).toBeUndefined();
-      expect(p.image, p.id).toBeUndefined();
-    }
+  it('does not claim allergens without approval', () => {
+    for (const p of m.products) expect(p.allergens, p.id).toBeUndefined();
+  });
+
+  it('only contains photos that pass the rights gate (ADR-014)', () => {
+    for (const p of m.products)
+      if (p.image) expect(imageProblems(p.image, 'product'), p.id).toEqual([]);
+    for (const g of m.groups)
+      if (g.image) expect(imageProblems(g.image, 'group'), g.id).toEqual([]);
   });
 
   it('only contains example promotions in the preview', () => {

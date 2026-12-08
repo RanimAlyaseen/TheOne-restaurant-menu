@@ -11,9 +11,10 @@ Trilingual (TR/EN/AR) read-only digital menu for TheOne. NemoTech client-preview
 - **No deployment** and no production backend without explicit approval from Ranim.
 - **Never invent** products, prices, descriptions or promotions. Every product needs `source` (photo ID). Uncertain prices use `confidence: 'low'`; sticker prices use `origin: 'handwritten-sticker'`. Nothing is `verified` until the restaurant confirms it.
 - The reference photos (`reference/`, `WhatsApp*/`) are internal. Never commit them, copy them into `public/` or `src/`, or upload them anywhere.
-- No official logo, competitor images or stock food photos.
+- No official logo, restaurant photos or competitor images without written permission. Licensed stock photos only as labelled group-level examples that pass `imageProblems` (`src/lib/images.ts`, ADR-014) and that Ranim approved; never on a specific dish.
 - Never report a test as passing without running it.
 - `noindex` is not access control.
+- Commits are authored by Ranim only: no `Co-Authored-By` or Claude trailers, no "Generated with Claude" lines.
 
 ## Conventions
 
@@ -27,7 +28,7 @@ Trilingual (TR/EN/AR) read-only digital menu for TheOne. NemoTech client-preview
 ## Before you finish a change
 
 ```bash
-npm run check        # typecheck, lint, format, unit tests, build
+npm run check        # typecheck, lint, format, unit tests, build (incl. prerender)
 npm run test:e2e     # use PW_CHROME_CHANNEL=chrome if the browser download is blocked
 ```
 

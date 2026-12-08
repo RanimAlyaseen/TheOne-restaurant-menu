@@ -45,11 +45,25 @@ export interface SourceReference {
 
 export type Availability = 'available' | 'unavailable' | 'unknown';
 
-export interface ProductImage {
+export type ImageLicense = 'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0';
+
+/**
+ * A photo with its rights recorded next to it. `src` must be a same-origin
+ * path (the CSP allows images from 'self' only). See ADR-014 for where
+ * example photos may and may not be used.
+ */
+export interface MenuImage {
   src: string;
+  width: number;
+  height: number;
   alt: LocalizedText;
-  /** Licence or approval reference. Required before an image may be shown. */
-  rights: string;
+  license: ImageLicense;
+  /** Photographer or owner, shown in the credit line. */
+  credit: string;
+  /** Page the licence was taken from; null for restaurant-owned photos. */
+  sourceUrl: string | null;
+  /** True for illustrative stock photos that do not show this restaurant's food. */
+  isExample: boolean;
 }
 
 export interface Product {
@@ -59,7 +73,8 @@ export interface Product {
   description?: LocalizedText;
   /** `null` when the menu shows no price (for example, nargile). */
   price: Price | null;
-  image?: ProductImage;
+  /** Only restaurant-owned photos of the actual dish (never an example). */
+  image?: MenuImage;
   availability: Availability;
   source: SourceReference;
   /** Extraction notes: spelling as printed, ambiguities, reviewer hints. */
@@ -86,6 +101,8 @@ export interface CategoryGroup {
   hint: LocalizedText;
   icon: IconName;
   order: number;
+  /** Optional cover photo; may be a labelled example (ADR-014). */
+  image?: MenuImage;
 }
 
 export type IconName = 'breakfast' | 'mains' | 'quick' | 'salad' | 'dessert' | 'drinks' | 'nargile';
