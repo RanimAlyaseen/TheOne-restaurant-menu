@@ -15,6 +15,7 @@ export function MenuPhoto({
   eager = false,
   label = 'full',
   labelAt = 'bottom',
+  decorative = false,
 }: {
   image: MenuImage;
   className?: string;
@@ -22,16 +23,25 @@ export function MenuPhoto({
   /** The `sizes` attribute: how wide the photo is shown. */
   sizes?: string;
   eager?: boolean;
-  /** `full`: label and credit; `tag`: a small label only (thumbnails). */
-  label?: 'full' | 'tag';
-  /** Where the full label sits; use `top` when a band overlaps the photo's bottom. */
+  /** `full`: label and credit; `tag`: a small label only; `none`: icon-size thumbnails
+   *  shown next to a labelled version of the same photo. */
+  label?: 'full' | 'tag' | 'none';
+  /** Where the label sits; use `top` when text or a band covers the photo's bottom. */
   labelAt?: 'top' | 'bottom';
+  /** Inside a link named by nearby text: empty alt, label hidden from screen readers
+   *  (still visible), so the link's name is just that text. */
+  decorative?: boolean;
 }) {
   const { pick, t } = useI18n();
   const avif = srcSetFor(image, 'avif');
   const webp = srcSetFor(image, 'webp');
   return (
-    <figure className={`relative m-0 overflow-hidden bg-surface ${className}`}>
+    <figure
+      // A figure takes its name from the figcaption, even a hidden one, so a
+      // decorative photo drops the figure role too.
+      role={decorative ? 'none' : undefined}
+      className={`relative m-0 overflow-hidden bg-surface ${className}`}
+    >
       <picture>
         {avif && <source type="image/avif" srcSet={avif} sizes={sizes} />}
         {webp && <source type="image/webp" srcSet={webp} sizes={sizes} />}
@@ -39,7 +49,7 @@ export function MenuPhoto({
           src={image.src}
           width={image.width}
           height={image.height}
-          alt={pick(image.alt)}
+          alt={decorative ? '' : pick(image.alt)}
           loading={eager ? 'eager' : 'lazy'}
           fetchPriority={eager ? 'high' : undefined}
           decoding="async"
@@ -47,8 +57,12 @@ export function MenuPhoto({
         />
       </picture>
       {image.isExample &&
+        label !== 'none' &&
         (label === 'tag' ? (
-          <figcaption className="absolute start-0 bottom-0 bg-ink/85 px-1.5 py-0.5 text-[0.625rem] leading-tight font-semibold text-cream">
+          <figcaption
+            aria-hidden={decorative || undefined}
+            className={`absolute start-1.5 ${labelAt === 'top' ? 'top-1.5' : 'bottom-1.5'} rounded-md bg-ink/80 px-1.5 py-0.5 text-[0.625rem] leading-tight font-semibold text-cream`}
+          >
             {t('image.example')}
             <span className="sr-only">. {t('image.exampleNote')}</span>
           </figcaption>

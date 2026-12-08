@@ -41,7 +41,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const backHref = `/${locale}/menu/${group.id}#${category.id}`;
 
   return (
-    <article className="mx-auto max-w-5xl px-4 pt-3 sm:px-6 md:grid md:grid-cols-2 md:gap-x-10">
+    <article className="mx-auto max-w-5xl px-4 pt-3 [--ticket-hole:var(--color-ink)] sm:px-6 md:grid md:grid-cols-2 md:gap-x-10">
       <nav
         aria-label={t('product.breadcrumb')}
         className="flex items-center gap-1 text-sm text-muted md:col-span-2"
@@ -71,19 +71,22 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           image={product.image}
           eager
           sizes="(min-width: 768px) 480px, 100vw"
-          className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 md:mt-4"
+          label="tag"
+          className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 sm:rounded-2xl md:mt-4"
         />
       )}
       <div>
         <header className="mt-5 md:mt-4">
-          <h1 className="headline text-[clamp(2.5rem,11vw,4rem)]">{pick(product.name)}</h1>
+          <h1 className="tile-name !text-[clamp(2rem,9vw,3rem)] !leading-[1.02]">
+            {pick(product.name)}
+          </h1>
           <div className="mt-4">
             <PriceTag price={product.price} size="lg" />
           </div>
         </header>
 
         {product.description ? (
-          <p className="mt-5 text-lg leading-relaxed text-muted">{pick(product.description)}</p>
+          <p className="mt-5 text-base leading-relaxed text-muted">{pick(product.description)}</p>
         ) : (
           <p className="mt-5 text-base leading-relaxed text-subtle">{t('product.noDescription')}</p>
         )}
@@ -99,11 +102,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           </p>
         ))}
 
-        <section
-          aria-labelledby="waiter-h"
-          className="mt-8 bg-cream p-5 text-ink"
-          data-testid="show-waiter"
-        >
+        <section aria-labelledby="waiter-h" className="slip mt-9 p-5" data-testid="show-waiter">
           <h2 id="waiter-h" className="kicker text-brand-strong">
             {t('product.showWaiter')}
           </h2>

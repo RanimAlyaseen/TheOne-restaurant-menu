@@ -138,4 +138,112 @@
   .photo-grade {
     filter: saturate(1.05) contrast(1.03);
   }
+  /* Price ticket: a red tag with a punched hole, the menu's signature detail. */
+  .ticket {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    border-radius: 0.5rem;
+    background: var(--color-brand);
+    color: #fff;
+    padding-block: 0.1875rem;
+    padding-inline: 1.125rem 0.625rem;
+    line-height: 1.25;
+  }
+  .ticket::before {
+    content: '';
+    position: absolute;
+    inset-inline-start: 0.4375rem;
+    top: 50%;
+    width: 0.3125rem;
+    height: 0.3125rem;
+    margin-top: -0.15625rem;
+    border-radius: 999px;
+    background: var(--ticket-hole, var(--color-surface));
+  }
+
+  /* Waiter card: a cream order slip with a perforated top edge. */
+  .slip {
+    position: relative;
+    background: var(--color-cream);
+    color: var(--color-ink);
+    border-radius: 0 0 1rem 1rem;
+  }
+  .slip::before {
+    content: '';
+    position: absolute;
+    inset-inline: 0;
+    top: -0.5rem;
+    height: 0.5rem;
+    background: radial-gradient(circle at 0.5rem 0, transparent 0.3rem, var(--color-cream) 0.33rem)
+      repeat-x;
+    background-size: 1rem 0.5rem;
+  }
+
+  /* Section titles: a short red bar, then the name in condensed capitals. */
+  .sec-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 78%;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    font-size: 1.125rem;
+    line-height: 1.15;
+  }
+  .sec-title::before {
+    content: '';
+    flex: none;
+    width: 0.875rem;
+    height: 0.1875rem;
+    border-radius: 2px;
+    background: var(--color-brand);
+  }
+  :where(html[dir='rtl']) .sec-title {
+    font-weight: 700;
+    font-stretch: 100%;
+    text-transform: none;
+    letter-spacing: 0;
+    font-size: 1.1875rem;
+  }
+
+  /* Gentle press feedback on touch; off for reduced motion (base rule). */
+  .press {
+    transition:
+      transform 120ms ease,
+      background-color 150ms ease,
+      border-color 150ms ease;
+  }
+  .press:active {
+    transform: scale(0.985);
+  }
+
+  /* Warm red glow behind the top of the home page. */
+  .glow {
+    background:
+      radial-gradient(120% 60% at 0% 0%, rgb(226 35 26 / 0.16), transparent 60%),
+      radial-gradient(80% 40% at 100% 0%, rgb(244 236 223 / 0.05), transparent 70%);
+  }
+
+  .tile-name {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-stretch: 64%;
+    text-transform: uppercase;
+    font-size: 1.375rem;
+    overflow-wrap: normal;
+    hyphens: manual;
+    line-height: 1;
+    letter-spacing: 0.005em;
+    text-wrap: balance;
+  }
+  :where(html[dir='rtl']) .tile-name {
+    font-weight: 700;
+    font-stretch: 100%;
+    text-transform: none;
+    font-size: 1.25rem;
+    line-height: 1.3;
+  }
 }

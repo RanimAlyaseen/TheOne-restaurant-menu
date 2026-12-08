@@ -16,13 +16,12 @@ test.describe('product-finding tasks', () => {
     await expect(first).toContainText('Kahvaltı');
   });
 
-  test('T2 Arabic guest: find the cheeseburger by browsing (3 taps)', async ({ page }) => {
+  test('T2 Arabic guest: find the cheeseburger by browsing (2 taps)', async ({ page }) => {
     await page.goto('/ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await page.getByRole('link', { name: /وجبات سريعة/ }).click(); // 1 Quick Bites
-    await page.getByRole('link', { name: 'برغر', exact: true }).click(); // 2 Burgers chip
+    await page.getByRole('link', { name: 'برغر', exact: true }).click(); // 1 Burgers card on home
     await expect(page.getByRole('heading', { level: 2, name: 'برغر' })).toBeInViewport();
-    await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 3 item
+    await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 2 item
     await expect(page.getByRole('heading', { level: 1, name: 'تشيز برغر' })).toBeVisible();
     await expect(page.getByText('Cheese Burger', { exact: true })).toBeVisible(); // waiter card
   });

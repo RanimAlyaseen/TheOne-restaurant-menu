@@ -14,20 +14,20 @@ describe('customer journeys (integration)', () => {
 
     await user.click(screen.getByRole('link', { name: /Türkçe/ }));
     expect(router.state.location.pathname).toBe('/tr');
-    expect(await screen.findByRole('link', { name: /Kahvaltı/ })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Kahvaltı' })).toBeInTheDocument();
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('tr');
   });
 
   it('returning visitor skips the welcome screen', async () => {
     window.localStorage.setItem(STORAGE_KEY, 'en');
     const { router } = renderApp('/');
-    await screen.findByRole('link', { name: /Breakfast/ });
+    await screen.findByRole('link', { name: 'Breakfast' });
     expect(router.state.location.pathname).toBe('/en');
   });
 
   it('Arabic sets RTL direction and Arabic UI text', async () => {
     renderApp('/ar');
-    await screen.findByRole('link', { name: /الفطور/ });
+    await screen.findByRole('link', { name: 'الفطور' });
     expect(document.documentElement.dir).toBe('rtl');
     expect(document.documentElement.lang).toBe('ar');
   });
@@ -53,7 +53,7 @@ describe('customer journeys (integration)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Clear search' }));
     expect(box).toHaveValue('');
-    expect(screen.getByRole('link', { name: /Breakfast/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Breakfast' })).toBeInTheDocument();
   });
 
   it('switching language keeps the customer on the same page', async () => {

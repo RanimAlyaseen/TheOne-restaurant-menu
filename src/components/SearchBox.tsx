@@ -45,7 +45,7 @@ export function SearchBox({
           }
         }}
         placeholder={t('home.searchPlaceholder')}
-        className="h-13 w-full border border-line bg-surface ps-12 pe-14 text-base text-cream outline-none placeholder:text-subtle focus:border-brand focus-visible:outline-3 focus-visible:outline-amber [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-12 w-full rounded-xl border border-line bg-surface/90 ps-12 pe-14 text-base text-cream outline-none placeholder:text-subtle focus:border-brand focus-visible:outline-3 focus-visible:outline-amber [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value && (
         <button

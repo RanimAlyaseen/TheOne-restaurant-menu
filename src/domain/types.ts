@@ -93,6 +93,8 @@ export interface Product {
   translationNeedsReview: boolean;
   /** Allergens are only listed when the restaurant has confirmed them. */
   allergens?: string[];
+  /** Only when the restaurant says the item is new; shown in the home "New" row. */
+  isNew?: boolean;
 }
 
 export interface Category {

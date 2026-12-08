@@ -26,7 +26,9 @@ export function ProductRow({
   const photo = isDisplayable(product.image, 'product') ? product.image : null;
 
   return (
-    <article className="group relative flex gap-3 border-b border-line py-3 transition-colors hover:bg-surface/60 focus-within:bg-surface/60 sm:gap-4">
+    <article
+      className={`press group relative flex gap-3 ${photo ? 'min-h-32' : ''} rounded-2xl border border-line bg-surface p-3 hover:border-muted/60 focus-within:border-muted/60 sm:gap-4`}
+    >
       <div className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">
         {context && <p className="kicker mb-1 !text-[0.625rem] text-brand-text">{context}</p>}
         <h3 className="text-base leading-snug font-bold text-cream">
@@ -47,7 +49,7 @@ export function ProductRow({
             {description}
           </p>
         )}
-        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2">
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2.5">
           <PriceTag price={product.price} />
           {promoLabel && (
             <span className="kicker inline-flex bg-brand px-2 py-0.5 !text-[0.625rem] text-white">
@@ -61,7 +63,7 @@ export function ProductRow({
           image={photo}
           sizes="(min-width: 640px) 128px, 104px"
           label="tag"
-          className="aspect-square w-26 shrink-0 self-start sm:w-32"
+          className="aspect-square w-26 shrink-0 self-start rounded-xl sm:w-32"
         />
       )}
     </article>

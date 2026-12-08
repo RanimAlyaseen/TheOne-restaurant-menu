@@ -8,9 +8,9 @@ import { useI18n } from '../../i18n/context';
 import type { GroupView } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { searchProducts } from '../../lib/search';
-import { PromoCard } from '../promotions/PromoCard';
+import { PromoStrip } from '../promotions/PromoStrip';
 import { SearchResults } from '../search/SearchResults';
-import { GroupTiles } from './GroupTiles';
+import { MenuIndex } from './MenuIndex';
 
 export function HomePage() {
   return <MenuGate>{(menu, groups) => <Home menu={menu} groups={groups} />}</MenuGate>;
@@ -43,56 +43,60 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   };
 
   return (
-    <div className="mx-auto max-w-7xl pt-4">
-      <h1 className="sr-only">
-        TheOne {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
-      </h1>
+    <div className="glow">
+      <div className="mx-auto max-w-7xl pt-4">
+        <h1 className="sr-only">
+          TheOne {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
+        </h1>
 
-      <div className="mx-auto max-w-2xl px-4 sm:px-6 lg:mx-0 lg:max-w-xl">
-        <SearchBox value={query} onChange={setQuery} focusOnMount={autoFocus} />
-      </div>
-
-      {searching ? (
-        <div className="mx-auto max-w-3xl px-4 sm:px-6">
-          <SearchResults query={deferredQuery.trim()} results={results} menu={menu} />
-        </div>
-      ) : (
-        <>
-          {/* Menu first: finding food is the main job; the promotion comes after (UX-REVIEW). */}
-          <section aria-labelledby="browse-heading" className="mt-4">
-            <h2 id="browse-heading" className="sr-only">
-              {t('home.browse')}
-            </h2>
-            <GroupTiles groups={groups} />
-          </section>
-
-          {promos.length > 0 && (
-            <div className="mt-8 grid gap-3 px-4 sm:px-6 md:grid-cols-2">
-              {promos.map((p) => (
-                <PromoCard key={p.id} promo={p} menu={menu} />
-              ))}
-            </div>
-          )}
-
+        {!searching && (
           <div className="px-4 sm:px-6">
-            <Link
-              to={`/${locale}/info`}
-              className="mt-8 flex min-h-14 items-center justify-between gap-3 border-y border-line text-muted hover:text-cream"
-            >
-              <span className="flex items-center gap-3">
-                <Icon name="pin" className="size-5 text-brand-text" />
-                {t('home.info')}
-              </span>
-              <Icon name="chevron" className="size-5 rtl:rotate-180" />
-            </Link>
+            <p className="tile-name !text-[1.75rem] text-cream">
+              {t('home.greeting')}
+              <span aria-hidden="true" className="ms-1 inline-block size-2 rounded-full bg-brand" />
+            </p>
+            <p className="mt-1 text-sm text-muted">{t('home.greetingSub')}</p>
           </div>
-        </>
-      )}
-      {searching && results.length === 0 && (
-        <div className="mt-8">
-          <GroupTiles groups={groups} />
+        )}
+        <div className="mx-auto mt-3 max-w-2xl px-4 sm:px-6 lg:mx-0 lg:max-w-xl">
+          <SearchBox value={query} onChange={setQuery} focusOnMount={autoFocus} />
         </div>
-      )}
+
+        {searching ? (
+          <div className="mx-auto max-w-3xl px-4 sm:px-6">
+            <SearchResults query={deferredQuery.trim()} results={results} menu={menu} />
+          </div>
+        ) : (
+          <>
+            {/* Campaigns and new items first, then the whole menu by section (Ranim, Dec 2026). */}
+            <PromoStrip promos={promos} fresh={menu.products.filter((p) => p.isNew)} menu={menu} />
+            <section aria-labelledby="browse-heading" className="mt-6">
+              <h2 id="browse-heading" className="sr-only">
+                {t('home.browse')}
+              </h2>
+              <MenuIndex groups={groups} />
+            </section>
+
+            <div className="px-4 sm:px-6">
+              <Link
+                to={`/${locale}/info`}
+                className="mt-8 flex min-h-14 items-center justify-between gap-3 border-y border-line text-muted hover:text-cream"
+              >
+                <span className="flex items-center gap-3">
+                  <Icon name="pin" className="size-5 text-brand-text" />
+                  {t('home.info')}
+                </span>
+                <Icon name="chevron" className="size-5 rtl:rotate-180" />
+              </Link>
+            </div>
+          </>
+        )}
+        {searching && results.length === 0 && (
+          <div className="mt-8">
+            <MenuIndex groups={groups} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
