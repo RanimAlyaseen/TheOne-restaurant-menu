@@ -29,7 +29,7 @@ export function PromoStrip({
         {promos.length > 0 ? t('home.campaigns') : t('home.new')}
       </h2>
       <ul className="scroller mt-2.5 flex snap-x gap-2.5 overflow-x-auto scroll-ps-4 px-4 sm:px-6">
-        {promos.map((promo) => {
+        {promos.map((promo, pi) => {
           const items = promo.productIds
             .map((id) => menu.products.find((p) => p.id === id))
             .filter((p) => p !== undefined);
@@ -87,6 +87,7 @@ export function PromoStrip({
                   <MenuPhoto
                     image={photo}
                     sizes="96px"
+                    eager={pi === 0}
                     label="tag"
                     className="relative size-24 shrink-0 self-center rounded-xl"
                   />

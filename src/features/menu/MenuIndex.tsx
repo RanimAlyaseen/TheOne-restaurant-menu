@@ -22,7 +22,7 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
   const { locale, pick, t } = useI18n();
   return (
     <div className="space-y-6">
-      {groups.map((g) => (
+      {groups.map((g, gi) => (
         <section key={g.group.id} aria-labelledby={`idx-${g.group.id}`}>
           <div className="flex items-center justify-between gap-3 px-4 sm:px-6">
             <h3 id={`idx-${g.group.id}`} className="sec-title">
@@ -39,11 +39,12 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
               <Icon name="chevron" className="size-4 rtl:rotate-180" />
             </Link>
           </div>
-          <ul className="scroller mt-1 flex snap-x gap-2.5 overflow-x-auto scroll-ps-4 px-4 pb-1 sm:px-6">
-            {g.sections.map((s) => {
+          {/* Phones swipe; wide screens show every section at once (no sideways scrolling with a mouse). */}
+          <ul className="scroller mt-1 flex snap-x gap-2.5 overflow-x-auto scroll-ps-4 px-4 pb-1 sm:px-6 lg:flex-wrap lg:gap-4 lg:overflow-visible">
+            {g.sections.map((s, si) => {
               const cover = coverFor(s, g);
               return (
-                <li key={s.category.id} className="w-[8.25rem] shrink-0 snap-start">
+                <li key={s.category.id} className="w-[8.25rem] shrink-0 snap-start sm:w-36 lg:w-44">
                   <Link
                     to={`/${locale}/menu/${g.group.id}#${s.category.id}`}
                     className="press group block"
@@ -51,7 +52,9 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
                     {cover ? (
                       <MenuPhoto
                         image={cover}
-                        sizes="132px"
+                        sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 132px"
+                        // The first row is above the fold on phones and is the LCP.
+                        eager={gi === 0 && si < 3}
                         label="tag"
                         labelAt="top"
                         decorative
