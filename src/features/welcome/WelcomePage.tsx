@@ -37,7 +37,10 @@ function Welcome() {
   }, []);
 
   return (
-    <main id="main" className="glow relative min-h-dvh md:grid md:grid-cols-[1.1fr_1fr]">
+    <main
+      id="main"
+      className="glow relative flex min-h-dvh flex-col md:grid md:grid-cols-[1.1fr_1fr]"
+    >
       <div className="relative">
         {cover && (
           <MenuPhoto
@@ -54,63 +57,47 @@ function Welcome() {
           className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent md:hidden"
         />
       </div>
-      <div className="relative -mt-14 px-5 pb-10 md:m-0 md:flex md:flex-col md:justify-center md:px-12">
+      <div className="relative -mt-14 flex flex-1 flex-col px-5 pb-10 md:m-0 md:justify-center md:px-12">
         <h1>
           <Wordmark size="lg" />
         </h1>
-        <p className="mt-3 inline-flex rounded-md border border-brand-text/60 px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-brand-text">
+        <p className="mt-3 inline-flex self-start rounded-md border border-brand-text/60 px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-brand-text">
           {messages.tr['concept.badge']} ·{' '}
           <span lang="en">&nbsp;{messages.en['concept.badge']}</span>
         </p>
 
-        <fieldset className="mt-7">
+        {/* Choices sit low on phones, within thumb reach. */}
+        <fieldset className="mt-auto pt-10 md:mt-10 md:pt-0">
           <legend className="sr-only">
             {messages.tr['language.label']} · <span lang="en">Language</span> ·{' '}
             <span lang="ar">اللغة</span>
           </legend>
-          <ul className="grid gap-2.5">
+          {/* Just the three languages, no captions (Ranim, 10 Dec 2026). */}
+          <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1">
             {LOCALES.map((l) => {
               const on = choice === l;
               return (
-                <li key={l}>
-                  <label
-                    lang={LOCALE_META[l].htmlLang}
-                    dir={LOCALE_META[l].dir}
-                    className={`press flex min-h-18 cursor-pointer items-center gap-3 rounded-2xl border bg-surface px-4 py-3 text-start has-focus-visible:outline-3 has-focus-visible:outline-amber ${
-                      on ? 'border-brand' : 'border-line hover:border-muted'
-                    }`}
-                  >
-                    <input
-                      type="radio"
-                      name="language"
-                      value={l}
-                      checked={on}
-                      onChange={() => setChoice(l)}
-                      className="sr-only"
-                    />
-                    <span className="min-w-0 flex-1">
-                      <span
-                        className={`tile-name block !text-[1.625rem] ${on ? 'text-brand-text' : 'text-cream'}`}
-                      >
-                        {LOCALE_META[l].nativeName}
-                      </span>
-                      <span className="mt-1 block text-sm text-muted">
-                        {messages[l]['welcome.subtitle']}
-                      </span>
-                    </span>
-                    <span
-                      aria-hidden="true"
-                      className={`grid size-7 shrink-0 place-items-center rounded-full border-2 ${
-                        on ? 'border-brand bg-brand' : 'border-line'
-                      }`}
-                    >
-                      {on && <span className="size-2.5 rounded-full bg-white" />}
-                    </span>
-                  </label>
-                </li>
+                <label
+                  key={l}
+                  lang={LOCALE_META[l].htmlLang}
+                  dir={LOCALE_META[l].dir}
+                  className={`press grid min-h-14 cursor-pointer place-items-center rounded-xl px-1 text-center text-base font-bold transition-colors has-focus-visible:outline-3 has-focus-visible:outline-amber ${
+                    on ? 'bg-cream text-ink' : 'text-muted hover:text-cream'
+                  }`}
+                >
+                  <input
+                    type="radio"
+                    name="language"
+                    value={l}
+                    checked={on}
+                    onChange={() => setChoice(l)}
+                    className="sr-only"
+                  />
+                  {LOCALE_META[l].nativeName}
+                </label>
               );
             })}
-          </ul>
+          </div>
         </fieldset>
 
         <a
@@ -122,17 +109,11 @@ function Welcome() {
             storeLocale(choice);
             navigate(`/${choice}`);
           }}
-          className="press mt-5 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-lg font-bold text-white hover:bg-brand-strong"
+          className="press mt-4 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-lg font-bold text-white hover:bg-brand-strong"
         >
           {messages[choice]['welcome.open']}
           <Icon name="chevron" className="size-5 rtl:rotate-180" />
         </a>
-
-        <p className="mt-7 text-xs leading-relaxed text-subtle">
-          {messages.tr['welcome.remember']}
-          <br />
-          <span lang="en">{messages.en['welcome.remember']}</span>
-        </p>
       </div>
     </main>
   );

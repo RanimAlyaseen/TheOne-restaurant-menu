@@ -44,11 +44,11 @@ test.describe('product-finding tasks', () => {
   test('T5 returning guest finds their language already chosen', async ({ page }) => {
     await page.goto('/');
     await page.getByText('English', { exact: true }).click();
-    await page.getByRole('link', { name: /Open the menu/ }).click();
+    await page.getByRole('link', { name: /Go to menu/ }).click();
     await expect(page).toHaveURL(/\/en$/);
     await page.goto('/');
     await expect(page.getByRole('radio', { name: /English/ })).toBeChecked();
-    await page.getByRole('link', { name: /Open the menu/ }).click();
+    await page.getByRole('link', { name: /Go to menu/ }).click();
     await expect(page.getByRole('link', { name: 'Breakfast Plates' })).toBeInViewport();
   });
 

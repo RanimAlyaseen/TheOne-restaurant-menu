@@ -13,7 +13,7 @@ describe('customer journeys (integration)', () => {
     expect(screen.getByRole('radio', { name: /العربية/ })).toBeInTheDocument();
 
     await user.click(screen.getByRole('radio', { name: /English/ }));
-    await user.click(screen.getByRole('link', { name: /Open the menu/ }));
+    await user.click(screen.getByRole('link', { name: /Go to menu/ }));
     expect(router.state.location.pathname).toBe('/en');
     expect(await screen.findByRole('link', { name: 'Breakfast Plates' })).toBeInTheDocument();
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('en');
@@ -23,7 +23,7 @@ describe('customer journeys (integration)', () => {
     window.localStorage.setItem(STORAGE_KEY, 'ar');
     renderApp('/');
     expect(await screen.findByRole('radio', { name: /العربية/ })).toBeChecked();
-    expect(screen.getByRole('link', { name: /افتح القائمة/ })).toHaveAttribute('href', '/ar');
+    expect(screen.getByRole('link', { name: /اذهب إلى المنيو/ })).toHaveAttribute('href', '/ar');
   });
 
   it('Arabic sets RTL direction and Arabic UI text', async () => {

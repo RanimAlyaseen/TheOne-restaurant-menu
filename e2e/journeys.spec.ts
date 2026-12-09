@@ -12,7 +12,7 @@ test.describe('customer journeys', () => {
     await expect(page.getByRole('radio', { name: /Türkçe/ })).toBeChecked();
 
     // 2. Opens the menu in Turkish
-    await page.getByRole('link', { name: /Menüyü aç/ }).click();
+    await page.getByRole('link', { name: /Menüye git/ }).click();
     await expect(page).toHaveURL(/\/tr$/);
 
     // 3. Taps a section card; the one-page menu opens at that section; Home goes back
@@ -58,7 +58,7 @@ test.describe('customer journeys', () => {
     const fresh = await context.newPage();
     await fresh.goto('/');
     await expect(fresh.getByRole('radio', { name: /العربية/ })).toBeChecked();
-    await fresh.getByRole('link', { name: /افتح القائمة/ }).click();
+    await fresh.getByRole('link', { name: /اذهب إلى المنيو/ }).click();
     await expect(fresh).toHaveURL(/\/ar$/);
     await expect(fresh.locator('html')).toHaveAttribute('dir', 'rtl');
   });

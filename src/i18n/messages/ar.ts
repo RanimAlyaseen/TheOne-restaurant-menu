@@ -7,10 +7,8 @@ export const ar: Messages = {
   'concept.banner':
     'هذه معاينة غير رسمية أعدّتها NemoTech. نُقلت الأطباق والأسعار من القائمة المطبوعة بتاريخ 8 ديسمبر 2026 ولم يؤكدها المطعم بعد. يرجى الطلب من الموظفين.',
   'welcome.title': 'أهلاً وسهلاً',
-  'welcome.subtitle': 'بأي لغة تودّ عرض القائمة؟',
-  'welcome.open': 'افتح القائمة',
+  'welcome.open': 'اذهب إلى المنيو',
   'nav.home': 'الرئيسية',
-  'welcome.remember': 'سنتذكر اختيارك على هذا الجهاز، ويمكنك تغييره في أي وقت.',
   'language.label': 'اللغة',
   'language.change': 'تغيير اللغة',
   'home.searchLabel': 'ابحث في القائمة',

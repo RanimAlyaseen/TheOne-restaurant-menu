@@ -6,10 +6,8 @@ export const tr = {
   'concept.banner':
     'Bu, NemoTech tarafından hazırlanmış resmi olmayan bir önizlemedir. Ürün ve fiyatlar 8 Aralık 2026 tarihli basılı menüden aktarılmıştır; restoran tarafından henüz onaylanmamıştır. Siparişinizi lütfen personele veriniz.',
   'welcome.title': 'Hoş geldiniz',
-  'welcome.subtitle': 'Menüyü hangi dilde görmek istersiniz?',
-  'welcome.open': 'Menüyü aç',
+  'welcome.open': 'Menüye git',
   'nav.home': 'Ana sayfa',
-  'welcome.remember': 'Seçiminiz bu cihazda hatırlanır. İstediğiniz zaman değiştirebilirsiniz.',
   'language.label': 'Dil',
   'language.change': 'Dili değiştir',
   'home.searchLabel': 'Menüde ara',
