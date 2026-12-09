@@ -1,5 +1,5 @@
 import { useEffect, useRef, type ReactNode } from 'react';
-import { Link, useLocation, useMatch } from 'react-router';
+import { Link, useLocation } from 'react-router';
 import { useI18n } from '../i18n/context';
 import { Icon } from './Icon';
 import { LanguageSwitcher } from './LanguageSwitcher';
@@ -28,8 +28,17 @@ function useFocusHeadingOnNavigate() {
 export function AppShell({ children }: { children: ReactNode }) {
   const { locale, t } = useI18n();
   useFocusHeadingOnNavigate();
-  // Category pages bring their own top bar (back, title, search, language).
-  const onGroupPage = useMatch('/:locale/menu/:groupId') !== null;
+  const header = useRef<HTMLElement>(null);
+  // Publish the sticky header's height so the menu tabs can sit right under it.
+  useEffect(() => {
+    const el = header.current;
+    if (!el || typeof ResizeObserver === 'undefined') return;
+    const ro = new ResizeObserver(() =>
+      document.documentElement.style.setProperty('--header-h', `${el.offsetHeight}px`),
+    );
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
 
   return (
     <div className="flex min-h-dvh flex-col">
@@ -40,8 +49,12 @@ export function AppShell({ children }: { children: ReactNode }) {
         {t('app.skipToContent')}
       </a>
 
-      {!onGroupPage && (
-        <header className="border-b border-line bg-ink">
+      {
+        <header
+          ref={header}
+          data-sticky-bar
+          className="sticky top-0 z-30 border-b border-line bg-ink"
+        >
           <div className="mx-auto flex min-h-14 max-w-7xl flex-wrap items-center justify-between gap-x-2 ps-4 pe-2 sm:px-6">
             <div className="flex min-w-0 flex-wrap items-center gap-x-2 gap-y-1">
               <Link
@@ -69,11 +82,18 @@ export function AppShell({ children }: { children: ReactNode }) {
               >
                 <Icon name="search" className="size-5" />
               </Link>
+              <Link
+                to={`/${locale}`}
+                className="grid size-11 place-items-center text-muted hover:text-cream"
+                aria-label={t('nav.home')}
+              >
+                <Icon name="home" className="size-5" />
+              </Link>
               <LanguageSwitcher />
             </div>
           </div>
         </header>
-      )}
+      }
 
       <main id="main" tabIndex={-1} className="flex-1 outline-none">
         {children}

@@ -38,7 +38,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const promos = livePromotions(menu.promotions, menu.branch.id).filter((p) =>
     p.productIds.includes(product.id),
   );
-  const backHref = `/${locale}/menu/${group.id}#${category.id}`;
+  const backHref = `/${locale}/menu#m-${category.id}`;
 
   return (
     <article className="mx-auto max-w-5xl px-4 pt-3 [--ticket-hole:var(--color-ink)] sm:px-6 md:grid md:grid-cols-2 md:gap-x-10">

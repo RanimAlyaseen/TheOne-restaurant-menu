@@ -11,7 +11,6 @@ import { searchProducts } from '../../lib/search';
 import { PromoStrip } from '../promotions/PromoStrip';
 import { SearchResults } from '../search/SearchResults';
 import { MenuIndex } from './MenuIndex';
-import { OnePageMenu } from './OnePageMenu';
 
 export function HomePage() {
   return <MenuGate>{(menu, groups) => <Home menu={menu} groups={groups} />}</MenuGate>;
@@ -85,11 +84,17 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
           </div>
         ) : (
           <>
-            <OnePageMenu menu={menu} groups={groups} />
-            <div className="px-4 sm:px-6 lg:hidden">
+            {/* Landing: every section as a square photo card; a tap opens the menu there. */}
+            <section aria-labelledby="browse-heading" className="mt-7">
+              <h2 id="browse-heading" className="sr-only">
+                {t('home.browse')}
+              </h2>
+              <MenuIndex groups={groups} />
+            </section>
+            <div className="px-4 sm:px-6">
               <Link
                 to={`/${locale}/info`}
-                className="mt-2 flex min-h-14 items-center justify-between gap-3 border-y border-line text-muted hover:text-cream"
+                className="mt-8 flex min-h-14 items-center justify-between gap-3 border-y border-line text-muted hover:text-cream"
               >
                 <span className="flex items-center gap-3">
                   <Icon name="pin" className="size-5 text-brand-text" />

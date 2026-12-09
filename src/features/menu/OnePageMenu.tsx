@@ -10,28 +10,36 @@ import { livePromotions } from '../../lib/promotions';
 import { ProductRow } from '../product/ProductRow';
 
 /**
- * The home page reads like a printed menu, not a catalogue of tiles (Ranim,
- * 9 Dec 2026): every dish on one page, group by group. Phones get a sticky row
- * of group tabs; wide screens a sticky side menu with every section. Both
- * follow the scroll.
+ * Scroll so a section's title sits just under the sticky header and tabs
+ * (whichever bars are showing at this width).
  */
-/** Phone tabs: land the group title just under the sticky tab bar. */
-function jumpBelowTabs(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+export function scrollBelowBars(id: string) {
   const target = document.getElementById(id);
-  const bar = e.currentTarget.closest('nav');
-  if (!target || !bar) return;
-  e.preventDefault();
-  const top = target.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
-  window.scrollTo({ top });
-  history.replaceState(history.state, '', `#${id}`);
-  target.querySelector<HTMLElement>('h2')?.focus({ preventScroll: true });
+  if (!target) return;
+  let bottom = 0;
+  for (const bar of document.querySelectorAll<HTMLElement>('[data-sticky-bar]')) {
+    const box = bar.getBoundingClientRect();
+    if (box.height > 0) bottom = Math.max(bottom, box.bottom);
+  }
+  window.scrollTo({ top: target.getBoundingClientRect().top + window.scrollY - bottom - 8 });
+  target.querySelector<HTMLElement>('h2, h3')?.focus({ preventScroll: true });
 }
 
+function jump(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
+  e.preventDefault();
+  history.replaceState(history.state, '', `#${id}`);
+  scrollBelowBars(id);
+}
+
+/**
+ * The menu on one scroll (Ranim, Dec 2026): every dish, group by group. Phones
+ * get a sticky row of section tabs under the header; wide screens a sticky side
+ * menu. Both follow the scroll and jump to a section on tap.
+ */
 export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   const { locale, pick, t } = useI18n();
   const [active, setActive] = useState<string | null>(null);
   const tabsRef = useRef<HTMLUListElement>(null);
-  const [activeGroup, setActiveGroup] = useState(groups[0]?.group.id);
 
   // Keep the active phone tab visible in its row.
   useEffect(() => {
@@ -45,7 +53,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
       left: tabBox.left + tabBox.width / 2 - (rowBox.left + rowBox.width / 2),
       behavior: 'smooth',
     });
-  }, [activeGroup]);
+  }, [active]);
 
   const promoLabelByProduct = useMemo(() => {
     const map = new Map<string, string>();
@@ -61,9 +69,6 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
   // Scroll-spy: the active section is the last one whose top has passed the
   // upper third of the screen.
   useEffect(() => {
-    const groupEls = groups
-      .map((g) => document.getElementById(`g-${g.group.id}`))
-      .filter((el): el is HTMLElement => !!el);
     const els = groups.flatMap((g) =>
       g.sections
         .map((sec) => document.getElementById(`m-${sec.category.id}`))
@@ -72,14 +77,10 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
     let frame = 0;
     const update = () => {
       frame = 0;
-      const line = window.innerHeight * 0.3;
+      const line = Math.min(window.innerHeight * 0.3, 220);
       let current: string | null = null;
       for (const el of els) if (el.getBoundingClientRect().top <= line) current = el.id;
       setActive(current);
-      // Phone tabs: the group whose title has reached the tab bar.
-      let group = groups[0]?.group.id;
-      for (const el of groupEls) if (el.getBoundingClientRect().top <= 160) group = el.id.slice(2);
-      setActiveGroup(group);
     };
     const onScroll = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -93,41 +94,46 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
   }, [groups]);
 
   return (
-    <div className="mt-6 lg:mt-10 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:px-6 xl:grid-cols-[17rem_minmax(0,1fr)]">
-      {/* Phones: sticky group tabs */}
+    <div className="lg:mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:px-6 xl:grid-cols-[17rem_minmax(0,1fr)]">
+      {/* Phones and tablets: sticky section tabs under the header */}
       <nav
-        aria-label={t('menu.allGroups')}
-        className="sticky top-0 z-20 border-b border-line bg-ink/95 backdrop-blur lg:hidden"
+        aria-label={t('menu.sections')}
+        data-sticky-bar
+        className="sticky top-[var(--header-h,3.5rem)] z-20 border-b border-line bg-ink/95 backdrop-blur lg:hidden"
       >
         <ul ref={tabsRef} className="scroller flex gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
-          {groups.map((g) => {
-            const on = activeGroup === g.group.id;
-            return (
-              <li key={g.group.id} className="shrink-0">
-                <a
-                  href={`#g-${g.group.id}`}
-                  onClick={(e) => jumpBelowTabs(e, `g-${g.group.id}`)}
-                  aria-current={on ? 'location' : undefined}
-                  className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold ${
-                    on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
-                  }`}
-                >
-                  {pick(g.group.name)}
-                </a>
-              </li>
-            );
-          })}
+          {groups.flatMap((g) =>
+            g.sections.map((s) => {
+              const id = `m-${s.category.id}`;
+              const on = (active ?? `m-${groups[0]?.sections[0]?.category.id}`) === id;
+              return (
+                <li key={id} className="shrink-0">
+                  <a
+                    href={`#${id}`}
+                    onClick={(e) => jump(e, id)}
+                    aria-current={on ? 'location' : undefined}
+                    className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap ${
+                      on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
+                    }`}
+                  >
+                    {pick(s.category.name)}
+                  </a>
+                </li>
+              );
+            }),
+          )}
         </ul>
       </nav>
 
       {/* Wide screens: sticky side menu */}
-      <aside className="sticky top-6 hidden max-h-[calc(100vh-3rem)] self-start overflow-y-auto pb-6 lg:block">
+      <aside className="sticky top-[calc(var(--header-h,3.5rem)+1.5rem)] hidden max-h-[calc(100vh-var(--header-h,3.5rem)-3rem)] self-start overflow-y-auto pb-6 lg:block">
         <nav aria-label={t('home.browse')}>
           <ol className="space-y-5">
             {groups.map((g) => (
               <li key={g.group.id}>
                 <a
                   href={`#g-${g.group.id}`}
+                  onClick={(e) => jump(e, `g-${g.group.id}`)}
                   className="tile-name block !text-xl text-cream hover:text-brand-text"
                 >
                   {pick(g.group.name)}
@@ -139,6 +145,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                       <li key={s.category.id}>
                         <a
                           href={`#m-${s.category.id}`}
+                          onClick={(e) => jump(e, `m-${s.category.id}`)}
                           aria-current={on ? 'location' : undefined}
                           className={`-ms-px block border-s-2 py-1 ps-3 text-sm ${
                             on
@@ -181,7 +188,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
               <h2
                 id={`gh-${g.group.id}`}
                 tabIndex={-1}
-                className="tile-name !text-[clamp(2rem,3.4vw,3.25rem)] !leading-none outline-none"
+                className="tile-name min-w-0 !text-[clamp(2rem,3.4vw,3.25rem)] !leading-none outline-none [overflow-wrap:anywhere]"
               >
                 {pick(g.group.name)}
               </h2>
@@ -193,7 +200,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                 aria-labelledby={`mh-${s.category.id}`}
                 className="mt-6 lg:mt-7"
               >
-                <h3 id={`mh-${s.category.id}`} className="sec-title">
+                <h3 id={`mh-${s.category.id}`} tabIndex={-1} className="sec-title outline-none">
                   {pick(s.category.name)}
                 </h3>
                 {s.category.note && (

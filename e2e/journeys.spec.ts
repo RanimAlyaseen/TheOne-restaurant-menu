@@ -6,21 +6,21 @@ test.describe('customer journeys', () => {
     page,
     context,
   }) => {
-    // 1. First-time customer opens the website
+    // 1. First-time customer opens the website and sees the language choice
     await page.goto('/');
-    await expect(page.getByRole('link', { name: /Türkçe/ })).toBeVisible();
+    await expect(page.getByText('Türkçe', { exact: true })).toBeVisible();
+    await expect(page.getByRole('radio', { name: /Türkçe/ })).toBeChecked();
 
-    // 2. Chooses Turkish
-    await page.getByRole('link', { name: /Türkçe/ }).click();
+    // 2. Opens the menu in Turkish
+    await page.getByRole('link', { name: /Menüyü aç/ }).click();
     await expect(page).toHaveURL(/\/tr$/);
 
-    // 3. Browses breakfast on the one-page menu
-    await page
-      .getByRole('link', { name: 'Kahvaltı', exact: true })
-      .filter({ visible: true })
-      .click();
-    await expect(page.getByRole('heading', { level: 2, name: 'Kahvaltı' })).toBeInViewport();
-    await expect(page.getByRole('heading', { level: 3, name: /Omlet, Yumurta/ })).toBeAttached();
+    // 3. Taps a section card; the one-page menu opens at that section; Home goes back
+    await page.getByRole('link', { name: 'Omlet, Yumurta & Menemen' }).click();
+    await expect(page).toHaveURL(/\/tr\/menu#m-eggs$/);
+    await expect(page.getByRole('heading', { level: 3, name: /Omlet, Yumurta/ })).toBeInViewport();
+    await page.getByRole('link', { name: 'Ana sayfa' }).click();
+    await expect(page).toHaveURL(/\/tr$/);
 
     // 4. Searches for a product
     await page.goto('/tr');
@@ -33,12 +33,14 @@ test.describe('customer journeys', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Sucuklu Menemen' })).toBeVisible();
     await expect(page.getByTestId('price')).toContainText('320');
 
-    // 6. Changes to English — stays on the same product
+    // 6. Changes to English from the language menu — stays on the same product
+    await page.getByRole('button', { name: /Dili değiştir/ }).click();
     await page.getByRole('link', { name: /English/ }).click();
     await expect(page).toHaveURL(/\/en\/item\/sucuklu-menemen$/);
     await expect(page.getByRole('heading', { level: 1, name: 'Menemen with Sucuk' })).toBeVisible();
 
     // 7–8. Changes to Arabic; RTL layout applies
+    await page.getByRole('button', { name: /Change language/ }).click();
     await page.getByRole('link', { name: /العربية/ }).click();
     await expect(page).toHaveURL(/\/ar\/item\/sucuklu-menemen$/);
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
@@ -52,9 +54,11 @@ test.describe('customer journeys', () => {
       .click();
     await expect(page).toHaveURL(/\/ar$/);
 
-    // 10. Returning customer keeps the language preference
+    // 10. Returning customer finds their language already chosen
     const fresh = await context.newPage();
     await fresh.goto('/');
+    await expect(fresh.getByRole('radio', { name: /العربية/ })).toBeChecked();
+    await fresh.getByRole('link', { name: /افتح القائمة/ }).click();
     await expect(fresh).toHaveURL(/\/ar$/);
     await expect(fresh.locator('html')).toHaveAttribute('dir', 'rtl');
   });
@@ -78,12 +82,12 @@ test.describe('customer journeys', () => {
   });
 
   test('back from a product restores the list position', async ({ page }) => {
-    await page.goto('/en/menu/mains');
+    await page.goto('/en/menu#m-pizza');
     const target = page.getByRole('link', { name: 'Margherita' });
     await target.scrollIntoViewIfNeeded();
     await target.click();
     await page.getByRole('link', { name: 'Back' }).click();
-    await expect(page).toHaveURL(/\/en\/menu\/mains/);
+    await expect(page).toHaveURL(/\/en\/menu/);
     // Not reset to the top: the dish the customer opened is back on screen.
     await expect(page.getByRole('link', { name: 'Margherita' })).toBeInViewport();
   });

@@ -60,12 +60,12 @@ export async function render(pathname: string): Promise<RenderedPage> {
   };
 }
 
-/** Every URL worth prerendering: welcome, and per language home, groups, items, info. */
+/** Every URL worth prerendering: welcome, and per language home, menu, items, info. */
 export function prerenderPaths(): string[] {
   const paths = ['/'];
   for (const l of LOCALES) {
     paths.push(`/${l}`, `/${l}/info`);
-    for (const g of menuSnapshot.groups) paths.push(`/${l}/menu/${g.id}`);
+    paths.push(`/${l}/menu`);
     for (const p of menuSnapshot.products) paths.push(`/${l}/item/${p.id}`);
   }
   return paths;

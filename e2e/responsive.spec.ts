@@ -39,9 +39,12 @@ test.describe('responsive layout', () => {
 
   test('touch targets in the header are at least 40×40 px at 320 px', async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
-    await page.goto('/en/menu/drinks');
-    for (const name of [/Türkçe/, /English/, /العربية/]) {
-      const box = await page.getByRole('link', { name }).first().boundingBox();
+    await page.goto('/en/menu');
+    for (const target of [
+      page.getByRole('link', { name: 'Home' }),
+      page.getByRole('button', { name: /Change language/ }),
+    ]) {
+      const box = await target.boundingBox();
       expect(box!.width).toBeGreaterThanOrEqual(40);
       expect(box!.height).toBeGreaterThanOrEqual(40);
     }
@@ -49,12 +52,12 @@ test.describe('responsive layout', () => {
 
   test('page remains usable at 200% text zoom', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
-    await page.goto('/en/menu/breakfast');
+    await page.goto('/en/menu');
     await page.addStyleTag({ content: 'html{font-size:200% !important}' });
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow).toBeLessThanOrEqual(0);
-    await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Breakfast' })).toBeVisible();
   });
 });

@@ -8,6 +8,8 @@ export const en: Messages = {
     'This is an unofficial preview prepared by NemoTech. Dishes and prices were transcribed from the printed menu on 8 December 2026 and have not yet been confirmed by the restaurant. Please order from the staff.',
   'welcome.title': 'Welcome',
   'welcome.subtitle': 'Which language would you like the menu in?',
+  'welcome.open': 'Open the menu',
+  'nav.home': 'Home',
   'welcome.remember': 'We’ll remember your choice on this device. You can change it at any time.',
   'language.label': 'Language',
   'language.change': 'Change language',

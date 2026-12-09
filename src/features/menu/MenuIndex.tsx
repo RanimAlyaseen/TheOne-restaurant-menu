@@ -14,61 +14,63 @@ function coverFor(section: CategorySection, group: GroupView): MenuImage | undef
 }
 
 /**
- * The whole menu at a glance (Ranim, Dec 2026): every group with all of its
- * sections as a swipeable row of photo cards, in menu order. A card opens the
- * group page at that section; "See all" opens the group from the top.
+ * The landing page's choices (Ranim, 10 Dec 2026): every section as a square
+ * photo card, grouped and in menu order. A card opens the one-page menu at
+ * that section.
  */
 export function MenuIndex({ groups }: { groups: GroupView[] }) {
-  const { locale, pick, t } = useI18n();
+  const { locale, pick } = useI18n();
+  let rank = 0;
   return (
-    <div className="space-y-6">
-      {groups.map((g, gi) => (
-        <section key={g.group.id} aria-labelledby={`idx-${g.group.id}`}>
-          <div className="flex items-center justify-between gap-3 px-4 sm:px-6">
-            <h3 id={`idx-${g.group.id}`} className="sec-title">
-              <Link to={`/${locale}/menu/${g.group.id}`} className="hover:text-brand-text">
-                {pick(g.group.name)}
-              </Link>
-            </h3>
-            <Link
-              to={`/${locale}/menu/${g.group.id}`}
-              className="inline-flex min-h-11 items-center gap-0.5 text-sm font-semibold text-brand-text hover:text-cream"
-              aria-label={`${t('home.all')}: ${pick(g.group.name)}`}
-            >
-              {t('home.all')}
-              <Icon name="chevron" className="size-4 rtl:rotate-180" />
-            </Link>
-          </div>
-          {/* Phones swipe; wide screens show every section at once (no sideways scrolling with a mouse). */}
-          <ul className="scroller mt-1 flex snap-x gap-2.5 overflow-x-auto scroll-ps-4 px-4 pb-1 sm:px-6 lg:flex-wrap lg:gap-4 lg:overflow-visible">
-            {g.sections.map((s, si) => {
+    <div className="space-y-7">
+      {groups.map((g) => (
+        <section key={g.group.id} aria-labelledby={`idx-${g.group.id}`} className="px-4 sm:px-6">
+          <h3 id={`idx-${g.group.id}`} className="sec-title">
+            {pick(g.group.name)}
+          </h3>
+          <ul className="mt-3 grid grid-cols-2 gap-3 min-[560px]:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">
+            {g.sections.map((s) => {
               const cover = coverFor(s, g);
+              const eager = rank++ < 4; // first row on a phone is the largest paint
               return (
-                <li key={s.category.id} className="w-[8.25rem] shrink-0 snap-start sm:w-36 lg:w-44">
+                <li key={s.category.id}>
                   <Link
-                    to={`/${locale}/menu/${g.group.id}#${s.category.id}`}
-                    className="press group block"
+                    to={`/${locale}/menu#m-${s.category.id}`}
+                    className="press group relative block aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-lg shadow-black/30"
                   >
                     {cover ? (
                       <MenuPhoto
                         image={cover}
-                        sizes="(min-width: 1024px) 176px, (min-width: 640px) 144px, 132px"
-                        // The first row is above the fold on phones and is the LCP.
-                        eager={gi === 0 && si < 3}
+                        eager={eager}
+                        sizes="(min-width: 1280px) 200px, (min-width: 768px) 25vw, (min-width: 560px) 33vw, 50vw"
                         label="tag"
                         labelAt="top"
                         decorative
-                        className="aspect-square rounded-2xl border border-line"
-                        imgClassName="transition-transform duration-500 group-hover:scale-[1.04]"
+                        className="absolute inset-0"
+                        imgClassName="transition-transform duration-500 group-hover:scale-[1.05]"
                       />
                     ) : (
-                      <span className="block aspect-square rounded-2xl border border-line bg-surface-2" />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 grid place-items-center text-brand-text"
+                      >
+                        <Icon name={g.group.icon} className="size-12" />
+                      </span>
                     )}
                     <span
-                      id={`idx-${s.category.id}`}
-                      className="mt-1.5 block text-sm leading-tight font-semibold text-cream group-hover:text-brand-text"
-                    >
-                      {pick(s.category.name)}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
+                    />
+                    <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3">
+                      <span className="tile-name !text-[1.125rem] !leading-[1.05] text-white">
+                        {pick(s.category.name)}
+                      </span>
+                      <span
+                        aria-hidden="true"
+                        className="grid size-7 shrink-0 place-items-center rounded-full bg-brand text-white"
+                      >
+                        <Icon name="chevron" className="size-4 rtl:rotate-180" />
+                      </span>
                     </span>
                   </Link>
                 </li>

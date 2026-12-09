@@ -7,7 +7,7 @@ test.describe('desktop one-page menu', () => {
   });
 
   test('Arabic guest: side menu → burgers → cheeseburger (2 clicks)', async ({ page }) => {
-    await page.goto('/ar');
+    await page.goto('/ar/menu');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     const nav = page.getByRole('navigation', { name: 'تصفّح القائمة' });
     await nav.getByRole('link', { name: 'برغر', exact: true }).click(); // 1
@@ -24,7 +24,7 @@ test.describe('desktop one-page menu', () => {
   });
 
   test('keyboard only: side menu to a dessert price', async ({ page }) => {
-    await page.goto('/en');
+    await page.goto('/en/menu');
     const desserts = page.getByRole('link', { name: 'Desserts', exact: true });
     await desserts.focus();
     await page.keyboard.press('Enter');
@@ -36,8 +36,8 @@ test.describe('desktop one-page menu', () => {
     await expect(firstDessert).toContainText('₺');
   });
 
-  test('every group and section is on the home page', async ({ page }) => {
-    await page.goto('/tr');
+  test('every group and dish is on the one-page menu', async ({ page }) => {
+    await page.goto('/tr/menu');
     for (const name of [
       'Kahvaltı',
       'Atıştırmalıklar',
