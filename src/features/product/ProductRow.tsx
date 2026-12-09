@@ -14,6 +14,7 @@ export function ProductRow({
   promoLabel,
   context,
   hideMissingPrice = false,
+  eagerPhoto = false,
 }: {
   product: Product;
   promoLabel?: string;
@@ -21,6 +22,8 @@ export function ProductRow({
   context?: string;
   /** The section note already says to ask staff, so don't repeat it on every row. */
   hideMissingPrice?: boolean;
+  /** For the first rows on screen (the page's largest paint). */
+  eagerPhoto?: boolean;
 }) {
   const { locale, pick } = useI18n();
   const name = pick(product.name);
@@ -64,6 +67,7 @@ export function ProductRow({
       {photo && (
         <MenuPhoto
           image={photo}
+          eager={eagerPhoto}
           sizes="(min-width: 640px) 128px, 104px"
           label="tag"
           className="aspect-square w-26 shrink-0 self-start rounded-xl sm:w-32"

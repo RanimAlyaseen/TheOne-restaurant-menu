@@ -17,17 +17,17 @@ test.describe('product-finding tasks', () => {
   });
 
   test('T2 Arabic guest: find the cheeseburger by browsing (2 taps)', async ({ page }) => {
-    test.skip(
-      (page.viewportSize()?.width ?? 0) >= 1024,
-      'Phone flow; wide screens: desktop-menu.spec.ts',
-    );
     await page.goto('/ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await page.getByRole('link', { name: 'برغر', exact: true }).click(); // 1 Burgers card on home
-    await expect(page.getByRole('heading', { level: 2, name: 'برغر' })).toBeInViewport();
+    // 1: the Quick Bites tab (phones) or side-menu entry (wide screens)
+    await page
+      .getByRole('link', { name: 'وجبات سريعة', exact: true })
+      .filter({ visible: true })
+      .click();
+    await expect(page.getByRole('heading', { level: 2, name: 'وجبات سريعة' })).toBeInViewport();
     await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 2 item
     await expect(page.getByRole('heading', { level: 1, name: 'تشيز برغر' })).toBeVisible();
-    await expect(page.getByText('Cheese Burger', { exact: true })).toBeVisible(); // waiter card
+    await expect(page.getByTestId('tr-name')).toContainText('Cheese Burger');
   });
 
   test('T3 English guest who heard a Turkish name, typed without accents', async ({ page }) => {
@@ -53,28 +53,22 @@ test.describe('product-finding tasks', () => {
   });
 
   test('T6 keyboard only: from home to a dessert price without a mouse', async ({ page }) => {
-    test.skip(
-      (page.viewportSize()?.width ?? 0) >= 1024,
-      'Phone flow; wide screens: desktop-menu.spec.ts',
-    );
     await page.goto('/en');
-    const desserts = page.getByRole('link', { name: /Desserts/ }).first();
+    const desserts = page
+      .getByRole('link', { name: 'Desserts', exact: true })
+      .filter({ visible: true })
+      .first();
     await desserts.focus();
     await page.keyboard.press('Enter');
-    await expect(page.getByRole('heading', { level: 1, name: 'Desserts' })).toBeVisible();
-    await expect(page.getByRole('article').first()).toContainText('₺');
+    await expect(page.getByRole('heading', { level: 2, name: 'Desserts' })).toBeInViewport();
+    await expect(
+      page.getByRole('region', { name: 'Desserts' }).getByRole('article').first(),
+    ).toContainText('₺');
   });
 
   test('screen reader focus moves to the new page heading after navigation', async ({ page }) => {
-    test.skip(
-      (page.viewportSize()?.width ?? 0) >= 1024,
-      'Phone flow; wide screens: desktop-menu.spec.ts',
-    );
-    await page.goto('/en');
-    await page
-      .getByRole('link', { name: /Desserts/ })
-      .first()
-      .click();
+    await page.goto('/en/item/tiramisu');
+    await page.getByRole('link', { name: /Desserts \// }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Desserts' })).toBeFocused();
   });
 });

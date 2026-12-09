@@ -14,24 +14,13 @@ test.describe('customer journeys', () => {
     await page.getByRole('link', { name: /Türkçe/ }).click();
     await expect(page).toHaveURL(/\/tr$/);
 
-    // 3. Browses breakfast (phones: category page; wide screens: one-page menu)
-    if ((page.viewportSize()?.width ?? 0) >= 1024) {
-      await page.getByRole('link', { name: /Omlet, Yumurta/ }).click();
-      await expect(
-        page.getByRole('heading', { level: 3, name: /Omlet, Yumurta/ }),
-      ).toBeInViewport();
-    } else {
-      await page
-        .getByRole('link', { name: /Kahvaltı/ })
-        .first()
-        .click();
-      await expect(page.getByRole('heading', { level: 1, name: 'Kahvaltı' })).toBeVisible();
-      await page.getByRole('link', { name: /Omlet, Yumurta/ }).click();
-      await expect(
-        page.getByRole('heading', { level: 2, name: /Omlet, Yumurta/ }),
-      ).toBeInViewport();
-      await expect(page).toHaveURL(/#eggs$/);
-    }
+    // 3. Browses breakfast on the one-page menu
+    await page
+      .getByRole('link', { name: 'Kahvaltı', exact: true })
+      .filter({ visible: true })
+      .click();
+    await expect(page.getByRole('heading', { level: 2, name: 'Kahvaltı' })).toBeInViewport();
+    await expect(page.getByRole('heading', { level: 3, name: /Omlet, Yumurta/ })).toBeAttached();
 
     // 4. Searches for a product
     await page.goto('/tr');

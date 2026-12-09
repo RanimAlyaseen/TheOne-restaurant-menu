@@ -1,6 +1,6 @@
 import { expect, test } from '@playwright/test';
 
-/** Wide screens show the whole menu on the home page with a side menu (ADR-019). */
+/** The home page is the whole menu; wide screens add a side menu (ADR-019). */
 test.describe('desktop one-page menu', () => {
   test.beforeEach(({ page }) => {
     test.skip((page.viewportSize()?.width ?? 0) < 1024, 'Wide screens only');
