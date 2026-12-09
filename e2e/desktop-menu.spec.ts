@@ -1,0 +1,52 @@
+import { expect, test } from '@playwright/test';
+
+/** Wide screens show the whole menu on the home page with a side menu (ADR-019). */
+test.describe('desktop one-page menu', () => {
+  test.beforeEach(({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) < 1024, 'Wide screens only');
+  });
+
+  test('Arabic guest: side menu → burgers → cheeseburger (2 clicks)', async ({ page }) => {
+    await page.goto('/ar');
+    await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
+    const nav = page.getByRole('navigation', { name: 'تصفّح القائمة' });
+    await nav.getByRole('link', { name: 'برغر', exact: true }).click(); // 1
+    await expect(
+      page.getByRole('heading', { level: 3, name: 'برغر', exact: true }),
+    ).toBeInViewport();
+    await expect(nav.getByRole('link', { name: 'برغر', exact: true })).toHaveAttribute(
+      'aria-current',
+      'location',
+    );
+    await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 2
+    await expect(page.getByRole('heading', { level: 1, name: 'تشيز برغر' })).toBeVisible();
+    await expect(page.getByTestId('tr-name')).toContainText('Cheese Burger');
+  });
+
+  test('keyboard only: side menu to a dessert price', async ({ page }) => {
+    await page.goto('/en');
+    const desserts = page.getByRole('link', { name: 'Desserts', exact: true });
+    await desserts.focus();
+    await page.keyboard.press('Enter');
+    await expect(page.getByRole('heading', { level: 2, name: 'Desserts' })).toBeInViewport();
+    const firstDessert = page
+      .getByRole('region', { name: 'Desserts' })
+      .getByRole('article')
+      .first();
+    await expect(firstDessert).toContainText('₺');
+  });
+
+  test('every group and section is on the home page', async ({ page }) => {
+    await page.goto('/tr');
+    for (const name of [
+      'Kahvaltı',
+      'Atıştırmalıklar',
+      'Ana Yemekler',
+      'Tatlılar',
+      'İçecekler',
+      'Nargile',
+    ])
+      await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeAttached();
+    await expect(page.locator('section[id^="m-"] article')).toHaveCount(187);
+  });
+});

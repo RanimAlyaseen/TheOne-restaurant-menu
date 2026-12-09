@@ -95,3 +95,9 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 **Context:** 70 items are printed with name and price only. Ranim: an empty description looks unfinished; even a lemon cheesecake deserves a short, appetising line.
 **Decision:** `src/data/descriptions.ts` holds one short TR/EN/AR line per blank item, describing what the dish generally is in a warm tone. They claim no weights, counts, prices or house-specific ingredients. They are used only where the printed menu has no description (a test enforces this) and are marked `descriptionWritten` in the data. The detail page also drops the "show your waiter" card, the price-origin and translation-status lines, and the footer no longer repeats the concept paragraph on every page (it stays on Info and the welcome badge). Where a section note already says to ask staff for prices (nargile), rows no longer repeat it.
 **Consequences:** The restaurant must confirm or correct the 70 written lines before launch; until then they are NemoTech's wording, not the menu's.
+
+## ADR-019: Desktop home is a one-page menu
+
+**Status:** proposed, 9 Dec 2026, after Ranim said the desktop home felt like a catalogue.
+**Decision:** At 1024 px and wider the home page shows greeting and search beside the campaigns, then every group and dish on one page with a sticky side menu (groups and their sections, the current section highlighted while scrolling). Phones and tablets keep the swipeable section index and category pages. The switch happens after hydration (`useMediaQuery`), so the prerendered HTML is the phone layout.
+**Consequences:** On desktop a guest scrolls one page instead of opening category pages. Phone-only e2e flows skip on wide screens; `e2e/desktop-menu.spec.ts` covers the desktop flow.

@@ -17,6 +17,10 @@ test.describe('product-finding tasks', () => {
   });
 
   test('T2 Arabic guest: find the cheeseburger by browsing (2 taps)', async ({ page }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 1024,
+      'Phone flow; wide screens: desktop-menu.spec.ts',
+    );
     await page.goto('/ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     await page.getByRole('link', { name: 'برغر', exact: true }).click(); // 1 Burgers card on home
@@ -49,6 +53,10 @@ test.describe('product-finding tasks', () => {
   });
 
   test('T6 keyboard only: from home to a dessert price without a mouse', async ({ page }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 1024,
+      'Phone flow; wide screens: desktop-menu.spec.ts',
+    );
     await page.goto('/en');
     const desserts = page.getByRole('link', { name: /Desserts/ }).first();
     await desserts.focus();
@@ -58,6 +66,10 @@ test.describe('product-finding tasks', () => {
   });
 
   test('screen reader focus moves to the new page heading after navigation', async ({ page }) => {
+    test.skip(
+      (page.viewportSize()?.width ?? 0) >= 1024,
+      'Phone flow; wide screens: desktop-menu.spec.ts',
+    );
     await page.goto('/en');
     await page
       .getByRole('link', { name: /Desserts/ })
