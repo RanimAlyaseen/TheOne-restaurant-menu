@@ -104,6 +104,23 @@ export const photos: Record<string, MenuImage> = {
     licenseUrl: 'https://unsplash.com/license',
     isExample: true,
   },
+  uCtJy7YavP8: {
+    src: '/images/stock/uctjy7yavp8-1600.webp',
+    width: 1600,
+    height: 1200,
+    widths: [480, 960, 1600],
+    alt: {
+      tr: 'Buzlu bardakta köpüren gazlı içecek',
+      en: 'A fizzy soft drink with ice in a glass',
+      ar: 'مشروب غازي فوّار مع الثلج في كأس',
+    },
+    license: 'unsplash',
+    credit: 'Faris Mohammed',
+    sourceUrl: 'https://unsplash.com/photos/uCtJy7YavP8',
+    licenseLabel: 'Unsplash License',
+    licenseUrl: 'https://unsplash.com/license',
+    isExample: true,
+  },
   Sw7dClRfLk0: {
     src: '/images/stock/sw7dclrflk0-1600.webp',
     width: 1600,
