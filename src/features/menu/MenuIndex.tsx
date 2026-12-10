@@ -24,11 +24,11 @@ function coverFor(g: GroupView): MenuImage | undefined {
 export function MenuIndex({ groups }: { groups: GroupView[] }) {
   const { locale, pick } = useI18n();
   return (
-    <ul className="grid grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-6 md:grid-cols-3 lg:grid-cols-4">
+    <ul className="stagger grid grid-cols-2 gap-3 px-4 sm:gap-4 sm:px-6 md:grid-cols-3 lg:grid-cols-4">
       {groups.map((g, i) => {
         const cover = coverFor(g);
         return (
-          <li key={g.group.id}>
+          <li key={g.group.id} className="fade-up">
             <Link
               to={`/${locale}/menu#g-${g.group.id}`}
               className="press group relative block aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-lg shadow-black/30"
