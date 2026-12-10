@@ -115,12 +115,13 @@ export function ProductRow({
         className="dish-sheet"
       >
         {open && (
-          <div className="relative flex flex-col gap-3 p-4 pb-6 [overflow-wrap:break-word]">
+          <div className="sheet-inner [overflow-wrap:break-word]">
+            <span className="sheet-handle" aria-hidden="true" />
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
               aria-label={t('dish.close')}
-              className="absolute end-3 top-3 z-10 grid size-11 place-items-center rounded-full bg-surface/90 text-cream shadow-md hover:text-brand-text"
+              className="sheet-close grid size-11 place-items-center rounded-full bg-surface/90 text-cream shadow-md hover:text-brand-text"
             >
               <Icon name="close" className="size-5" />
             </button>
@@ -129,10 +130,10 @@ export function ProductRow({
                 image={photo}
                 eager
                 sizes="(min-width: 640px) 32rem, 100vw"
-                className="aspect-[4/3] w-full rounded-xl"
+                className="sheet-photo"
               />
             )}
-            <div className={photo ? '' : 'pe-12'}>
+            <div className="sheet-body">
               <h2 id={titleId} className="text-xl leading-snug font-bold text-cream">
                 {name}
               </h2>
@@ -141,9 +142,15 @@ export function ProductRow({
                   <bdi>{product.name.tr}</bdi>
                 </p>
               )}
+              {description && (
+                <p className="sheet-desc mt-2 text-base leading-relaxed text-muted">
+                  {description}
+                </p>
+              )}
+              <div className="sheet-price mt-3 flex flex-wrap items-center gap-2 text-lg empty:hidden">
+                {priceRow}
+              </div>
             </div>
-            {description && <p className="text-base leading-relaxed text-muted">{description}</p>}
-            <div className="flex flex-wrap items-center gap-2 text-lg empty:hidden">{priceRow}</div>
           </div>
         )}
       </dialog>

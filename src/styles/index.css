@@ -353,32 +353,126 @@ header[data-sticky-bar] {
   opacity: 0.14;
 }
 
-/* Dish popup (Ranim, 10 Dec 2026, ADR-027): the card rises up from the
-   bottom over a blurred menu; on wider screens it sits in the middle. */
+/* Dish popup (Ranim, 10 Dec 2026, ADR-027): opens over a blurred menu.
+   Phone looks being compared: html[data-sheet=a|b|c]. */
 @layer components {
   .dish-sheet {
-    margin: auto auto 0;
-    width: 100%;
+    margin: auto;
+    width: calc(100% - 2rem);
     max-width: 32rem;
-    max-height: 92dvh;
+    max-height: 85dvh;
     overflow-y: auto;
     border: 0;
-    border-radius: 1.25rem 1.25rem 0 0;
+    border-radius: 1.25rem;
     padding: 0;
     background: var(--color-surface);
     color: inherit;
-    box-shadow: 0 -12px 40px rgb(0 0 0 / 0.25);
+    box-shadow: 0 18px 50px rgb(0 0 0 / 0.3);
   }
   .dish-sheet::backdrop {
     background: rgb(0 0 0 / 0.35);
     backdrop-filter: blur(6px);
   }
-  @media (min-width: 640px) {
-    .dish-sheet {
-      margin: auto;
-      border-radius: 1.25rem;
+  .sheet-inner {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .sheet-handle {
+    display: none;
+  }
+  .sheet-close {
+    position: absolute;
+    inset-inline-end: 0.75rem;
+    top: 0.75rem;
+    z-index: 10;
+  }
+  .sheet-photo {
+    aspect-ratio: 16 / 10;
+    width: 100%;
+  }
+  .sheet-body {
+    padding: 1rem 1.25rem 1.5rem;
+  }
+  .dish-sheet:not(:has(.sheet-photo)) .sheet-body {
+    padding-inline-end: 4rem;
+  }
+
+  @media (max-width: 639px) {
+    /* B: sheet from the bottom with a handle, shorter photo. */
+    html[data-sheet='b'] .dish-sheet {
+      margin: auto auto 0;
+      width: 100%;
+      max-height: 80dvh;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    html[data-sheet='b'] .sheet-handle {
+      display: block;
+      position: absolute;
+      top: 0.5rem;
+      left: 50%;
+      z-index: 10;
+      width: 2.75rem;
+      height: 0.3rem;
+      margin-left: -1.375rem;
+      border-radius: 9999px;
+      background: rgb(255 255 255 / 0.85);
+    }
+    html[data-sheet='b'] .sheet-photo {
+      aspect-ratio: 2 / 1;
+    }
+    /* C: small sheet, photo beside the name, description underneath. */
+    html[data-sheet='c'] .dish-sheet {
+      margin: auto auto 0;
+      width: 100%;
+      border-radius: 1.5rem 1.5rem 0 0;
+    }
+    html[data-sheet='c'] .sheet-inner {
+      display: grid;
+      grid-template-columns: 7.5rem 1fr;
+      gap: 0 1rem;
+      padding: 1.25rem 1.25rem 1.75rem;
+    }
+    html[data-sheet='c'] .sheet-photo {
+      aspect-ratio: 1;
+      border-radius: 0.875rem;
+      grid-row: 1;
+    }
+    html[data-sheet='c'] .sheet-body {
+      display: contents;
+    }
+    html[data-sheet='c'] .sheet-photo figcaption {
+      flex-direction: column;
+      align-items: flex-start;
+      width: 100%;
+    }
+    html[data-sheet='c'] .sheet-photo figcaption > span {
+      max-width: 100%;
+      padding: 0.125rem 0.375rem;
+      font-size: 0.5625rem !important;
+      letter-spacing: 0 !important;
+    }
+    html[data-sheet='c'] .sheet-body > h2,
+    html[data-sheet='c'] .sheet-body > [lang] {
+      grid-column: 2;
+      padding-inline-end: 3rem;
+    }
+    html[data-sheet='c'] .sheet-body > h2 {
+      grid-row: 1;
+      align-self: center;
+    }
+    html[data-sheet='c'] .sheet-desc,
+    html[data-sheet='c'] .sheet-price {
+      grid-column: 1 / -1;
+    }
+    html[data-sheet='c'] .sheet-close {
+      top: 1rem;
+      inset-inline-end: 1rem;
+      background: var(--color-surface-2);
+      box-shadow: none;
     }
   }
+
   @keyframes sheet-up {
     from {
       transform: translateY(100%);
@@ -397,14 +491,15 @@ header[data-sticky-bar] {
   }
   @media (prefers-reduced-motion: no-preference) {
     .dish-sheet[open] {
-      animation: sheet-up 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+      animation: sheet-pop 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
     }
     .dish-sheet[open]::backdrop {
       animation: fade-in 250ms ease;
     }
-    @media (min-width: 640px) {
-      .dish-sheet[open] {
-        animation-name: sheet-pop;
+    @media (max-width: 639px) {
+      html[data-sheet='b'] .dish-sheet[open],
+      html[data-sheet='c'] .dish-sheet[open] {
+        animation-name: sheet-up;
       }
     }
   }
