@@ -99,7 +99,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         {children}
       </main>
 
-      <footer className="mt-16 border-t border-line px-4 py-8 sm:px-6">
+      <footer className="pattern mt-16 border-t border-line px-4 py-8 sm:px-6">
         <div className="mx-auto max-w-7xl">
           <Wordmark />
           <p className="mt-3 text-xs text-subtle">

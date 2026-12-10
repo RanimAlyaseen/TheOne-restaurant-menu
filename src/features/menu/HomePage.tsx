@@ -44,7 +44,7 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   };
 
   return (
-    <div className="glow">
+    <div className="glow pattern">
       <div className="mx-auto max-w-7xl pt-4">
         <h1 className="sr-only">
           TheOne {pick(menu.branch.branchName)} — {t('menu.backToMenu')}

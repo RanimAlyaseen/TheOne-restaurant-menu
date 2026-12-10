@@ -139,3 +139,7 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 - Each group opens with a wide photo banner and its name (red band when no photo fits). Small sections get a clear header (light: red title on a red rule; dark: tinted strip with a red edge) and more space before them.
 - The dish photo goes back to the end of the row (right in TR/EN, left in Arabic).
 - axe runs on both looks.
+
+## ADR-024: Diner check details, food icons and pattern (10 Dec 2026)
+
+Ranim found the look too plain but did not want a new colour (olive, mustard and teal were rejected), nor printed-menu frames or ticket stubs. She picked the "diner check" touch and asked for patterns and icons. The site stays black + red: a red gingham strip under the header and at the foot of each group banner, stitched dashed lines inside dish and landing cards, a check square and a dashed rule on section names, a food line icon per group (phone tabs, side menu, banner badge), and a faint tiled food-icon pattern (`public/pattern.svg`) behind the home greeting and the footer. The `--color-accent` tokens added for the palette trial stay but default to the brand red.

@@ -122,7 +122,21 @@ export interface CategoryGroup {
   image?: MenuImage;
 }
 
-export type IconName = 'breakfast' | 'mains' | 'quick' | 'salad' | 'dessert' | 'drinks' | 'nargile';
+export type IconName =
+  | 'breakfast'
+  | 'mains'
+  | 'quick'
+  | 'salad'
+  | 'dessert'
+  | 'drinks'
+  | 'nargile'
+  | 'fries'
+  | 'wrap'
+  | 'chicken'
+  | 'grill'
+  | 'pasta'
+  | 'pizza'
+  | 'cold';
 
 export interface Promotion {
   id: string;
