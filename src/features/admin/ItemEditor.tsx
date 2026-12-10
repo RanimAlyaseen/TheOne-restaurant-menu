@@ -9,7 +9,7 @@ import { parseLira } from './adminEdits';
 export const fieldClass =
   'min-h-11 w-full rounded-lg border border-line bg-ink px-3 text-base text-cream placeholder:text-subtle focus:border-cream';
 export const buttonClass =
-  'min-h-11 rounded-lg px-4 text-sm font-semibold disabled:opacity-50 bg-cream text-ink hover:bg-white';
+  'min-h-11 rounded-lg px-4 text-sm font-semibold disabled:opacity-50 bg-cream text-ink hover:opacity-90';
 export const quietButtonClass =
   'min-h-11 rounded-lg border border-line px-4 text-sm font-semibold text-cream hover:border-muted';
 

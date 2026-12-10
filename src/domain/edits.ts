@@ -1,5 +1,5 @@
 /**
- * Changes made in the admin panel (ADR-024). They are stored apart from the
+ * Changes made in the admin panel (ADR-025). They are stored apart from the
  * transcribed menu and laid on top of it when the menu loads, so the original
  * data stays reviewable and every admin change can be undone.
  */

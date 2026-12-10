@@ -1,4 +1,4 @@
--- TheOne menu: storage for admin changes (ADR-024).
+-- TheOne menu: storage for admin changes (ADR-025).
 -- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
 -- Safe to run again.
 

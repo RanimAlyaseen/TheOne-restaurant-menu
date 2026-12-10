@@ -14,7 +14,7 @@ const SESSION_KEY = 'bm-admin-session';
 const ROW_ID = 'demo';
 
 /**
- * Admin changes kept in Supabase (ADR-024), over its plain HTTP APIs so the
+ * Admin changes kept in Supabase (ADR-025), over its plain HTTP APIs so the
  * guest menu ships no extra library. Guests read one row; only signed-in
  * admins listed in `public.admins` may change it (row-level security,
  * deploy/supabase/setup.sql). Sign-in is Supabase email + password.

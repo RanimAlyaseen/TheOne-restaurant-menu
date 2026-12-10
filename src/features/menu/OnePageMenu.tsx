@@ -129,6 +129,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                     on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
                   }`}
                 >
+                  <Icon name={g.group.icon} className="me-1.5 size-4 shrink-0" />
                   {pick(g.group.name)}
                 </a>
               </li>
@@ -153,6 +154,10 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                   }
                   className="tile-name block !text-xl text-cream hover:text-brand-text aria-[current=location]:text-brand-text"
                 >
+                  <Icon
+                    name={g.group.icon}
+                    className="me-2 inline size-5 align-[-0.15em] text-brand-text"
+                  />
                   {pick(g.group.name)}
                 </a>
                 {g.sections.length > 1 && (
@@ -199,7 +204,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
               const cover = coverFor(g);
               return (
                 <div
-                  className={`relative flex min-h-36 items-end overflow-hidden rounded-2xl p-4 sm:min-h-44 lg:min-h-52 lg:p-6 ${
+                  className={`group-banner relative flex min-h-36 items-end overflow-hidden rounded-2xl p-4 sm:min-h-44 lg:min-h-52 lg:p-6 ${
                     cover ? 'bg-surface-2' : 'bg-brand'
                   }`}
                 >
@@ -225,6 +230,12 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                     tabIndex={-1}
                     className="tile-name relative min-w-0 !text-[clamp(2rem,3.4vw,3.25rem)] !leading-none text-white outline-none [overflow-wrap:anywhere]"
                   >
+                    <span
+                      aria-hidden="true"
+                      className="mb-2 grid size-11 place-items-center rounded-full bg-brand text-white ring-2 ring-white/80"
+                    >
+                      <Icon name={g.group.icon} className="size-6" />
+                    </span>
                     {pick(g.group.name)}
                   </h2>
                 </div>

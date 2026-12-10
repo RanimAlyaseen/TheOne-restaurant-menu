@@ -31,7 +31,7 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
           <li key={g.group.id} className="fade-up">
             <Link
               to={`/${locale}/menu#g-${g.group.id}`}
-              className="press group relative block aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-lg shadow-black/30"
+              className="tile-card press group relative block aspect-square overflow-hidden rounded-2xl border border-line bg-surface-2 shadow-lg shadow-black/30"
             >
               {cover ? (
                 <MenuPhoto

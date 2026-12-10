@@ -16,7 +16,7 @@ export type LocalizedText = Record<Locale, string>;
 /**
  * Identifier of one of the 15 reference photographs (P01 … P15), or `owner`
  * for an item Ranim reported that is not in those photos (ADR-021), or `admin`
- * for an item added in the admin panel (ADR-024).
+ * for an item added in the admin panel (ADR-025).
  */
 export type SourcePhotoId = `P${string}` | 'owner' | 'admin';
 
@@ -103,7 +103,7 @@ export interface Product {
   isNew?: boolean;
   /**
    * Discounted price in whole TRY, set and switched on in the admin panel
-   * (ADR-024). When present, guests see `price` crossed out next to it.
+   * (ADR-025). When present, guests see `price` crossed out next to it.
    */
   offerPrice?: number;
 }
@@ -128,7 +128,21 @@ export interface CategoryGroup {
   image?: MenuImage;
 }
 
-export type IconName = 'breakfast' | 'mains' | 'quick' | 'salad' | 'dessert' | 'drinks' | 'nargile';
+export type IconName =
+  | 'breakfast'
+  | 'mains'
+  | 'quick'
+  | 'salad'
+  | 'dessert'
+  | 'drinks'
+  | 'nargile'
+  | 'fries'
+  | 'wrap'
+  | 'chicken'
+  | 'grill'
+  | 'pasta'
+  | 'pizza'
+  | 'cold';
 
 export interface Promotion {
   id: string;

@@ -1,4 +1,4 @@
-# Admin panel: Supabase setup (ADR-024)
+# Admin panel: Supabase setup (ADR-025)
 
 The admin panel lives at `/tr/admin` (also `/en/admin`, `/ar/admin`). Without the
 settings below it runs in **demo mode**: password `demo`, and changes stay in
