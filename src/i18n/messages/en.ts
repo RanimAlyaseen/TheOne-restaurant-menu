@@ -121,4 +121,5 @@ export const en: Messages = {
   'admin.photoRemove': 'Remove photo',
   'admin.photoFailed': 'This photo couldn’t be opened. Try a JPG or PNG.',
   'footer.by': 'A NemoTech concept preview',
+  'footer.photoCredit': 'Cold Drinks photo: rawpixel.com / Freepik',
 };

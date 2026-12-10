@@ -121,4 +121,5 @@ export const ar: Messages = {
   'admin.photoRemove': 'إزالة الصورة',
   'admin.photoFailed': 'تعذّر فتح هذه الصورة. جرّب JPG أو PNG.',
   'footer.by': 'معاينة نموذجية من NemoTech',
+  'footer.photoCredit': 'صورة المشروبات الباردة: rawpixel.com / Freepik',
 };

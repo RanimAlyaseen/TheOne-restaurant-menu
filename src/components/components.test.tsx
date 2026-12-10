@@ -107,22 +107,14 @@ describe('MenuPhoto', () => {
     isExample: true,
   };
 
-  it('labels example photos visibly and reserves their size', () => {
+  it('shows photos without a label or credit and reserves their size', () => {
     wrap(<MenuPhoto image={image} />);
     const img = screen.getByRole('img', { name: 'A breakfast spread' });
     expect(img).toHaveAttribute('width', '1200');
     expect(img).toHaveAttribute('height', '675');
     expect(img).toHaveAttribute('loading', 'lazy');
-    expect(screen.getByText('Illustrative photo')).toBeVisible();
-  });
-
-  it('shows no example label on restaurant-owned photos', () => {
-    wrap(
-      <MenuPhoto
-        image={{ ...image, license: 'restaurant-owned', sourceUrl: null, isExample: false }}
-      />,
-    );
     expect(screen.queryByText('Illustrative photo')).toBeNull();
+    expect(screen.queryByText(/Example Photographer/)).toBeNull();
   });
 });
 

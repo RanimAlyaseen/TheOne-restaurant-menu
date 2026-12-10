@@ -38,8 +38,6 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
                   image={cover}
                   eager={i < 4}
                   sizes="(min-width: 1024px) 25vw, (min-width: 768px) 33vw, 50vw"
-                  label="tag"
-                  labelAt="top"
                   decorative
                   className="!absolute inset-0"
                   imgClassName="transition-transform duration-500 group-hover:scale-[1.05]"

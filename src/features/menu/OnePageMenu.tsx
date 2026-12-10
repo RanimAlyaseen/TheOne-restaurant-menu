@@ -214,8 +214,6 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                         image={cover}
                         eager={gi === 0}
                         sizes="(min-width: 1024px) 60vw, 100vw"
-                        label="tag"
-                        labelAt="top"
                         decorative
                         className="!absolute inset-0"
                       />

@@ -121,6 +121,7 @@ export const tr = {
   'admin.photoRemove': 'Fotoğrafı kaldır',
   'admin.photoFailed': 'Bu fotoğraf açılamadı. JPG veya PNG deneyin.',
   'footer.by': 'NemoTech konsept önizlemesi',
+  'footer.photoCredit': 'Soğuk İçecekler fotoğrafı: rawpixel.com / Freepik',
 } as const;
 
 export type MessageKey = keyof typeof tr;

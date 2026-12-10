@@ -103,11 +103,10 @@ export function ProductRow({
           image={photo}
           eager={eagerPhoto}
           sizes="(min-width: 640px) 128px, 104px"
-          label="tag"
           className="aspect-square w-26 shrink-0 self-start rounded-xl sm:w-32"
         />
       )}
-      {/* The popup: rises up over the blurred menu; closes with ×, Esc or a tap outside. */}
+      {/* The popup: floats over the blurred menu; closes with ×, Esc or a tap outside. */}
       <dialog
         ref={dialogRef}
         aria-labelledby={titleId}
@@ -116,7 +115,6 @@ export function ProductRow({
       >
         {open && (
           <div className="sheet-inner [overflow-wrap:break-word]">
-            <span className="sheet-handle" aria-hidden="true" />
             <button
               type="button"
               onClick={() => dialogRef.current?.close()}
