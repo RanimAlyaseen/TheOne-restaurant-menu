@@ -121,10 +121,10 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 
 **Consequences.** 189 items. Soft drink prices and the rest of the list are an open ask to the restaurant.
 
-## ADR-022: Public deployment on Railway (10 Dec 2026)
+## ADR-022: Public deployment on Railway or Vercel (10 Dec 2026)
 
 **Context.** Ranim approved the 13-group menu, merged it to main and asked to deploy it on Vercel or Railway and make a QR code.
 
-**Decision.** Deploy `main` to Railway as a Docker service: Node 22 builds and prerenders the site and runs `check:dist`, then Caddy serves `dist/` with the headers from `public/_headers` (`deploy/railway/Caddyfile`), clean URLs (`/tr` → `tr.html`) and `404.html` for unknown paths. The site is public on a `*.up.railway.app` address; pages stay `noindex`. Prices are still transcribed and unconfirmed by the restaurant, and photos are labelled illustrative.
+**Decision.** Either host works from `main`. Vercel uses `vercel.json` (same build, clean URLs, the same headers). Railway uses a Docker service: Node 22 builds and prerenders the site and runs `check:dist`, then Caddy serves `dist/` with the headers from `public/_headers` (`deploy/railway/Caddyfile`), clean URLs (`/tr` → `tr.html`) and `404.html` for unknown paths. The site is public on a `*.up.railway.app` address; pages stay `noindex`. Prices are still transcribed and unconfirmed by the restaurant, and photos are labelled illustrative.
 
 **Consequences.** Every push to `main` redeploys. Rollback: redeploy an earlier deployment in Railway, or remove the service.
