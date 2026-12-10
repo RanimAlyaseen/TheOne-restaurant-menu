@@ -50,7 +50,7 @@ export interface SourceReference {
 export type Availability = 'available' | 'unavailable' | 'unknown';
 
 export type ImageLicense =
-  'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0' | 'public-domain' | 'cc-by';
+  'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0' | 'public-domain' | 'cc-by' | 'freepik';
 
 /**
  * A photo with its rights recorded next to it. `src` must be a same-origin

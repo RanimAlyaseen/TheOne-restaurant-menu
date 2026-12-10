@@ -104,6 +104,23 @@ export const photos: Record<string, MenuImage> = {
     licenseUrl: 'https://unsplash.com/license',
     isExample: true,
   },
+  'soda-rawpixel': {
+    src: '/images/stock/soda-rawpixel-1600.webp',
+    width: 1600,
+    height: 1200,
+    widths: [480, 960, 1600],
+    alt: {
+      tr: 'Buzlu bardaklarda renkli gazlı içecekler',
+      en: 'Colourful fizzy drinks with ice in glasses',
+      ar: 'مشروبات غازية ملونة مع الثلج في كؤوس',
+    },
+    license: 'freepik',
+    credit: 'rawpixel.com / Freepik',
+    sourceUrl: 'https://www.magnific.com/free-photo/colorful-soda-drinks-macro-shot_2807850.htm',
+    licenseLabel: 'Freepik free licence (attribution)',
+    licenseUrl: 'https://www.freepik.com/legal/terms-of-use',
+    isExample: true,
+  },
   Sw7dClRfLk0: {
     src: '/images/stock/sw7dclrflk0-1600.webp',
     width: 1600,
