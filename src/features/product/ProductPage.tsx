@@ -9,7 +9,6 @@ import type { MenuSnapshot } from '../../domain/types';
 import { useI18n } from '../../i18n/context';
 import { MenuPhoto } from '../../components/MenuPhoto';
 import { isDisplayable } from '../../lib/images';
-import { safeExternalUrl } from '../../lib/url';
 import { findCategory, findGroup, findProduct } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { NotFoundPage } from '../menu/NotFoundPage';
@@ -84,7 +83,6 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
           image={product.image}
           eager
           sizes="(min-width: 768px) 480px, 100vw"
-          label="tag"
           className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 sm:rounded-2xl md:mt-4"
         />
       )}
@@ -131,41 +129,6 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
             <Icon name="info" className="mt-0.5 size-4 shrink-0 text-amber" />
             {t('product.noAllergenInfo')}
           </p>
-          {isDisplayable(product.image, 'product') && product.image.isExample && (
-            <p className="text-xs text-subtle">
-              {t('image.example')} · {t('image.credit', { credit: product.image.credit })}
-              {safeExternalUrl(product.image.sourceUrl) && (
-                <>
-                  {' · '}
-                  <a
-                    href={safeExternalUrl(product.image.sourceUrl)!}
-                    rel="noopener noreferrer nofollow"
-                    target="_blank"
-                    className="underline underline-offset-2 hover:text-cream"
-                  >
-                    {t('image.source')}
-                  </a>
-                </>
-              )}
-              {product.image.licenseLabel && (
-                <>
-                  {' · '}
-                  {safeExternalUrl(product.image.licenseUrl) ? (
-                    <a
-                      href={safeExternalUrl(product.image.licenseUrl)!}
-                      rel="noopener noreferrer nofollow license"
-                      target="_blank"
-                      className="underline underline-offset-2 hover:text-cream"
-                    >
-                      {t('image.license', { license: product.image.licenseLabel })}
-                    </a>
-                  ) : (
-                    t('image.license', { license: product.image.licenseLabel })
-                  )}
-                </>
-              )}
-            </p>
-          )}
         </section>
       </div>
     </article>

@@ -88,7 +88,6 @@ export function PromoStrip({
                     image={photo}
                     sizes="96px"
                     eager={pi === 0}
-                    label="tag"
                     className="relative size-24 shrink-0 self-center rounded-xl"
                   />
                 )}
@@ -103,13 +102,7 @@ export function PromoStrip({
               className="press group block overflow-hidden rounded-2xl border border-line bg-surface"
             >
               {isDisplayable(p.image, 'product') ? (
-                <MenuPhoto
-                  image={p.image}
-                  sizes="176px"
-                  label="tag"
-                  labelAt="top"
-                  className="aspect-[4/3]"
-                />
+                <MenuPhoto image={p.image} sizes="176px" className="aspect-[4/3]" />
               ) : (
                 <span className="block aspect-[4/3] bg-surface-2" />
               )}

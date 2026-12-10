@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
@@ -39,10 +39,15 @@ const product: Product = {
 };
 
 describe('ProductRow', () => {
-  it('renders name, original Turkish name, description, price and a detail link', () => {
+  it('renders name, original Turkish name, description, price and pops the dish up', async () => {
     wrap(<ProductRow product={product} />);
-    const link = screen.getByRole('link', { name: product.name.en });
-    expect(link).toHaveAttribute('href', '/en/item/test-item');
+    const open = screen.getByRole('button', { name: product.name.en });
+    expect(open).toHaveAttribute('aria-haspopup', 'dialog');
+    open.click();
+    const dialog = await screen.findByRole('dialog', { name: product.name.en });
+    expect(dialog).toHaveAttribute('open');
+    within(dialog).getByRole('button', { name: 'Close' }).click();
+    await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
     expect(screen.getByText(product.name.tr).closest('[lang]')).toHaveAttribute('lang', 'tr');
     expect(screen.getByText('description')).toBeInTheDocument();
     expect(screen.getByTestId('price')).toHaveTextContent('450');
@@ -102,22 +107,14 @@ describe('MenuPhoto', () => {
     isExample: true,
   };
 
-  it('labels example photos visibly and reserves their size', () => {
+  it('shows photos without a label or credit and reserves their size', () => {
     wrap(<MenuPhoto image={image} />);
     const img = screen.getByRole('img', { name: 'A breakfast spread' });
     expect(img).toHaveAttribute('width', '1200');
     expect(img).toHaveAttribute('height', '675');
     expect(img).toHaveAttribute('loading', 'lazy');
-    expect(screen.getByText('Illustrative photo')).toBeVisible();
-  });
-
-  it('shows no example label on restaurant-owned photos', () => {
-    wrap(
-      <MenuPhoto
-        image={{ ...image, license: 'restaurant-owned', sourceUrl: null, isExample: false }}
-      />,
-    );
     expect(screen.queryByText('Illustrative photo')).toBeNull();
+    expect(screen.queryByText(/Example Photographer/)).toBeNull();
   });
 });
 

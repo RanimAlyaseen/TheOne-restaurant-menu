@@ -108,7 +108,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
   }, [groups]);
 
   return (
-    <div className="lg:mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:px-6 xl:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="pattern lg:mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:px-6 xl:grid-cols-[17rem_minmax(0,1fr)]">
       {/* Phones and tablets: sticky section tabs under the header */}
       <nav
         aria-label={t('menu.sections')}
@@ -214,8 +214,6 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                         image={cover}
                         eager={gi === 0}
                         sizes="(min-width: 1024px) 60vw, 100vw"
-                        label="tag"
-                        labelAt="top"
                         decorative
                         className="!absolute inset-0"
                       />

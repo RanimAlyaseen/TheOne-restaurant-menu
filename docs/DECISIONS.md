@@ -163,3 +163,11 @@ Ranim found the look too plain but did not want a new colour (olive, mustard and
 ## ADR-025: Four drink groups (10 Dec 2026)
 
 Ranim split drinks into four top-level groups, in this order after Desserts: Soğuk İçecekler (fizzy drinks; juices can be added later), Soğuk Kahveler (iced coffees), Sıcak Kahveler (Turkish coffee and hot coffees) and Sıcak İçecekler (tea, hot chocolate and salep), then Nargile. 15 groups in total. The `cold-drinks` and `hot-drinks` ids are kept so old links still work; the new groups are `iced-coffees` and `hot-coffees`. Hot drinks get a tea-glass icon.
+
+## ADR-027: Dishes pop up over the menu; watermark on the menu page (10 Dec 2026)
+
+Ranim found that tapping a dish opened a new page, and going back dropped her at the wrong section. Tapping a dish now opens a popup (native `<dialog>`, `.dish-sheet`): the menu behind is blurred and a floating card rises up in the middle of the screen (Ranim picked this over two bottom-sheet looks), showing a bigger photo with its credit, the full description and the price. It closes with ×, Esc or a tap outside, and the guest is back exactly where they were. The URL never changes, so the back button has nothing to undo. Item pages (`/:lang/item/:id`) stay for shared and promotion links. The faint food-icon watermark (`.pattern`, ADR-024) now also covers the one-page menu, not only the home page.
+
+## ADR-028: No photo label or credit on screen (10 Dec 2026)
+
+Ranim asked to remove the "Temsili fotoğraf" label and the photo credits; she will tell the restaurant herself that the photos are samples. Photos now show without a caption everywhere (menu, popup, landing, welcome, promotions, item page). The data still marks stock photos `isExample: true` and keeps their credits and licences (docs/PHOTOS.md), so they can be swapped for the restaurant's own photos later. Unsplash's licence needs no credit. The Freepik free licence does, so the Soğuk İçecekler photo is credited in the footer. This replaces the on-photo label part of ADR-014/ADR-016.

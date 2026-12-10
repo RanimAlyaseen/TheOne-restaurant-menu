@@ -42,16 +42,7 @@ function Welcome() {
       id="main"
       className="relative grid min-h-dvh place-items-center overflow-hidden px-5 py-10 text-center"
     >
-      {cover && (
-        <MenuPhoto
-          image={cover}
-          eager
-          label="tag"
-          labelAt="top"
-          sizes="100vw"
-          className="!absolute inset-0"
-        />
-      )}
+      {cover && <MenuPhoto image={cover} eager sizes="100vw" className="!absolute inset-0" />}
       <span
         aria-hidden="true"
         className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80"

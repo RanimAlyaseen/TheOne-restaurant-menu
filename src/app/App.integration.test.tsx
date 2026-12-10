@@ -57,9 +57,9 @@ describe('customer journeys (integration)', () => {
       '#g-cold-drinks',
     );
     const soft = document.getElementById('m-soft-drinks')!;
-    expect(within(soft).getByRole('link', { name: /Coca-Cola/ })).toBeInTheDocument();
+    expect(within(soft).getByRole('button', { name: /Coca-Cola/ })).toBeInTheDocument();
     const section = document.getElementById('m-eggs')!;
-    expect(within(section).getByRole('link', { name: 'Classic Menemen' })).toBeInTheDocument();
+    expect(within(section).getByRole('button', { name: 'Classic Menemen' })).toBeInTheDocument();
     expect(within(section).getAllByTestId('price').length).toBeGreaterThan(0);
   });
 
@@ -81,7 +81,7 @@ describe('customer journeys (integration)', () => {
     renderApp('/en');
     const box = await screen.findByRole('searchbox');
     await user.type(box, 'menemen');
-    expect(await screen.findByRole('link', { name: 'Classic Menemen' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Classic Menemen' })).toBeInTheDocument();
 
     await user.clear(box);
     await user.type(box, 'zzzz');

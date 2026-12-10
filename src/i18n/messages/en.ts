@@ -21,6 +21,7 @@ export const en: Messages = {
   'home.greetingSub': 'Turkish for “enjoy your meal”. What are you craving today?',
   'menu.allGroups': 'Categories',
   'menu.closeGroups': 'Close',
+  'dish.close': 'Close',
   'home.all': 'See all',
   'home.campaigns': 'Offers',
   'home.new': 'New',
@@ -120,4 +121,5 @@ export const en: Messages = {
   'admin.photoRemove': 'Remove photo',
   'admin.photoFailed': 'This photo couldn’t be opened. Try a JPG or PNG.',
   'footer.by': 'A NemoTech concept preview',
+  'footer.photoCredit': 'Cold Drinks photo: rawpixel.com / Freepik',
 };

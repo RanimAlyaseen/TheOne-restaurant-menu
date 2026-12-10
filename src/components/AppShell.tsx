@@ -108,6 +108,8 @@ export function AppShell({ children }: { children: ReactNode }) {
               {t('home.info')}
             </Link>
           </p>
+          {/* Freepik's free licence requires this credit (ADR-028). */}
+          <p className="mt-1 text-xs text-subtle">{t('footer.photoCredit')}</p>
         </div>
       </footer>
     </div>
