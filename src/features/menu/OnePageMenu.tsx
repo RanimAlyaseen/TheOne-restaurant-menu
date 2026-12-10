@@ -4,10 +4,10 @@ import { Icon } from '../../components/Icon';
 import { MenuPhoto } from '../../components/MenuPhoto';
 import type { MenuSnapshot } from '../../domain/types';
 import { useI18n } from '../../i18n/context';
-import { isDisplayable } from '../../lib/images';
 import type { GroupView } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { ProductRow } from '../product/ProductRow';
+import { coverFor } from './MenuIndex';
 
 /**
  * Scroll so a section's title sits just under the sticky header and tabs
@@ -76,17 +76,24 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
   // Scroll-spy: the active section is the last one whose top has passed the
   // upper third of the screen.
   useEffect(() => {
-    const els = groups.flatMap((g) =>
-      g.sections
-        .map((sec) => document.getElementById(`m-${sec.category.id}`))
-        .filter((el): el is HTMLElement => !!el),
-    );
+    // A group's banner counts as its first section, so a jump to the group
+    // marks it active even though the banner pushes the first section down.
+    const els: [HTMLElement, string][] = [];
+    for (const g of groups) {
+      const first = g.sections[0];
+      const banner = document.getElementById(`g-${g.group.id}`);
+      if (banner && first) els.push([banner, `m-${first.category.id}`]);
+      for (const sec of g.sections) {
+        const el = document.getElementById(`m-${sec.category.id}`);
+        if (el) els.push([el, el.id]);
+      }
+    }
     let frame = 0;
     const update = () => {
       frame = 0;
       const line = Math.min(window.innerHeight * 0.3, 220);
       let current: string | null = null;
-      for (const el of els) if (el.getBoundingClientRect().top <= line) current = el.id;
+      for (const [el, id] of els) if (el.getBoundingClientRect().top <= line) current = id;
       setActive(current);
     };
     const onScroll = () => {
@@ -187,36 +194,56 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
       <div className="min-w-0 space-y-12 px-4 pt-6 pb-10 sm:px-6 lg:space-y-16 lg:px-0 lg:pt-0">
         {groups.map((g, gi) => (
           <section key={g.group.id} id={`g-${g.group.id}`} aria-labelledby={`gh-${g.group.id}`}>
-            <div className="flex items-center gap-3 border-b border-line pb-3 lg:gap-4 lg:pb-4">
-              {isDisplayable(g.group.image, 'group') && (
-                <MenuPhoto
-                  image={g.group.image}
-                  sizes="64px"
-                  label="none"
-                  decorative
-                  className="size-12 shrink-0 rounded-full border-2 border-brand lg:size-16"
-                />
-              )}
-              <h2
-                id={`gh-${g.group.id}`}
-                tabIndex={-1}
-                className="tile-name min-w-0 !text-[clamp(2rem,3.4vw,3.25rem)] !leading-none outline-none [overflow-wrap:anywhere]"
-              >
-                {pick(g.group.name)}
-              </h2>
-            </div>
+            {/* Each group opens like a chapter: a wide photo banner with its name (ADR-023). */}
+            {(() => {
+              const cover = coverFor(g);
+              return (
+                <div
+                  className={`relative flex min-h-36 items-end overflow-hidden rounded-2xl p-4 sm:min-h-44 lg:min-h-52 lg:p-6 ${
+                    cover ? 'bg-surface-2' : 'bg-brand'
+                  }`}
+                >
+                  {cover && (
+                    <>
+                      <MenuPhoto
+                        image={cover}
+                        eager={gi === 0}
+                        sizes="(min-width: 1024px) 60vw, 100vw"
+                        label="tag"
+                        labelAt="top"
+                        decorative
+                        className="!absolute inset-0"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-transparent"
+                      />
+                    </>
+                  )}
+                  <h2
+                    id={`gh-${g.group.id}`}
+                    tabIndex={-1}
+                    className="tile-name relative min-w-0 !text-[clamp(2rem,3.4vw,3.25rem)] !leading-none text-white outline-none [overflow-wrap:anywhere]"
+                  >
+                    {pick(g.group.name)}
+                  </h2>
+                </div>
+              );
+            })()}
             {g.sections.map((s, si) => (
               <section
                 key={s.category.id}
                 id={`m-${s.category.id}`}
                 aria-labelledby={`mh-${s.category.id}`}
-                className={g.sections.length > 1 ? 'mt-6 lg:mt-7' : 'mt-4 lg:mt-5'}
+                className={
+                  g.sections.length > 1 ? 'mt-9 first-of-type:mt-6 lg:mt-10' : 'mt-4 lg:mt-5'
+                }
               >
                 {/* A group with one section already says its name in the h2. */}
                 <h3
                   id={`mh-${s.category.id}`}
                   tabIndex={-1}
-                  className={g.sections.length > 1 ? 'sec-title outline-none' : 'sr-only'}
+                  className={g.sections.length > 1 ? 'sec-title menu-sec outline-none' : 'sr-only'}
                 >
                   {pick(s.category.name)}
                 </h3>

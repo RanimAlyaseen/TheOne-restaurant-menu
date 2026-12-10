@@ -74,7 +74,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               </Link>
             </div>
 
-            <div className="ms-auto flex items-center">
+            <div className="ms-auto flex flex-wrap items-center justify-end">
               <Link
                 to={`/${locale}?focus=search`}
                 className="hidden size-11 place-items-center text-muted hover:text-cream min-[340px]:grid"

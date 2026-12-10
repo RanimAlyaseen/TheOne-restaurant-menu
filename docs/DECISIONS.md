@@ -128,3 +128,14 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 **Decision.** Either host works from `main`. Vercel uses `vercel.json` (same build, clean URLs, the same headers). Railway uses a Docker service: Node 22 builds and prerenders the site and runs `check:dist`, then Caddy serves `dist/` with the headers from `public/_headers` (`deploy/railway/Caddyfile`), clean URLs (`/tr` → `tr.html`) and `404.html` for unknown paths. The site is public on a `*.up.railway.app` address; pages stay `noindex`. Prices are still transcribed and unconfirmed by the restaurant, and photos are labelled illustrative.
 
 **Consequences.** Live on Vercel as https://theone-menu.vercel.app. Since 10 Dec 2026 the Vercel project is connected to this repo (production branch `deploy/railway`), so every push there redeploys; the first manual CLI deploys were blocked by Vercel's commit-author check. On Railway, every push to `main` would redeploy. Rollback: redeploy an earlier deployment in Railway, or remove the service.
+
+## ADR-023: Light and dark looks, chapter banners, clear sections (10 Dec 2026)
+
+**Context.** Ranim felt the all-dark menu was flat: small sections (e.g. "Omlet, Yumurta & Menemen") went unnoticed and the big groups had nothing that caught the eye. She liked both a light, warm look and the dark one, and asked for a switch on the home page.
+
+**Decision.**
+
+- Light and warm is the default palette; the original black + red applies under `html[data-theme="dark"]`. A button next to the home greeting flips it and keeps the choice in `localStorage` (`bm.theme`). No inline script (strict CSP), so a dark-theme guest may see a brief light flash on first paint.
+- Each group opens with a wide photo banner and its name (red band when no photo fits). Small sections get a clear header (light: red title on a red rule; dark: tinted strip with a red edge) and more space before them.
+- The dish photo goes back to the end of the row (right in TR/EN, left in Arabic).
+- axe runs on both looks.
