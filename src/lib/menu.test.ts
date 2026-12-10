@@ -4,7 +4,7 @@ import type { MenuSnapshot } from '../domain/types';
 import { buildGroupViews, findProduct } from './menu';
 
 describe('buildGroupViews', () => {
-  it('returns the 13 groups in the order Ranim set on 10 Dec 2026 with every product placed exactly once', () => {
+  it('returns the 15 groups in the order Ranim set on 10 Dec 2026 with every product placed exactly once', () => {
     const views = buildGroupViews(menuSnapshot);
     expect(views.map((v) => v.group.id)).toEqual([
       'breakfast',
@@ -17,8 +17,10 @@ describe('buildGroupViews', () => {
       'grill',
       'pasta',
       'desserts',
-      'hot-drinks',
       'cold-drinks',
+      'iced-coffees',
+      'hot-coffees',
+      'hot-drinks',
       'nargile',
     ]);
     const placed = views.flatMap((v) => v.sections.flatMap((s) => s.products.map((p) => p.id)));

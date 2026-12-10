@@ -159,3 +159,7 @@ Ranim found the look too plain but did not want a new colour (olive, mustard and
 - Prerendered pages show the printed menu; changes apply right after the page loads. Item pages for added items render in the browser only.
 
 **Consequences.** Online mode needs the CSP to allow the project's Supabase origin (`img-src`, `connect-src`). The admin edits menu data directly, so the "never invent prices" rule now applies to the restaurant's own entries, which are theirs to make.
+
+## ADR-025: Four drink groups (10 Dec 2026)
+
+Ranim split drinks into four top-level groups, in this order after Desserts: Soğuk İçecekler (fizzy drinks; juices can be added later), Soğuk Kahveler (iced coffees), Sıcak Kahveler (Turkish coffee and hot coffees) and Sıcak İçecekler (tea, hot chocolate and salep), then Nargile. 15 groups in total. The `cold-drinks` and `hot-drinks` ids are kept so old links still work; the new groups are `iced-coffees` and `hot-coffees`. Hot drinks get a tea-glass icon.
