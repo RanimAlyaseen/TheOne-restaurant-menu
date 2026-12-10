@@ -36,45 +36,43 @@ function Welcome() {
     document.title = "TheOne · Menü";
   }, []);
 
+  // Option B (Ranim, 10 Dec 2026): full-screen photo, one dark card in the middle.
   return (
     <main
       id="main"
-      className="glow relative flex min-h-dvh flex-col md:grid md:grid-cols-[1.1fr_1fr]"
+      className="relative grid min-h-dvh place-items-center overflow-hidden px-5 py-10 text-center"
     >
-      <div className="relative">
-        {cover && (
-          <MenuPhoto
-            image={cover}
-            eager
-            label="tag"
-            labelAt="top"
-            sizes="(min-width: 768px) 55vw, 100vw"
-            className="aspect-[4/3] max-h-[44vh] w-full md:aspect-auto md:h-dvh md:max-h-none"
-          />
-        )}
-        <span
-          aria-hidden="true"
-          className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-ink to-transparent md:hidden"
+      {cover && (
+        <MenuPhoto
+          image={cover}
+          eager
+          label="tag"
+          labelAt="top"
+          sizes="100vw"
+          className="!absolute inset-0"
         />
-      </div>
-      <div className="relative -mt-14 flex flex-1 flex-col px-5 pb-10 md:m-0 md:justify-center md:px-12">
+      )}
+      <span
+        aria-hidden="true"
+        className="absolute inset-0 bg-gradient-to-b from-black/20 via-black/40 to-black/80"
+      />
+      <div className="relative flex w-full max-w-sm flex-col items-center rounded-3xl border border-white/10 bg-ink/85 px-5 pt-7 pb-5 shadow-2xl backdrop-blur-md">
         <h1>
           <Wordmark size="lg" />
         </h1>
-        <p className="mt-3 inline-flex self-start rounded-md border border-brand-text/60 px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-brand-text">
+        <p className="mt-3 inline-flex rounded-md border border-brand-text/70 px-2 py-0.5 text-[0.6875rem] font-semibold tracking-wide text-brand-text">
           {messages.tr['concept.badge']} ·{' '}
           <span lang="en">&nbsp;{messages.en['concept.badge']}</span>
         </p>
 
-        {/* Choices sit in the middle of the free space (Ranim, 10 Dec 2026). */}
-        <div className="my-auto py-8 md:my-0 md:py-0 md:pt-10">
+        <div className="mt-7 w-full">
           <fieldset>
             <legend className="sr-only">
               {messages.tr['language.label']} · <span lang="en">Language</span> ·{' '}
               <span lang="ar">اللغة</span>
             </legend>
             {/* Just the three languages, no captions (Ranim, 10 Dec 2026). */}
-            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1">
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-white/15 bg-black/40 p-1">
               {LOCALES.map((l) => {
                 const on = choice === l;
                 return (
@@ -83,7 +81,7 @@ function Welcome() {
                     lang={LOCALE_META[l].htmlLang}
                     dir={LOCALE_META[l].dir}
                     className={`press grid min-h-14 cursor-pointer place-items-center rounded-xl px-1 text-center text-base font-bold transition-colors has-focus-visible:outline-3 has-focus-visible:outline-amber ${
-                      on ? 'bg-cream text-ink' : 'text-muted hover:text-cream'
+                      on ? 'bg-cream text-ink' : 'text-white/70 hover:text-white'
                     }`}
                   >
                     <input
@@ -110,7 +108,7 @@ function Welcome() {
               storeLocale(choice);
               navigate(`/${choice}`);
             }}
-            className="press mt-4 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-lg font-bold text-white hover:bg-brand-strong"
+            className="press mt-3 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-lg font-bold text-white hover:bg-brand-strong"
           >
             {messages[choice]['welcome.open']}
             <Icon name="chevron" className="size-5 rtl:rotate-180" />
