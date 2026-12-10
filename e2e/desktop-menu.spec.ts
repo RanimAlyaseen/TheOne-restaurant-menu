@@ -18,9 +18,10 @@ test.describe('desktop one-page menu', () => {
       'aria-current',
       'location',
     );
-    await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 2
-    await expect(page.getByRole('heading', { level: 1, name: 'تشيز برغر' })).toBeVisible();
-    await expect(page.getByTestId('tr-name')).toContainText('Cheese Burger');
+    const dish = page.getByRole('button', { name: 'تشيز برغر' });
+    await dish.click(); // 2
+    await expect(dish).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByText('Cheese Burger', { exact: true }).first()).toBeVisible();
   });
 
   test('keyboard only: side menu to a dessert price', async ({ page }) => {

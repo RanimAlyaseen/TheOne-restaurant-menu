@@ -84,7 +84,7 @@ describe('admin panel (demo mode)', () => {
     expect(added[0]).toMatchObject({ price: 120, description: { tr: 'Taze limon' } });
 
     await router.navigate('/en/menu');
-    expect(await screen.findByRole('link', { name: 'Ev Yapımı Limonata' })).toBeInTheDocument();
+    expect(await screen.findByRole('button', { name: 'Ev Yapımı Limonata' })).toBeInTheDocument();
   });
 
   it('deletes after a confirmation and can restore', async () => {

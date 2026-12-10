@@ -39,10 +39,15 @@ const product: Product = {
 };
 
 describe('ProductRow', () => {
-  it('renders name, original Turkish name, description, price and a detail link', () => {
+  it('renders name, original Turkish name, description, price and opens in place', async () => {
     wrap(<ProductRow product={product} />);
-    const link = screen.getByRole('link', { name: product.name.en });
-    expect(link).toHaveAttribute('href', '/en/item/test-item');
+    const toggle = screen.getByRole('button', { name: product.name.en });
+    expect(toggle).toHaveAttribute('aria-expanded', 'false');
+    toggle.click();
+    expect(await screen.findByRole('button', { name: product.name.en })).toHaveAttribute(
+      'aria-expanded',
+      'true',
+    );
     expect(screen.getByText(product.name.tr).closest('[lang]')).toHaveAttribute('lang', 'tr');
     expect(screen.getByText('description')).toBeInTheDocument();
     expect(screen.getByTestId('price')).toHaveTextContent('450');

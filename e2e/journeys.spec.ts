@@ -28,8 +28,14 @@ test.describe('customer journeys', () => {
     // Name matches first; breakfast plates that include menemen follow.
     await expect(page.getByTestId('search-count')).toContainText('5');
 
-    // 5. Opens product details
-    await page.getByRole('link', { name: 'Sucuklu Menemen' }).click();
+    // 5. Opens the dish in place (no new page)
+    const dish = page.getByRole('button', { name: 'Sucuklu Menemen' });
+    await dish.click();
+    await expect(dish).toHaveAttribute('aria-expanded', 'true');
+    await expect(page).not.toHaveURL(/\/item\//);
+
+    // A shared dish link still opens its own page
+    await page.goto('/tr/item/sucuklu-menemen');
     await expect(page.getByRole('heading', { level: 1, name: 'Sucuklu Menemen' })).toBeVisible();
     await expect(page.getByTestId('price')).toContainText('320');
 
@@ -68,7 +74,7 @@ test.describe('customer journeys', () => {
     const promo = page.getByTestId('promo');
     await expect(promo).toContainText('Example');
     await expect(promo).toContainText('not currently on offer');
-    await promo.getByRole('link', { name: 'Waffle' }).click();
+    await promo.getByRole('link', { name: 'Waffle' }).click(); // promo links still open the dish page
     await expect(page.getByRole('heading', { level: 1, name: 'Waffle' })).toBeVisible();
     await expect(page.getByText(/Offer · Example/)).toBeVisible();
   });
@@ -81,15 +87,17 @@ test.describe('customer journeys', () => {
     await expect(page.getByRole('searchbox')).toHaveValue('');
   });
 
-  test('back from a product restores the list position', async ({ page }) => {
+  test('opening a dish keeps the guest in place on the menu', async ({ page }) => {
     await page.goto('/en/menu#m-pizza');
-    const target = page.getByRole('link', { name: 'Margherita' });
+    const target = page.getByRole('button', { name: 'Margherita' });
     await target.scrollIntoViewIfNeeded();
     await target.click();
-    await page.getByRole('link', { name: 'Back' }).click();
+    await expect(target).toHaveAttribute('aria-expanded', 'true');
     await expect(page).toHaveURL(/\/en\/menu/);
-    // Not reset to the top: the dish the customer opened is back on screen.
-    await expect(page.getByRole('link', { name: 'Margherita' })).toBeInViewport();
+    await expect(page).not.toHaveURL(/\/item\//);
+    await expect(target).toBeInViewport();
+    await target.click();
+    await expect(target).toHaveAttribute('aria-expanded', 'false');
   });
 
   test('unknown routes show a friendly 404 with a way back', async ({ page }) => {

@@ -24,21 +24,22 @@ test.describe('product-finding tasks', () => {
     await expect(
       page.getByRole('heading', { level: 2, name: 'البرغر', exact: true }),
     ).toBeInViewport();
-    await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 2 item
-    await expect(page.getByRole('heading', { level: 1, name: 'تشيز برغر' })).toBeVisible();
-    await expect(page.getByTestId('tr-name')).toContainText('Cheese Burger');
+    const dish = page.getByRole('button', { name: 'تشيز برغر' });
+    await dish.click(); // 2 item opens in place
+    await expect(dish).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByText('Cheese Burger', { exact: true }).first()).toBeVisible();
   });
 
   test('T3 English guest who heard a Turkish name, typed without accents', async ({ page }) => {
     await page.goto('/en');
     await page.getByRole('searchbox').fill('izgara kofte');
-    await expect(page.getByRole('link', { name: 'Grilled Meatballs' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'Grilled Meatballs' })).toBeVisible();
   });
 
   test('T4 Arabic guest searching in Arabic', async ({ page }) => {
     await page.goto('/ar');
     await page.getByRole('searchbox').fill('كفتة');
-    await expect(page.getByRole('link', { name: 'كفتة مشوية' })).toBeVisible();
+    await expect(page.getByRole('button', { name: 'كفتة مشوية' })).toBeVisible();
   });
 
   test('T5 returning guest finds their language already chosen', async ({ page }) => {

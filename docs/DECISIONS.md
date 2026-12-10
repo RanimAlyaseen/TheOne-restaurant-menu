@@ -163,3 +163,7 @@ Ranim found the look too plain but did not want a new colour (olive, mustard and
 ## ADR-025: Four drink groups (10 Dec 2026)
 
 Ranim split drinks into four top-level groups, in this order after Desserts: Soğuk İçecekler (fizzy drinks; juices can be added later), Soğuk Kahveler (iced coffees), Sıcak Kahveler (Turkish coffee and hot coffees) and Sıcak İçecekler (tea, hot chocolate and salep), then Nargile. 15 groups in total. The `cold-drinks` and `hot-drinks` ids are kept so old links still work; the new groups are `iced-coffees` and `hot-coffees`. Hot drinks get a tea-glass icon.
+
+## ADR-027: Dishes open in place; watermark on the menu page (10 Dec 2026)
+
+Ranim found that tapping a dish opened a new page, and going back dropped her at the wrong section. Tapping a dish row now expands it in place: a larger photo (with its credit) and the full description show inside the row, and tapping again closes it. The URL and scroll position do not change, so there is nothing to "go back" from. Item pages (`/:lang/item/:id`) stay for shared and promotion links. The faint food-icon watermark (`.pattern`, ADR-024) now also covers the one-page menu, not only the home page.
