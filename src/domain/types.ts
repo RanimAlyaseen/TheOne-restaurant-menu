@@ -16,7 +16,7 @@ export type LocalizedText = Record<Locale, string>;
 /**
  * Identifier of one of the 15 reference photographs (P01 … P15), or `owner`
  * for an item Ranim reported that is not in those photos (ADR-021), or `admin`
- * for an item added in the admin panel (ADR-023).
+ * for an item added in the admin panel (ADR-024).
  */
 export type SourcePhotoId = `P${string}` | 'owner' | 'admin';
 
@@ -103,7 +103,7 @@ export interface Product {
   isNew?: boolean;
   /**
    * Discounted price in whole TRY, set and switched on in the admin panel
-   * (ADR-023). When present, guests see `price` crossed out next to it.
+   * (ADR-024). When present, guests see `price` crossed out next to it.
    */
   offerPrice?: number;
 }

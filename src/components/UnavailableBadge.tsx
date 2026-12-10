@@ -1,6 +1,6 @@
 import { useI18n } from '../i18n/context';
 
-/** "Not available now", set by the restaurant in the admin panel (ADR-023). */
+/** "Not available now", set by the restaurant in the admin panel (ADR-024). */
 export function UnavailableBadge() {
   const { t } = useI18n();
   return (

@@ -4,8 +4,8 @@ import type { Category, CategoryGroup } from '../domain/types';
  * Digital information architecture.
  * The printed menu has ~30 sections spread over 15 pages. Here they are grouped
  * into 13 top-level groups in the order Ranim set on 10 Dec 2026 (ADR-021):
- * breakfast first, then starters, salads, burgers, wraps, chicken, grill,
- * pasta, pizza, desserts, hot drinks, cold drinks, nargile.
+ * breakfast first, then starters, salads, burgers, wraps, pizza, chicken,
+ * grill, pasta, desserts, hot drinks, cold drinks, nargile.
  */
 const g = (
   id: string,
@@ -71,28 +71,28 @@ export const groups: CategoryGroup[] = [
   ),
   g(
     'chicken',
-    6,
+    7,
     'mains',
     ['Tavuk Yemekleri', 'Chicken Dishes', 'أطباق الدجاج'],
     ['Tavuk yemekleri', 'Chicken dishes', 'أطباق الدجاج'],
   ),
   g(
     'grill',
-    7,
+    8,
     'mains',
     ['Et & Izgara', 'Meat & Grill', 'لحوم ومشاوي'],
     ['Kırmızı et ve ızgara', 'Steak and grill', 'لحم أحمر ومشاوي'],
   ),
   g(
     'pasta',
-    8,
+    9,
     'mains',
     ['Makarna & Noodle', 'Pasta & Noodles', 'معكرونة ونودلز'],
     ['Makarna, mantı, noodle', 'Pasta, mantı, noodles', 'معكرونة، مانتي، نودلز'],
   ),
   g(
     'pizza',
-    9,
+    6,
     'mains',
     ['Pizza & Pide', 'Pizza & Pide', 'بيتزا وبيده'],
     ['Pizza ve pide', 'Pizza and pide', 'بيتزا وبيده'],

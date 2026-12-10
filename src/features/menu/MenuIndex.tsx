@@ -7,7 +7,7 @@ import { isDisplayable } from '../../lib/images';
 import type { GroupView } from '../../lib/menu';
 
 /** The group's own photo if it fits, else its first fitting dish photo. */
-function coverFor(g: GroupView): MenuImage | undefined {
+export function coverFor(g: GroupView): MenuImage | undefined {
   if (isDisplayable(g.group.image, 'group')) return g.group.image;
   for (const s of g.sections) {
     const dish = s.products.find((p) => isDisplayable(p.image, 'product'))?.image;

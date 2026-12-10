@@ -1,25 +1,25 @@
 @import 'tailwindcss';
 
 /*
- * Design tokens, Concept B "Bold Contemporary" (Gate 2, chosen by Ranim on
- * 8 Dec 2026, see docs/DESIGN-SYSTEM.md and ADR-016).
- * Contrast on --color-ink #0d0c0b (WCAG formula):
- * cream 16.7:1, muted 8.5:1, subtle 5.9:1, brand-text 6.4:1, amber 10.9:1.
- * Brand red #e2231a is 4.2:1 on ink, so it is used for fills, rules and large
- * type only (white text on red = 4.7:1).
+ * Design tokens. Two looks (Ranim, 10 Dec 2026, ADR-023): light and warm by
+ * default, the original black + red (Concept B) under html[data-theme='dark'].
+ * Light, on ink #f7f1e8: cream text 15.6:1, muted 7.1:1, subtle 4.9:1,
+ * brand-text 5.3:1. Dark, on ink #0d0c0b: cream 16.7:1, muted 8.5:1,
+ * subtle 5.9:1, brand-text 6.4:1. Brand red #e2231a is used for fills, rules
+ * and large type (white text on red = 4.7:1).
  */
 @theme {
-  --color-ink: #0d0c0b;
-  --color-surface: #191715;
-  --color-surface-2: #24211e;
-  --color-line: #34302b;
-  --color-cream: #f4ecdf;
-  --color-muted: #b3aa9e;
-  --color-subtle: #958c80;
+  --color-ink: #f7f1e8;
+  --color-surface: #ffffff;
+  --color-surface-2: #efe5d6;
+  --color-line: #e2d6c4;
+  --color-cream: #1d1915;
+  --color-muted: #574e45;
+  --color-subtle: #6e655a;
   --color-brand: #e2231a;
   --color-brand-strong: #b81c15;
-  --color-brand-text: #ff5a4c;
-  --color-amber: #f2b84b;
+  --color-brand-text: #bf1c14;
+  --color-amber: #a86400;
 
   --font-display: 'Archivo Variable', 'Arial Narrow', ui-sans-serif, system-ui, sans-serif;
   --font-sans: 'Archivo Variable', ui-sans-serif, system-ui, sans-serif;
@@ -73,6 +73,19 @@
       scroll-behavior: auto !important;
     }
   }
+}
+
+html[data-theme='dark'] {
+  --color-ink: #0d0c0b;
+  --color-surface: #191715;
+  --color-surface-2: #24211e;
+  --color-line: #34302b;
+  --color-cream: #f4ecdf;
+  --color-muted: #b3aa9e;
+  --color-subtle: #958c80;
+  --color-brand-text: #ff5a4c;
+  --color-amber: #f2b84b;
+  color-scheme: dark;
 }
 
 @layer components {
@@ -144,7 +157,7 @@
   .ticket {
     display: inline-flex;
     align-items: baseline;
-    color: #d9d0c2;
+    color: color-mix(in srgb, var(--color-cream) 82%, transparent);
     font-weight: 400;
     line-height: 1.25;
   }
@@ -180,13 +193,23 @@
     font-size: 1.125rem;
     line-height: 1.15;
   }
-  .sec-title::before {
-    content: '';
-    flex: none;
-    width: 0.875rem;
-    height: 0.1875rem;
-    border-radius: 2px;
-    background: var(--color-brand);
+  /* Small sections stand out (ADR-023): light = red title on a red rule,
+     dark = a tinted strip with a red edge. */
+  .sec-title.menu-sec::before {
+    display: none;
+  }
+  .sec-title.menu-sec {
+    color: var(--color-brand-text);
+    border-bottom: 2px solid var(--color-brand);
+    padding-bottom: 0.4rem;
+  }
+  :where(html[data-theme='dark']) .sec-title.menu-sec {
+    color: var(--color-cream);
+    background: var(--color-surface-2);
+    border-bottom: 0;
+    border-inline-start: 4px solid var(--color-brand);
+    border-radius: 0.6rem;
+    padding: 0.6rem 0.8rem;
   }
   :where(html[dir='rtl']) .sec-title {
     font-weight: 700;
@@ -272,7 +295,7 @@
   /* Warm red glow behind the top of the home page. */
   .glow {
     background:
-      radial-gradient(120% 60% at 0% 0%, rgb(226 35 26 / 0.16), transparent 60%),
+      radial-gradient(120% 60% at 0% 0%, rgb(226 35 26 / 0.09), transparent 60%),
       radial-gradient(80% 40% at 100% 0%, rgb(244 236 223 / 0.05), transparent 70%);
   }
 

@@ -19,7 +19,7 @@ export function imageProblems(image: MenuImage, use: ImageUse): string[] {
   if (!uploaded && !/^\/images\/[a-z0-9/_-]+\.(webp|avif|jpg)$/i.test(image.src)) {
     problems.push('src must be a same-origin file under /images/');
   }
-  // Photos uploaded in the admin panel (ADR-023) are the restaurant's own.
+  // Photos uploaded in the admin panel (ADR-024) are the restaurant's own.
   if (uploaded && (image.license !== 'restaurant-owned' || image.widths)) {
     problems.push('uploaded photos must be restaurant-owned single files');
   }

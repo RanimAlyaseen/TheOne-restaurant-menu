@@ -11,7 +11,7 @@ import { ItemEditor, buttonClass, fieldClass, quietButtonClass } from './ItemEdi
 import { withAddedItem, withItemEdit } from './adminEdits';
 
 /**
- * Admin panel (ADR-023): sign in, pick a section, then change prices,
+ * Admin panel (ADR-024): sign in, pick a section, then change prices,
  * availability and discounts, delete items or add new ones. Not linked from
  * the guest menu.
  */
