@@ -199,7 +199,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
               const cover = coverFor(g);
               return (
                 <div
-                  className={`relative flex min-h-36 items-end overflow-hidden rounded-2xl p-4 sm:min-h-44 lg:min-h-52 lg:p-6 ${
+                  className={`group-banner relative flex min-h-36 items-end overflow-hidden rounded-2xl p-4 sm:min-h-44 lg:min-h-52 lg:p-6 ${
                     cover ? 'bg-surface-2' : 'bg-brand'
                   }`}
                 >
