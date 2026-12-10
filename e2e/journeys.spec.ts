@@ -109,6 +109,19 @@ test.describe('customer journeys', () => {
     await expect(popup).toBeHidden();
   });
 
+  test('tapping a dish photo opens the dish too', async ({ page }) => {
+    await page.goto('/tr/menu#g-breakfast');
+    const row = page.locator('article', {
+      has: page.getByRole('button', { name: 'Benim Kahvaltım' }),
+    });
+    const photo = row.locator('img');
+    await photo.scrollIntoViewIfNeeded();
+    // Tap where the photo is, like a finger (the photo itself lets taps through).
+    const box = (await photo.boundingBox())!;
+    await page.mouse.click(box.x + box.width / 2, box.y + box.height / 2);
+    await expect(page.getByRole('dialog', { name: 'Benim Kahvaltım' })).toBeVisible();
+  });
+
   test('unknown routes show a friendly 404 with a way back', async ({ page }) => {
     await page.goto('/en/item/not-a-dish');
     await expect(page.getByText('404')).toBeVisible();

@@ -103,7 +103,7 @@ export function ProductRow({
           image={photo}
           eager={eagerPhoto}
           sizes="(min-width: 640px) 128px, 104px"
-          className="aspect-square w-26 shrink-0 self-start rounded-xl sm:w-32"
+          className="pointer-events-none aspect-square w-26 shrink-0 self-start rounded-xl sm:w-32"
         />
       )}
       {/* The popup: floats over the blurred menu; closes with ×, Esc or a tap outside. */}
