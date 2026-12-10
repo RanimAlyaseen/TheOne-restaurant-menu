@@ -14,14 +14,14 @@ export function PriceTag({ price, size = 'md' }: { price: Price | null; size?: '
   const unclear = price.confidence === 'low';
   return (
     <span
-      className={`price ticket shrink-0 gap-1 font-latin font-extrabold tabular-nums ${
-        size === 'lg' ? 'text-[1.75rem] !py-1 !ps-6 !pe-3.5' : 'text-base'
+      className={`price ticket shrink-0 gap-1 font-latin tabular-nums ${
+        size === 'lg' ? 'text-2xl' : 'text-[0.9375rem]'
       }`}
       data-testid="price"
     >
       {formatPrice(price, locale)}
       {unclear && (
-        <span className="text-white" title={t('product.priceUnclear')}>
+        <span className="text-amber" title={t('product.priceUnclear')}>
           <span aria-hidden="true">*</span>
           <span className="sr-only">({t('product.priceUnclear')})</span>
         </span>
