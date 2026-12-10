@@ -41,6 +41,18 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
   const { locale, pick, t } = useI18n();
   const [active, setActive] = useState<string | null>(null);
   const tabsRef = useRef<HTMLUListElement>(null);
+  const drawerRef = useRef<HTMLDialogElement>(null);
+
+  // A tap on the blurred area outside the drawer closes it (Esc does the same).
+  useEffect(() => {
+    const drawer = drawerRef.current;
+    if (!drawer) return;
+    const onBackdrop = (e: MouseEvent) => {
+      if (e.target === drawer) drawer.close();
+    };
+    drawer.addEventListener('click', onBackdrop);
+    return () => drawer.removeEventListener('click', onBackdrop);
+  }, []);
   const groupOfSection = useMemo(() => {
     const map = new Map<string, string>();
     for (const g of groups) for (const s of g.sections) map.set(`m-${s.category.id}`, g.group.id);
@@ -108,35 +120,89 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
   }, [groups]);
 
   return (
-    <div className="pattern lg:mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:px-6 xl:grid-cols-[17rem_minmax(0,1fr)]">
+    <div className="pattern pattern-soft lg:mt-8 lg:grid lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-12 lg:px-6 xl:grid-cols-[17rem_minmax(0,1fr)]">
       {/* Phones and tablets: sticky section tabs under the header */}
       <nav
         aria-label={t('menu.sections')}
         data-sticky-bar
         className="sticky top-[var(--header-h,3.5rem)] z-20 border-b border-line bg-ink/95 backdrop-blur lg:hidden"
       >
-        <ul ref={tabsRef} className="scroller flex gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
+        <div className="flex items-center">
+          {/* ☰: every category in one list (Ranim, 10 Dec 2026, ADR-029) */}
+          <button
+            type="button"
+            onClick={() => drawerRef.current?.showModal()}
+            aria-haspopup="dialog"
+            aria-label={t('menu.openGroups')}
+            className="ms-3 grid size-10 shrink-0 place-items-center rounded-full border border-line text-cream hover:border-muted sm:ms-5"
+          >
+            <Icon name="list" className="size-5" />
+          </button>
+          <ul
+            ref={tabsRef}
+            className="scroller flex min-w-0 flex-1 gap-2 overflow-x-auto px-3 py-2.5 sm:px-4"
+          >
+            {groups.map((g) => {
+              const id = `g-${g.group.id}`;
+              const on = activeGroup === g.group.id;
+              return (
+                <li key={id} className="shrink-0">
+                  <a
+                    href={`#${id}`}
+                    onClick={(e) => jump(e, id)}
+                    aria-current={on ? 'location' : undefined}
+                    className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap ${
+                      on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
+                    }`}
+                  >
+                    <Icon name={g.group.icon} className="me-1.5 size-4 shrink-0" />
+                    {pick(g.group.name)}
+                  </a>
+                </li>
+              );
+            })}
+          </ul>
+        </div>
+      </nav>
+      <dialog ref={drawerRef} aria-labelledby="groups-drawer-title" className="groups-drawer">
+        <div className="flex items-center justify-between border-b border-line px-5 py-3">
+          <h2 id="groups-drawer-title" className="text-lg font-bold text-cream">
+            {t('menu.openGroups')}
+          </h2>
+          <button
+            type="button"
+            onClick={() => drawerRef.current?.close()}
+            aria-label={t('menu.closeGroups')}
+            className="grid size-10 place-items-center rounded-full text-cream hover:text-brand-text"
+          >
+            <Icon name="close" className="size-5" />
+          </button>
+        </div>
+        <ul className="px-3 py-2">
           {groups.map((g) => {
             const id = `g-${g.group.id}`;
             const on = activeGroup === g.group.id;
             return (
-              <li key={id} className="shrink-0">
+              <li key={id}>
                 <a
                   href={`#${id}`}
-                  onClick={(e) => jump(e, id)}
+                  onClick={(e) => {
+                    drawerRef.current?.close();
+                    jump(e, id);
+                  }}
                   aria-current={on ? 'location' : undefined}
-                  className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap ${
-                    on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
+                  className={`flex min-h-12 items-center gap-3 rounded-xl px-3 text-base font-semibold ${
+                    on ? 'bg-brand text-white' : 'text-cream hover:bg-surface-2'
                   }`}
                 >
-                  <Icon name={g.group.icon} className="me-1.5 size-4 shrink-0" />
+                  <Icon name={g.group.icon} className="size-5 shrink-0" />
                   {pick(g.group.name)}
                 </a>
               </li>
             );
           })}
         </ul>
-      </nav>
+      </dialog>
 
       {/* Wide screens: sticky side menu */}
       <aside className="sticky top-[calc(var(--header-h,3.5rem)+1.5rem)] hidden max-h-[calc(100vh-var(--header-h,3.5rem)-3rem)] self-start overflow-y-auto pb-6 lg:block">

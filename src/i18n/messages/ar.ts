@@ -20,6 +20,7 @@ export const ar: Messages = {
   'home.greeting': 'بالهناء والشفاء!',
   'home.greetingSub': 'ماذا تشتهي اليوم؟',
   'menu.allGroups': 'الأقسام',
+  'menu.openGroups': 'الفئات',
   'menu.closeGroups': 'إغلاق',
   'dish.close': 'إغلاق',
   'home.all': 'عرض الكل',

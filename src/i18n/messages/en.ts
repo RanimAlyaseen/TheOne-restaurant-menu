@@ -20,6 +20,7 @@ export const en: Messages = {
   'home.greeting': 'Afiyet olsun!',
   'home.greetingSub': 'Turkish for “enjoy your meal”. What are you craving today?',
   'menu.allGroups': 'Categories',
+  'menu.openGroups': 'Categories',
   'menu.closeGroups': 'Close',
   'dish.close': 'Close',
   'home.all': 'See all',
