@@ -320,8 +320,7 @@ html[data-theme='dark'] {
   }
 }
 
-/* Diner check (Ranim, 10 Dec 2026, ADR-024): red gingham strips, stitched
-   cards, a check square before section names and a light food-icon pattern.
+/* Diner check (Ranim, 10 Dec 2026, ADR-024): red gingham strips, a check square before section names and a light food-icon pattern.
    Black + red only. */
 :root {
   --check: repeating-conic-gradient(var(--color-brand) 0 25%, transparent 0 50%) 0 0 / 10px 10px;
@@ -334,10 +333,6 @@ header[data-sticky-bar]::after {
   display: block;
   height: 6px;
   background: var(--check);
-}
-.dish-card {
-  outline: 1.5px dashed color-mix(in srgb, var(--color-brand) 45%, transparent);
-  outline-offset: -6px;
 }
 .group-banner::before {
   content: '';
@@ -353,7 +348,7 @@ header[data-sticky-bar]::after {
   color: var(--color-brand-text);
   background: none;
   border: 0;
-  border-bottom: 2px dashed var(--color-brand);
+  border-bottom: 2px solid var(--color-brand);
   border-radius: 0;
   padding: 0 0 0.4rem;
 }
@@ -366,10 +361,6 @@ header[data-sticky-bar]::after {
   background: var(--check);
   background-size: 7px 7px;
   outline: 1px solid var(--color-brand);
-}
-.tile-card {
-  outline: 2px dashed rgb(255 255 255 / 0.8);
-  outline-offset: -8px;
 }
 /* Food-icon pattern: a tiled red line drawing, kept faint behind text. */
 .pattern {
