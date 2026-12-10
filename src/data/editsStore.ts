@@ -4,7 +4,7 @@ import { onlineConfig } from './onlineConfig';
 import { SupabaseEditsStore } from './supabaseEditsStore';
 
 /**
- * Where admin changes are kept (ADR-022). The menu and the admin panel only
+ * Where admin changes are kept (ADR-023). The menu and the admin panel only
  * know this interface, so the demo store below can be swapped for an online
  * one (Supabase) without touching the UI.
  */
@@ -24,7 +24,7 @@ export interface EditsStore {
 
 const EDITS_KEY = 'bm-admin-edits-v1';
 const SESSION_KEY = 'bm-admin-demo-session';
-/** Demo only: shown on the sign-in screen. It protects nothing (see ADR-022). */
+/** Demo only: shown on the sign-in screen. It protects nothing (see ADR-023). */
 export const DEMO_PASSWORD = 'demo';
 
 function storage(kind: 'local' | 'session'): Storage | null {

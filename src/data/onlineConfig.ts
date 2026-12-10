@@ -1,5 +1,5 @@
 /**
- * Online storage for admin changes (ADR-022). Set at build time:
+ * Online storage for admin changes (ADR-023). Set at build time:
  *   VITE_SUPABASE_URL=https://<project>.supabase.co
  *   VITE_SUPABASE_ANON_KEY=<the project's public "anon" key>
  * The anon key is public by design; what it may do is limited by the

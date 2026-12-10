@@ -21,7 +21,7 @@ export function MenuProvider({
   branchId?: string;
 }) {
   // The first render uses the menu without admin changes, so it matches the
-  // prerendered HTML; the changes are laid on top right after (ADR-022).
+  // prerendered HTML; the changes are laid on top right after (ADR-023).
   const [base, setBase] = useState<
     | { status: 'loading' }
     | { status: 'error'; error: unknown }

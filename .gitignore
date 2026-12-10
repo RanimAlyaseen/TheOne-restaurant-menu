@@ -10,3 +10,4 @@ WhatsApp*/
 *.zip
 reports
 node_modules/.tmp
+.vercel
