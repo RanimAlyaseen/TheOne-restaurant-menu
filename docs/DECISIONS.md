@@ -140,6 +140,6 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 - The dish photo goes back to the end of the row (right in TR/EN, left in Arabic).
 - axe runs on both looks.
 
-## ADR-024: Diner check details, food icons and pattern (10 Dec 2026)
+## ADR-024: Food icons and watermark pattern (10 Dec 2026)
 
-Ranim found the look too plain but did not want a new colour (olive, mustard and teal were rejected), nor printed-menu frames or ticket stubs. She picked the "diner check" touch and asked for patterns and icons. The site stays black + red: a red gingham strip under the header and at the foot of each group banner, a check square and a solid red rule on section names (Ranim disliked dashed lines), a food line icon per group (phone tabs, side menu, banner badge), and a faint tiled food-icon pattern (`public/pattern.svg`) behind the home greeting and the footer. The `--color-accent` tokens added for the palette trial stay but default to the brand red.
+Ranim found the look too plain but did not want a new colour (olive, mustard and teal were rejected), nor frames, ticket stubs, gingham checks (too close to another chain's look), waves, hearts or ribbons. What stays, black + red only: a food line icon per group (phone tabs, side menu, banner badge), a faint tiled food-icon watermark (`public/pattern.svg`) behind the home greeting and the footer, a plain 3px red line under the header and a solid red rule under section names. The `--color-accent` tokens from the palette trial stay but default to the brand red.
