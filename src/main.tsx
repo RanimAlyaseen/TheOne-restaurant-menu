@@ -7,6 +7,10 @@ import { createRoot, hydrateRoot } from 'react-dom/client';
 import { RouterProvider } from 'react-router';
 import { createAppRouter } from './app/router';
 import { readStoredLocale } from './i18n/locale';
+import { applyTheme, readTheme } from './theme/theme';
+
+// Apply the saved look before React renders, so a dark-theme guest sees little flash.
+applyTheme(readTheme());
 
 const container = document.getElementById('root')!;
 const router = createAppRouter();

@@ -11,6 +11,7 @@ import { searchProducts } from '../../lib/search';
 import { PromoStrip } from '../promotions/PromoStrip';
 import { SearchResults } from '../search/SearchResults';
 import { MenuIndex } from './MenuIndex';
+import { ThemeSwitcher } from '../../components/ThemeSwitcher';
 
 export function HomePage() {
   return <MenuGate>{(menu, groups) => <Home menu={menu} groups={groups} />}</MenuGate>;
@@ -57,15 +58,18 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
         >
           <div>
             {!searching && (
-              <div className="px-4 sm:px-6">
-                <p className="tile-name !text-[1.75rem] text-cream lg:!text-6xl">
-                  {t('home.greeting')}
-                  <span
-                    aria-hidden="true"
-                    className="ms-1 inline-block size-2 rounded-full bg-brand"
-                  />
-                </p>
-                <p className="mt-1 text-sm text-muted">{t('home.greetingSub')}</p>
+              <div className="flex items-start justify-between gap-3 px-4 sm:px-6">
+                <div className="min-w-0">
+                  <p className="tile-name !text-[1.75rem] text-cream lg:!text-6xl">
+                    {t('home.greeting')}
+                    <span
+                      aria-hidden="true"
+                      className="ms-1 inline-block size-2 rounded-full bg-brand"
+                    />
+                  </p>
+                  <p className="mt-1 text-sm text-muted">{t('home.greetingSub')}</p>
+                </div>
+                <ThemeSwitcher />
               </div>
             )}
             <div className="mx-auto mt-3 max-w-2xl px-4 sm:px-6 lg:mx-0 lg:max-w-xl">

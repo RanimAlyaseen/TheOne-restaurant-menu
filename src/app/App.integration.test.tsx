@@ -92,6 +92,19 @@ describe('customer journeys (integration)', () => {
     expect(screen.getByRole('link', { name: 'Breakfast' })).toBeInTheDocument();
   });
 
+  it('the header switches between the light and dark look and remembers it', async () => {
+    const user = userEvent.setup();
+    renderApp('/en');
+    const toDark = await screen.findByRole('button', { name: 'Switch to dark theme' });
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    await user.click(toDark);
+    expect(document.documentElement.dataset.theme).toBe('dark');
+    expect(window.localStorage.getItem('bm.theme')).toBe('dark');
+    await user.click(screen.getByRole('button', { name: 'Switch to light theme' }));
+    expect(document.documentElement.dataset.theme).toBeUndefined();
+    expect(window.localStorage.getItem('bm.theme')).toBe('light');
+  });
+
   it('switching language keeps the customer on the same page', async () => {
     const user = userEvent.setup();
     const { router } = renderApp('/tr/item/waffle');

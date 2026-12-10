@@ -13,7 +13,9 @@ type UiIcon =
   | 'info'
   | 'globe'
   | 'tag'
-  | 'home';
+  | 'home'
+  | 'sun'
+  | 'moon';
 
 /** Single-stroke line icons (24px grid), decorative unless given a label. */
 const PATHS: Record<UiIcon, string> = {
@@ -29,6 +31,8 @@ const PATHS: Record<UiIcon, string> = {
   close: 'M6 6l12 12M18 6 6 18',
   chevron: 'm9 6 6 6-6 6',
   home: 'M4 11 12 4l8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5',
+  sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M5.6 18.4 7 17m10-10 1.4-1.4',
+  moon: 'M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5Z',
   back: 'm15 6-6 6 6 6',
   pin: 'M12 21s7-6 7-11a7 7 0 0 0-14 0c0 5 7 11 7 11Zm0-8a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z',
   phone:
