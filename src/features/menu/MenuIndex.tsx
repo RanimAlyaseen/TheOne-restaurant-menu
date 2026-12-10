@@ -41,7 +41,7 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
                   label="tag"
                   labelAt="top"
                   decorative
-                  className="absolute inset-0"
+                  className="!absolute inset-0"
                   imgClassName="transition-transform duration-500 group-hover:scale-[1.05]"
                 />
               ) : (
