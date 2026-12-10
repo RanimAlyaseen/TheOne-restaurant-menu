@@ -139,36 +139,14 @@
     filter: saturate(1.05) contrast(1.03);
   }
   /* Price ticket: a red tag with a punched hole, the menu's signature detail. */
+  /* Quiet price (Ranim, 10 Dec 2026, option A): plain soft text, so the dish
+     name and photo lead and the price is easy to find without pulling the eye. */
   .ticket {
-    position: relative;
     display: inline-flex;
-    align-items: center;
-    border-radius: 0.5rem;
-    /* Ranim, 10 Dec 2026: a black price box that lifts off the card, not red. */
-    background: #050505;
-    border: 1px solid rgb(255 255 255 / 0.14);
-    box-shadow:
-      0 6px 14px -4px rgb(0 0 0 / 0.75),
-      inset 0 1px 0 rgb(255 255 255 / 0.08);
-    color: #fff;
-    padding-block: 0.1875rem;
-    padding-inline: 1.125rem 0.625rem;
+    align-items: baseline;
+    color: #d9d0c2;
+    font-weight: 600;
     line-height: 1.25;
-    transition: transform 180ms ease;
-  }
-  .group:hover .ticket {
-    transform: translateY(-2px);
-  }
-  .ticket::before {
-    content: '';
-    position: absolute;
-    inset-inline-start: 0.4375rem;
-    top: 50%;
-    width: 0.3125rem;
-    height: 0.3125rem;
-    margin-top: -0.15625rem;
-    border-radius: 999px;
-    background: var(--color-brand);
   }
 
   /* Waiter card: a cream order slip with a perforated top edge. */
