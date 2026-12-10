@@ -3,9 +3,10 @@ import type { Category, CategoryGroup } from '../domain/types';
 /**
  * Digital information architecture.
  * The printed menu has ~30 sections spread over 15 pages. Here they are grouped
- * into 13 top-level groups in the order Ranim set on 10 Dec 2026 (ADR-021):
- * breakfast first, then starters, salads, burgers, wraps, pizza, chicken,
- * grill, pasta, desserts, hot drinks, cold drinks, nargile.
+ * into 15 top-level groups in the order Ranim set on 10 Dec 2026 (ADR-021,
+ * ADR-025): breakfast first, then starters, salads, burgers, wraps, pizza,
+ * chicken, grill, pasta, desserts, cold drinks, iced coffees, hot coffees,
+ * hot drinks, nargile.
  */
 const g = (
   id: string,
@@ -109,30 +110,36 @@ export const groups: CategoryGroup[] = [
     ],
   ),
   g(
-    'hot-drinks',
-    11,
-    'drinks',
-    ['Sıcak İçecekler', 'Hot Drinks', 'مشروبات ساخنة'],
-    [
-      'Çay, Türk kahvesi, kahve, sıcak çikolata',
-      'Tea, Turkish coffee, coffee, hot chocolate',
-      'شاي، قهوة تركية، قهوة، شوكولاتة ساخنة',
-    ],
-  ),
-  g(
     'cold-drinks',
-    12,
+    11,
     'cold',
     ['Soğuk İçecekler', 'Cold Drinks', 'مشروبات باردة'],
-    [
-      'Soğuk kahveler ve gazlı içecekler',
-      'Iced coffees and fizzy drinks',
-      'قهوة مثلجة ومشروبات غازية',
-    ],
+    ['Gazlı içecekler', 'Fizzy drinks', 'مشروبات غازية'],
+  ),
+  g(
+    'iced-coffees',
+    12,
+    'cold',
+    ['Soğuk Kahveler', 'Iced Coffees', 'قهوة باردة'],
+    ['Buzlu kahveler', 'Iced coffee drinks', 'مشروبات القهوة المثلجة'],
+  ),
+  g(
+    'hot-coffees',
+    13,
+    'drinks',
+    ['Sıcak Kahveler', 'Hot Coffees', 'قهوة ساخنة'],
+    ['Türk kahvesi ve sıcak kahveler', 'Turkish coffee and hot coffees', 'قهوة تركية وقهوة ساخنة'],
+  ),
+  g(
+    'hot-drinks',
+    14,
+    'tea',
+    ['Sıcak İçecekler', 'Hot Drinks', 'مشروبات ساخنة'],
+    ['Çay, sıcak çikolata, salep', 'Tea, hot chocolate, salep', 'شاي، شوكولاتة ساخنة، سحلب'],
   ),
   g(
     'nargile',
-    13,
+    15,
     'nargile',
     ['Nargile', 'Hookah', 'الأرجيلة'],
     ['Aroma seçenekleri', 'Flavour options', 'خيارات النكهات'],
@@ -252,32 +259,32 @@ export const categories: Category[] = [
   { id: 'tea', groupId: 'hot-drinks', order: 1, name: t('Çay', 'Tea', 'شاي') },
   {
     id: 'turkish-coffee',
-    groupId: 'hot-drinks',
-    order: 2,
+    groupId: 'hot-coffees',
+    order: 1,
     name: t('Türk Kahvesi', 'Turkish Coffee', 'قهوة تركية'),
   },
   {
     id: 'hot-coffee',
-    groupId: 'hot-drinks',
-    order: 3,
+    groupId: 'hot-coffees',
+    order: 2,
     name: t('Sıcak Kahveler', 'Hot Coffee', 'قهوة ساخنة'),
   },
   {
     id: 'hot-chocolate',
     groupId: 'hot-drinks',
-    order: 4,
+    order: 2,
     name: t('Sıcak Çikolata & Salep', 'Hot Chocolate & Salep', 'شوكولاتة ساخنة وسحلب'),
   },
   {
     id: 'cold-coffee',
-    groupId: 'cold-drinks',
-    order: 5,
+    groupId: 'iced-coffees',
+    order: 1,
     name: t('Soğuk Kahveler', 'Cold Coffee', 'قهوة باردة'),
   },
   {
     id: 'soft-drinks',
     groupId: 'cold-drinks',
-    order: 2,
+    order: 1,
     name: t('Gazlı İçecekler', 'Fizzy Drinks', 'مشروبات غازية'),
     note: t(
       'Gazlı içecek çeşitleri ve fiyatları için lütfen personele sorunuz.',

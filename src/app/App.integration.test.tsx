@@ -51,7 +51,7 @@ describe('customer journeys (integration)', () => {
     expect(router.state.location.pathname).toBe('/en/menu');
     expect(router.state.location.hash).toBe('#g-burgers');
     const tabs = screen.getByRole('navigation', { name: 'Sections' });
-    expect(within(tabs).getAllByRole('link')).toHaveLength(13);
+    expect(within(tabs).getAllByRole('link')).toHaveLength(15);
     expect(within(tabs).getByRole('link', { name: 'Cold Drinks' })).toHaveAttribute(
       'href',
       '#g-cold-drinks',

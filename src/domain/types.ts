@@ -142,7 +142,8 @@ export type IconName =
   | 'grill'
   | 'pasta'
   | 'pizza'
-  | 'cold';
+  | 'cold'
+  | 'tea';
 
 export interface Promotion {
   id: string;
