@@ -122,8 +122,8 @@ test.describe('customer journeys', () => {
     await expect(page.getByRole('dialog', { name: 'Benim Kahvaltım' })).toBeVisible();
   });
 
-  test('the ☰ button lists every category and jumps to one', async ({ page }, info) => {
-    test.skip(info.project.name.startsWith('desktop'), 'Wide screens have the side menu');
+  test('the ☰ button lists every category and jumps to one', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'Wide screens have the side menu');
     await page.goto('/tr/menu');
     await page.getByRole('button', { name: 'Kategoriler' }).click();
     const drawer = page.getByRole('dialog', { name: 'Kategoriler' });
