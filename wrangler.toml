@@ -1,0 +1,6 @@
+# Cloudflare Pages project for the PRIVATE preview (ADR-011, ADR-015).
+# Not deployed. Do not run `wrangler pages deploy` until Ranim approves the
+# final configuration in deploy/cloudflare/README.md.
+name = "menu-demo-preview"
+pages_build_output_dir = "./dist"
+compatibility_date = "2026-12-01"

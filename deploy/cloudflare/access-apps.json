@@ -1,0 +1,40 @@
+{
+  "_comment": "Cloudflare Zero Trust Access applications for the private preview (free plan, up to 50 users). Apply in the dashboard or with the API (POST /accounts/{account_id}/access/apps). Replace every REPLACE_ value before use. Nothing here has been applied.",
+  "identity_provider": "One-time PIN (email code). No other login methods enabled.",
+  "applications": [
+    {
+      "name": "TheOne preview - production hostname",
+      "type": "self_hosted",
+      "domain": "menu-demo-preview.pages.dev",
+      "session_duration": "24h",
+      "app_launcher_visible": false,
+      "auto_redirect_to_identity": true,
+      "http_only_cookie_attribute": true,
+      "same_site_cookie_attribute": "lax",
+      "policies": ["allow-named-reviewers"]
+    },
+    {
+      "name": "TheOne preview - all preview deployments",
+      "type": "self_hosted",
+      "domain": "*.menu-demo-preview.pages.dev",
+      "session_duration": "24h",
+      "app_launcher_visible": false,
+      "auto_redirect_to_identity": true,
+      "http_only_cookie_attribute": true,
+      "same_site_cookie_attribute": "lax",
+      "policies": ["allow-named-reviewers"]
+    }
+  ],
+  "policies": {
+    "allow-named-reviewers": {
+      "decision": "allow",
+      "include": [
+        { "email": { "email": "REPLACE_WITH_RANIM_EMAIL" } },
+        { "email": { "email": "REPLACE_WITH_REVIEWER_EMAIL" } }
+      ],
+      "exclude": [],
+      "require": [],
+      "_note": "Named emails only. Never use an email-domain rule (e.g. @gmail.com) or 'Everyone'. Any visitor not listed is denied by default."
+    }
+  }
+}

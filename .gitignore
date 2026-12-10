@@ -1,0 +1,12 @@
+node_modules
+dist
+playwright-report
+test-results
+*.log
+.env*
+# Reference photographs of the printed menu are internal material, not public assets.
+reference/
+WhatsApp*/
+*.zip
+reports
+node_modules/.tmp
