@@ -21,6 +21,7 @@ export const en: Messages = {
   'home.greetingSub': 'Turkish for “enjoy your meal”. What are you craving today?',
   'menu.allGroups': 'Categories',
   'menu.closeGroups': 'Close',
+  'dish.close': 'Close',
   'home.all': 'See all',
   'home.campaigns': 'Offers',
   'home.new': 'New',

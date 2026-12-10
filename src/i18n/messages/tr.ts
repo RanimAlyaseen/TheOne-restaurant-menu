@@ -20,6 +20,7 @@ export const tr = {
   'home.greetingSub': 'Bugün canınız ne çekiyor?',
   'menu.allGroups': 'Kategoriler',
   'menu.closeGroups': 'Kapat',
+  'dish.close': 'Kapat',
   'home.all': 'Tümü',
   'home.campaigns': 'Kampanyalar',
   'home.new': 'Yeni',

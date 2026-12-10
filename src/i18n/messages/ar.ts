@@ -21,6 +21,7 @@ export const ar: Messages = {
   'home.greetingSub': 'ماذا تشتهي اليوم؟',
   'menu.allGroups': 'الأقسام',
   'menu.closeGroups': 'إغلاق',
+  'dish.close': 'إغلاق',
   'home.all': 'عرض الكل',
   'home.campaigns': 'العروض',
   'home.new': 'جديد',

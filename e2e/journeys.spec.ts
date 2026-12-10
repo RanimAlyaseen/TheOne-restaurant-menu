@@ -28,10 +28,10 @@ test.describe('customer journeys', () => {
     // Name matches first; breakfast plates that include menemen follow.
     await expect(page.getByTestId('search-count')).toContainText('5');
 
-    // 5. Opens the dish in place (no new page)
+    // 5. Opens the dish as a popup (no new page)
     const dish = page.getByRole('button', { name: 'Sucuklu Menemen' });
     await dish.click();
-    await expect(dish).toHaveAttribute('aria-expanded', 'true');
+    await expect(page.getByRole('dialog', { name: 'Sucuklu Menemen' })).toBeVisible();
     await expect(page).not.toHaveURL(/\/item\//);
 
     // A shared dish link still opens its own page
@@ -87,17 +87,26 @@ test.describe('customer journeys', () => {
     await expect(page.getByRole('searchbox')).toHaveValue('');
   });
 
-  test('opening a dish keeps the guest in place on the menu', async ({ page }) => {
+  test('a dish pops up over the menu and closes back to the same spot', async ({ page }) => {
     await page.goto('/en/menu#m-pizza');
     const target = page.getByRole('button', { name: 'Margherita' });
     await target.scrollIntoViewIfNeeded();
     await target.click();
-    await expect(target).toHaveAttribute('aria-expanded', 'true');
+    const popup = page.getByRole('dialog', { name: 'Margherita' });
+    await expect(popup).toBeVisible();
     await expect(page).toHaveURL(/\/en\/menu/);
     await expect(page).not.toHaveURL(/\/item\//);
+    await popup.getByRole('button', { name: 'Close' }).click();
+    await expect(popup).toBeHidden();
     await expect(target).toBeInViewport();
+    // Esc and a tap outside the card close it too.
     await target.click();
-    await expect(target).toHaveAttribute('aria-expanded', 'false');
+    await expect(popup).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(popup).toBeHidden();
+    await target.click();
+    await page.mouse.click(5, 5);
+    await expect(popup).toBeHidden();
   });
 
   test('unknown routes show a friendly 404 with a way back', async ({ page }) => {

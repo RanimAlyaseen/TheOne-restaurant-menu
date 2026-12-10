@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react';
+import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { useState } from 'react';
 import { MemoryRouter } from 'react-router';
@@ -39,15 +39,15 @@ const product: Product = {
 };
 
 describe('ProductRow', () => {
-  it('renders name, original Turkish name, description, price and opens in place', async () => {
+  it('renders name, original Turkish name, description, price and pops the dish up', async () => {
     wrap(<ProductRow product={product} />);
-    const toggle = screen.getByRole('button', { name: product.name.en });
-    expect(toggle).toHaveAttribute('aria-expanded', 'false');
-    toggle.click();
-    expect(await screen.findByRole('button', { name: product.name.en })).toHaveAttribute(
-      'aria-expanded',
-      'true',
-    );
+    const open = screen.getByRole('button', { name: product.name.en });
+    expect(open).toHaveAttribute('aria-haspopup', 'dialog');
+    open.click();
+    const dialog = await screen.findByRole('dialog', { name: product.name.en });
+    expect(dialog).toHaveAttribute('open');
+    within(dialog).getByRole('button', { name: 'Close' }).click();
+    await waitFor(() => expect(dialog).not.toHaveAttribute('open'));
     expect(screen.getByText(product.name.tr).closest('[lang]')).toHaveAttribute('lang', 'tr');
     expect(screen.getByText('description')).toBeInTheDocument();
     expect(screen.getByTestId('price')).toHaveTextContent('450');

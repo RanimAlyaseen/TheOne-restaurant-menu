@@ -20,8 +20,9 @@ test.describe('desktop one-page menu', () => {
     );
     const dish = page.getByRole('button', { name: 'تشيز برغر' });
     await dish.click(); // 2
-    await expect(dish).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByText('Cheese Burger', { exact: true }).first()).toBeVisible();
+    const popup = page.getByRole('dialog', { name: 'تشيز برغر' });
+    await expect(popup).toBeVisible();
+    await expect(popup.getByText('Cheese Burger', { exact: true })).toBeVisible();
   });
 
   test('keyboard only: side menu to a dessert price', async ({ page }) => {

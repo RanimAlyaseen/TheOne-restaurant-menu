@@ -25,9 +25,10 @@ test.describe('product-finding tasks', () => {
       page.getByRole('heading', { level: 2, name: 'البرغر', exact: true }),
     ).toBeInViewport();
     const dish = page.getByRole('button', { name: 'تشيز برغر' });
-    await dish.click(); // 2 item opens in place
-    await expect(dish).toHaveAttribute('aria-expanded', 'true');
-    await expect(page.getByText('Cheese Burger', { exact: true }).first()).toBeVisible();
+    await dish.click(); // 2 item pops up
+    const popup = page.getByRole('dialog', { name: 'تشيز برغر' });
+    await expect(popup).toBeVisible();
+    await expect(popup.getByText('Cheese Burger', { exact: true })).toBeVisible();
   });
 
   test('T3 English guest who heard a Turkish name, typed without accents', async ({ page }) => {
