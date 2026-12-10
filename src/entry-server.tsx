@@ -34,6 +34,7 @@ function titleFor(pathname: string, locale: Locale): string {
     const p = menuSnapshot.products.find((x) => x.id === id);
     if (p) return `${pick(p.name)} · TheOne`;
   }
+  if (kind === 'admin') return `${messages[locale]['admin.title']} · TheOne`;
   if (kind === 'info') return `${messages[locale]['info.title']} · TheOne`;
   return `TheOne ${pick(menuSnapshot.branch.branchName)} · ${messages[locale]['menu.backToMenu']}`;
 }
@@ -64,7 +65,7 @@ export async function render(pathname: string): Promise<RenderedPage> {
 export function prerenderPaths(): string[] {
   const paths = ['/'];
   for (const l of LOCALES) {
-    paths.push(`/${l}`, `/${l}/info`);
+    paths.push(`/${l}`, `/${l}/info`, `/${l}/admin`);
     paths.push(`/${l}/menu`);
     for (const p of menuSnapshot.products) paths.push(`/${l}/item/${p.id}`);
   }

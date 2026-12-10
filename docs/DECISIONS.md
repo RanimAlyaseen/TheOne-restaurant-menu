@@ -120,3 +120,19 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 - New `soft-drinks` section under Cold Drinks with Coca-Cola and Sprite, `source.photo: 'owner'` (reported by Ranim, not in the reference photos), `price: null` and a note to ask staff. No other soft drinks or prices until the restaurant gives the list.
 
 **Consequences.** 189 items. Soft drink prices and the rest of the list are an open ask to the restaurant.
+
+## ADR-022: Admin panel with Supabase for menu changes (10 Dec 2026)
+
+**Status:** Supabase chosen by Ranim, 10 Dec 2026. Building and storing data online is approved; going live still needs her go-ahead.
+
+**Context.** Ranim wants the restaurant to manage the menu itself: add an item to a section (name, price, description, photo), change prices, mark an item "not available now", delete it, and run a discount that shows the old price crossed out, visible to guests only once the admin switches it on.
+
+**Decision.**
+
+- Admin changes are a separate layer (`MenuEdits`, `src/domain/edits.ts`) laid over the transcribed menu when it loads (`applyEdits`). The printed data stays untouched and reviewable; a deleted item can be restored.
+- Storage goes through `EditsStore` (`src/data/editsStore.ts`). With `VITE_SUPABASE_URL` and `VITE_SUPABASE_ANON_KEY` set, `SupabaseEditsStore` keeps one row per branch in Postgres and photos in a public bucket, over Supabase's HTTP APIs (no client library in the guest bundle). Without them the panel runs in demo mode (`LocalEditsStore`, password `demo`, this browser only), which protects nothing and says so on screen.
+- Security comes from row-level security (`deploy/supabase/setup.sql`): guests may only read; only signed-in users listed in `public.admins` may update or upload. Sign-ups are switched off. Every record is re-checked in the browser (`parseEdits`) before it is shown.
+- `/:lang/admin` is not linked from the guest menu. Admin-entered prices have `origin: 'admin'`. Added items have `source.photo: 'admin'`; missing EN/AR text falls back to Turkish and is flagged `translationNeedsReview`. Uploaded photos are resized to 800 px and re-encoded (drops GPS metadata) and count as restaurant-owned.
+- Prerendered pages show the printed menu; changes apply right after the page loads. Item pages for added items render in the browser only.
+
+**Consequences.** Online mode needs the CSP to allow the project's Supabase origin (`img-src`, `connect-src`). The admin edits menu data directly, so the "never invent prices" rule now applies to the restaurant's own entries, which are theirs to make.

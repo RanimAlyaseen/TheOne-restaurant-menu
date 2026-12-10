@@ -1,4 +1,5 @@
 import type { MenuImage } from '../domain/types';
+import { isUploadedPhotoUrl } from '../data/onlineConfig';
 
 /** Where an image is used. */
 export type ImageUse = 'group' | 'product';
@@ -13,8 +14,14 @@ export type ImageUse = 'group' | 'product';
 export function imageProblems(image: MenuImage, use: ImageUse): string[] {
   void use;
   const problems: string[] = [];
-  if (!/^\/images\/[a-z0-9/_-]+\.(webp|avif|jpg)$/i.test(image.src)) {
+  const uploaded =
+    /^data:image\/(webp|jpeg);base64,/.test(image.src) || isUploadedPhotoUrl(image.src);
+  if (!uploaded && !/^\/images\/[a-z0-9/_-]+\.(webp|avif|jpg)$/i.test(image.src)) {
     problems.push('src must be a same-origin file under /images/');
+  }
+  // Photos uploaded in the admin panel (ADR-022) are the restaurant's own.
+  if (uploaded && (image.license !== 'restaurant-owned' || image.widths)) {
+    problems.push('uploaded photos must be restaurant-owned single files');
   }
   if (!(image.width > 0 && image.height > 0)) problems.push('width and height are required');
   if (!image.alt.tr || !image.alt.en || !image.alt.ar)

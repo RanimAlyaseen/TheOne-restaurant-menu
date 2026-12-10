@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n/context';
 import { PriceTag } from '../../components/PriceTag';
 import { MenuPhoto } from '../../components/MenuPhoto';
 import { isDisplayable } from '../../lib/images';
+import { UnavailableBadge } from '../../components/UnavailableBadge';
 
 /**
  * A compact menu line: name, original Turkish name (for ordering), a short
@@ -30,10 +31,11 @@ export function ProductRow({
   const description = product.description ? pick(product.description) : null;
   const showOriginal = locale !== 'tr' && product.name.tr !== name;
   const photo = isDisplayable(product.image, 'product') ? product.image : null;
+  const unavailable = product.availability === 'unavailable';
 
   return (
     <article
-      className={`press group relative flex gap-3 ${photo ? 'min-h-32' : ''} rounded-2xl border border-line bg-surface p-3 hover:border-muted/60 focus-within:border-muted/60 sm:gap-4`}
+      className={`press group relative flex gap-3 ${photo ? 'min-h-32' : ''} ${unavailable ? 'opacity-60' : ''} rounded-2xl border border-line bg-surface p-3 hover:border-muted/60 focus-within:border-muted/60 sm:gap-4`}
     >
       <div className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">
         {context && <p className="kicker mb-1 !text-[0.625rem] text-brand-text">{context}</p>}
@@ -56,7 +58,10 @@ export function ProductRow({
           </p>
         )}
         <div className="mt-auto flex flex-wrap items-center gap-2 pt-2.5 empty:hidden">
-          {!(hideMissingPrice && product.price === null) && <PriceTag price={product.price} />}
+          {!(hideMissingPrice && product.price === null) && (
+            <PriceTag price={product.price} offer={product.offerPrice} />
+          )}
+          {unavailable && <UnavailableBadge />}
           {promoLabel && (
             <span className="kicker inline-flex bg-brand px-2 py-0.5 !text-[0.625rem] text-white">
               {promoLabel}
