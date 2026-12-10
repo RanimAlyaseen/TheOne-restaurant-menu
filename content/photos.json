@@ -102,23 +102,6 @@
     "provider": "unsplash"
   },
   {
-    "id": "uCtJy7YavP8",
-    "file": "uCtJy7YavP8.jpg",
-    "use": "cover",
-    "ratio": 1.3333333333333333,
-    "photographer": "Faris Mohammed",
-    "sourceUrl": "https://unsplash.com/photos/uCtJy7YavP8",
-    "license": "Unsplash License",
-    "alt": {
-      "tr": "Buzlu bardakta köpüren gazlı içecek",
-      "en": "A fizzy soft drink with ice in a glass",
-      "ar": "مشروب غازي فوّار مع الثلج في كأس"
-    },
-    "licenseLabel": "Unsplash License",
-    "licenseUrl": "https://unsplash.com/license",
-    "provider": "unsplash"
-  },
-  {
     "id": "Sw7dClRfLk0",
     "file": "Sw7dClRfLk0.jpg",
     "use": "cover",

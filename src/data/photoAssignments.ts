@@ -11,7 +11,7 @@ export const groupPhotos: Record<string, string> = {
   burgers: 'AFX6POIAG-w',
   salads: 'FK-UKNip0pE',
   desserts: 'hszGPnZGB3A',
-  'cold-drinks': 'uCtJy7YavP8',
+  'cold-drinks': 'soda-rawpixel',
   'hot-drinks': '_tLxpvQtrDE',
   nargile: 'Sw7dClRfLk0',
 };

@@ -64,6 +64,8 @@ export function MenuPhoto({
             className={`absolute start-1.5 ${labelAt === 'top' ? 'top-1.5' : 'bottom-1.5'} rounded-md bg-ink/80 px-1.5 py-0.5 text-[0.625rem] leading-tight font-semibold text-cream`}
           >
             {t('image.example')}
+            {/* Freepik's free licence requires a visible credit next to the photo. */}
+            {image.license === 'freepik' && ` · ${t('image.credit', { credit: image.credit })}`}
             <span className="sr-only">. {t('image.exampleNote')}</span>
           </figcaption>
         ) : (
