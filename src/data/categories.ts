@@ -124,7 +124,11 @@ export const groups: CategoryGroup[] = [
     12,
     'cold',
     ['Soğuk İçecekler', 'Cold Drinks', 'مشروبات باردة'],
-    ['Soğuk kahveler ve meşrubatlar', 'Iced coffees and soft drinks', 'قهوة مثلجة ومشروبات غازية'],
+    [
+      'Soğuk kahveler ve gazlı içecekler',
+      'Iced coffees and fizzy drinks',
+      'قهوة مثلجة ومشروبات غازية',
+    ],
   ),
   g(
     'nargile',
@@ -274,10 +278,10 @@ export const categories: Category[] = [
     id: 'soft-drinks',
     groupId: 'cold-drinks',
     order: 2,
-    name: t('Meşrubatlar', 'Soft Drinks', 'مشروبات غازية'),
+    name: t('Gazlı İçecekler', 'Fizzy Drinks', 'مشروبات غازية'),
     note: t(
-      'Meşrubat çeşitleri ve fiyatları için lütfen personele sorunuz.',
-      'Please ask the staff for the full list of soft drinks and prices.',
+      'Gazlı içecek çeşitleri ve fiyatları için lütfen personele sorunuz.',
+      'Please ask the staff for the full list of fizzy drinks and prices.',
       'يرجى سؤال الموظفين عن قائمة المشروبات الغازية وأسعارها.',
     ),
   },
