@@ -36,7 +36,7 @@ export const groups: CategoryGroup[] = [
   g(
     'starters',
     2,
-    'quick',
+    'fries',
     ['Başlangıç & Atıştırmalık', 'Starters & Snacks', 'مقبلات ووجبات خفيفة'],
     [
       'Paylaşmalık ve atıştırmalık tabaklar',
@@ -61,7 +61,7 @@ export const groups: CategoryGroup[] = [
   g(
     'wraps',
     5,
-    'quick',
+    'wrap',
     ['Wrap & Sandviç', 'Wraps & Sandwiches', 'راب وسندويشات'],
     [
       'Sandviç, wrap, quesadilla, fajita',
@@ -72,28 +72,28 @@ export const groups: CategoryGroup[] = [
   g(
     'chicken',
     7,
-    'mains',
+    'chicken',
     ['Tavuk Yemekleri', 'Chicken Dishes', 'أطباق الدجاج'],
     ['Tavuk yemekleri', 'Chicken dishes', 'أطباق الدجاج'],
   ),
   g(
     'grill',
     8,
-    'mains',
+    'grill',
     ['Et & Izgara', 'Meat & Grill', 'لحوم ومشاوي'],
     ['Kırmızı et ve ızgara', 'Steak and grill', 'لحم أحمر ومشاوي'],
   ),
   g(
     'pasta',
     9,
-    'mains',
+    'pasta',
     ['Makarna & Noodle', 'Pasta & Noodles', 'معكرونة ونودلز'],
     ['Makarna, mantı, noodle', 'Pasta, mantı, noodles', 'معكرونة، مانتي، نودلز'],
   ),
   g(
     'pizza',
     6,
-    'mains',
+    'pizza',
     ['Pizza & Pide', 'Pizza & Pide', 'بيتزا وبيده'],
     ['Pizza ve pide', 'Pizza and pide', 'بيتزا وبيده'],
   ),
@@ -122,7 +122,7 @@ export const groups: CategoryGroup[] = [
   g(
     'cold-drinks',
     12,
-    'drinks',
+    'cold',
     ['Soğuk İçecekler', 'Cold Drinks', 'مشروبات باردة'],
     ['Soğuk kahveler ve meşrubatlar', 'Iced coffees and soft drinks', 'قهوة مثلجة ومشروبات غازية'],
   ),
