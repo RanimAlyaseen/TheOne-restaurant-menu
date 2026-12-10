@@ -320,28 +320,10 @@ html[data-theme='dark'] {
   }
 }
 
-/* Diner check (Ranim, 10 Dec 2026, ADR-024): red gingham strips, a check square before section names and a light food-icon pattern.
-   Black + red only. */
-:root {
-  --check: repeating-conic-gradient(var(--color-brand) 0 25%, transparent 0 50%) 0 0 / 10px 10px;
-}
+/* Signature details (Ranim, 10 Dec 2026, ADR-024): black + red only, a food
+   icon per group and a faint food-icon pattern. Prototype motifs below. */
 header[data-sticky-bar] {
-  border-bottom: 0 !important;
-}
-header[data-sticky-bar]::after {
-  content: '';
-  display: block;
-  height: 6px;
-  background: var(--check);
-}
-.group-banner::before {
-  content: '';
-  position: absolute;
-  inset-inline: 0;
-  bottom: 0;
-  height: 10px;
-  background: repeating-conic-gradient(#fff 0 25%, var(--color-brand) 0 50%) 0 0 / 10px 10px;
-  z-index: 2;
+  border-bottom: 3px solid var(--color-brand) !important;
 }
 .sec-title.menu-sec,
 :where(html[data-theme='dark']) .sec-title.menu-sec {
@@ -352,16 +334,89 @@ header[data-sticky-bar]::after {
   border-radius: 0;
   padding: 0 0 0.4rem;
 }
-.sec-title.menu-sec::before {
+
+/* A · Wave: a hand-drawn red wave under the header, the banners and titles. */
+html[data-touch='wave'] header[data-sticky-bar] {
+  border-bottom: 0 !important;
+}
+html[data-touch='wave'] header[data-sticky-bar]::after {
+  content: '';
+  display: block;
+  height: 8px;
+  background: url('/wave.svg') 0 0 / 24px 8px repeat-x;
+}
+html[data-touch='wave'] .sec-title.menu-sec {
+  border-bottom: 0;
+  padding-bottom: 0.9rem;
+  background: url('/wave.svg') 0 100% / 24px 8px repeat-x;
+}
+html[data-touch='wave'] .group-banner::before {
+  content: '';
+  position: absolute;
+  inset-inline: 0;
+  bottom: 0;
+  height: 8px;
+  z-index: 2;
+  background: url('/wave-white.svg') 0 0 / 24px 8px repeat-x;
+}
+
+/* B · TheOne's heart: a small red heart as the house mark. */
+html[data-touch='heart'] .sec-title.menu-sec::before {
   display: block;
   content: '';
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   flex: none;
-  background: var(--check);
-  background-size: 7px 7px;
-  outline: 1px solid var(--color-brand);
+  background: url('/heart.svg') center / contain no-repeat;
 }
+html[data-touch='heart'] header[data-sticky-bar] {
+  border-bottom: 1px solid var(--color-brand) !important;
+  box-shadow:
+    0 3px 0 -1px var(--color-ink),
+    0 4px 0 -1px var(--color-brand);
+}
+html[data-touch='heart'] .group-banner::before {
+  content: '';
+  position: absolute;
+  top: 12px;
+  inset-inline-end: 12px;
+  width: 26px;
+  height: 26px;
+  z-index: 2;
+  background: url('/heart-white.svg') center / contain no-repeat;
+}
+
+/* C · Ribbon: section names on a red ribbon with a notched tail. */
+html[data-touch='ribbon'] .sec-title.menu-sec {
+  display: inline-flex;
+  color: #fff;
+  background: var(--color-brand);
+  border: 0;
+  padding: 0.45rem 1.6rem 0.45rem 0.9rem;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 12px) 50%, 100% 100%, 0 100%);
+}
+:where(html[dir='rtl'][data-touch='ribbon']) .sec-title.menu-sec {
+  padding: 0.45rem 0.9rem 0.45rem 1.6rem;
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 12px 50%);
+}
+html[data-touch='ribbon'] header[data-sticky-bar] {
+  border-bottom: 4px solid var(--color-brand) !important;
+  box-shadow:
+    0 3px 0 0 var(--color-ink),
+    0 5px 0 0 var(--color-brand);
+}
+html[data-touch='ribbon'] .group-banner::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  inset-inline-start: 18px;
+  width: 22px;
+  height: 34px;
+  z-index: 2;
+  background: var(--color-brand);
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 75%, 0 100%);
+}
+
 /* Food-icon pattern: a tiled red line drawing, kept faint behind text. */
 .pattern {
   position: relative;
