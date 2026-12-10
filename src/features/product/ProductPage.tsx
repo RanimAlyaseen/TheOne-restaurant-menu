@@ -1,8 +1,10 @@
 import { useEffect } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
+import { useMenuState } from '../../app/menuContext';
 import { Icon } from '../../components/Icon';
 import { MenuGate } from '../../components/MenuGate';
 import { PriceTag } from '../../components/PriceTag';
+import { UnavailableBadge } from '../../components/UnavailableBadge';
 import type { MenuSnapshot } from '../../domain/types';
 import { useI18n } from '../../i18n/context';
 import { MenuPhoto } from '../../components/MenuPhoto';
@@ -28,12 +30,23 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const product = findProduct(menu, productId);
   const category = product && findCategory(menu, product.categoryId);
   const group = category && findGroup(menu, category.groupId);
+  const { editsReady } = useMenuState();
 
   useEffect(() => {
     if (product) document.title = `${pick(product.name)} · TheOne`;
   }, [product, pick]);
 
-  if (!product || !category || !group) return <NotFoundPage />;
+  if (!product || !category || !group) {
+    // An item added in the admin panel arrives with the saved changes.
+    if (!editsReady && productId.startsWith('admin-')) {
+      return (
+        <p role="status" className="mx-auto max-w-6xl px-4 py-16 text-center text-muted">
+          {t('loading')}
+        </p>
+      );
+    }
+    return <NotFoundPage />;
+  }
 
   const promos = livePromotions(menu.promotions, menu.branch.id).filter((p) =>
     p.productIds.includes(product.id),
@@ -85,9 +98,14 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
               <bdi>{product.name.tr}</bdi>
             </p>
           )}
+          {product.availability === 'unavailable' && (
+            <div className="mt-3">
+              <UnavailableBadge />
+            </div>
+          )}
           {!(product.price === null && category.note) && (
             <div className="mt-4">
-              <PriceTag price={product.price} size="lg" />
+              <PriceTag price={product.price} offer={product.offerPrice} size="lg" />
             </div>
           )}
         </header>

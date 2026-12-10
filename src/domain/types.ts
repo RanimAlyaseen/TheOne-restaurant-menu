@@ -15,9 +15,10 @@ export type LocalizedText = Record<Locale, string>;
 
 /**
  * Identifier of one of the 15 reference photographs (P01 … P15), or `owner`
- * for an item Ranim reported that is not in those photos (ADR-021).
+ * for an item Ranim reported that is not in those photos (ADR-021), or `admin`
+ * for an item added in the admin panel (ADR-025).
  */
-export type SourcePhotoId = `P${string}` | 'owner';
+export type SourcePhotoId = `P${string}` | 'owner' | 'admin';
 
 /**
  * How trustworthy a value is.
@@ -27,7 +28,7 @@ export type SourcePhotoId = `P${string}` | 'owner';
 export type VerificationStatus = 'transcribed' | 'verified';
 
 /** Where a price was read from on the photographed menu. */
-export type PriceOrigin = 'printed' | 'handwritten-sticker';
+export type PriceOrigin = 'printed' | 'handwritten-sticker' | 'admin';
 
 export type Confidence = 'high' | 'medium' | 'low';
 
@@ -100,6 +101,11 @@ export interface Product {
   allergens?: string[];
   /** Only when the restaurant says the item is new; shown in the home "New" row. */
   isNew?: boolean;
+  /**
+   * Discounted price in whole TRY, set and switched on in the admin panel
+   * (ADR-025). When present, guests see `price` crossed out next to it.
+   */
+  offerPrice?: number;
 }
 
 export interface Category {

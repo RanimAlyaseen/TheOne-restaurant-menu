@@ -6,6 +6,7 @@ import { HomePage } from '../features/menu/HomePage';
 import { GroupRedirect, MenuPage } from '../features/menu/MenuPage';
 import { ProductPage } from '../features/product/ProductPage';
 import { InfoPage } from '../features/info/InfoPage';
+import { AdminPage } from '../features/admin/AdminPage';
 import { NotFoundPage } from '../features/menu/NotFoundPage';
 
 export const routes: RouteObject[] = [
@@ -22,6 +23,7 @@ export const routes: RouteObject[] = [
           { path: 'menu/:groupId', element: <GroupRedirect /> },
           { path: 'item/:productId', element: <ProductPage /> },
           { path: 'info', element: <InfoPage /> },
+          { path: 'admin', element: <AdminPage /> },
           { path: '*', element: <NotFoundPage /> },
         ],
       },

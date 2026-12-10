@@ -43,6 +43,22 @@ test.describe('automated accessibility (axe, WCAG 2.2 A/AA rules)', () => {
     });
   }
 
+  test('no detectable violations in the admin panel (demo sign-in, add form open)', async ({
+    page,
+  }) => {
+    await page.goto('/en/admin');
+    await page.getByLabel('Password').fill('demo');
+    await page.getByRole('button', { name: 'Sign in' }).click();
+    await page.getByRole('button', { name: '+ Add item' }).click();
+    await expect(page.getByTestId('add-item-form')).toBeVisible();
+    const results = await new AxeBuilder({ page })
+      .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'wcag22aa'])
+      .analyze();
+    expect(results.violations.map((v) => `${v.id}: ${v.nodes.length} node(s) — ${v.help}`)).toEqual(
+      [],
+    );
+  });
+
   test('reduced motion is respected', async ({ page }) => {
     await page.emulateMedia({ reducedMotion: 'reduce' });
     await page.goto('/en/menu/breakfast');
