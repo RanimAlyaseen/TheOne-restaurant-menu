@@ -54,7 +54,7 @@ export function MenuIndex({ groups }: { groups: GroupView[] }) {
               )}
               <span
                 aria-hidden="true"
-                className="absolute inset-x-0 bottom-0 h-3/4 bg-gradient-to-t from-black from-15% via-black/70 via-45% to-transparent"
+                className="absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-black/90 via-black/45 to-transparent"
               />
               <span className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-2 p-3 sm:p-4">
                 <span className="tile-name !text-[1.25rem] !leading-[1.05] text-white sm:!text-2xl">
