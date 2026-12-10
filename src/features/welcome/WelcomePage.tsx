@@ -66,54 +66,56 @@ function Welcome() {
           <span lang="en">&nbsp;{messages.en['concept.badge']}</span>
         </p>
 
-        {/* Choices sit low on phones, within thumb reach. */}
-        <fieldset className="mt-auto pt-10 md:mt-10 md:pt-0">
-          <legend className="sr-only">
-            {messages.tr['language.label']} · <span lang="en">Language</span> ·{' '}
-            <span lang="ar">اللغة</span>
-          </legend>
-          {/* Just the three languages, no captions (Ranim, 10 Dec 2026). */}
-          <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1">
-            {LOCALES.map((l) => {
-              const on = choice === l;
-              return (
-                <label
-                  key={l}
-                  lang={LOCALE_META[l].htmlLang}
-                  dir={LOCALE_META[l].dir}
-                  className={`press grid min-h-14 cursor-pointer place-items-center rounded-xl px-1 text-center text-base font-bold transition-colors has-focus-visible:outline-3 has-focus-visible:outline-amber ${
-                    on ? 'bg-cream text-ink' : 'text-muted hover:text-cream'
-                  }`}
-                >
-                  <input
-                    type="radio"
-                    name="language"
-                    value={l}
-                    checked={on}
-                    onChange={() => setChoice(l)}
-                    className="sr-only"
-                  />
-                  {LOCALE_META[l].nativeName}
-                </label>
-              );
-            })}
-          </div>
-        </fieldset>
+        {/* Choices sit in the middle of the free space (Ranim, 10 Dec 2026). */}
+        <div className="my-auto py-8 md:my-0 md:py-0 md:pt-10">
+          <fieldset>
+            <legend className="sr-only">
+              {messages.tr['language.label']} · <span lang="en">Language</span> ·{' '}
+              <span lang="ar">اللغة</span>
+            </legend>
+            {/* Just the three languages, no captions (Ranim, 10 Dec 2026). */}
+            <div className="grid grid-cols-3 gap-1 rounded-2xl border border-line bg-surface p-1">
+              {LOCALES.map((l) => {
+                const on = choice === l;
+                return (
+                  <label
+                    key={l}
+                    lang={LOCALE_META[l].htmlLang}
+                    dir={LOCALE_META[l].dir}
+                    className={`press grid min-h-14 cursor-pointer place-items-center rounded-xl px-1 text-center text-base font-bold transition-colors has-focus-visible:outline-3 has-focus-visible:outline-amber ${
+                      on ? 'bg-cream text-ink' : 'text-muted hover:text-cream'
+                    }`}
+                  >
+                    <input
+                      type="radio"
+                      name="language"
+                      value={l}
+                      checked={on}
+                      onChange={() => setChoice(l)}
+                      className="sr-only"
+                    />
+                    {LOCALE_META[l].nativeName}
+                  </label>
+                );
+              })}
+            </div>
+          </fieldset>
 
-        <a
-          href={`/${choice}`}
-          lang={LOCALE_META[choice].htmlLang}
-          dir={LOCALE_META[choice].dir}
-          onClick={(e) => {
-            e.preventDefault();
-            storeLocale(choice);
-            navigate(`/${choice}`);
-          }}
-          className="press mt-4 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-lg font-bold text-white hover:bg-brand-strong"
-        >
-          {messages[choice]['welcome.open']}
-          <Icon name="chevron" className="size-5 rtl:rotate-180" />
-        </a>
+          <a
+            href={`/${choice}`}
+            lang={LOCALE_META[choice].htmlLang}
+            dir={LOCALE_META[choice].dir}
+            onClick={(e) => {
+              e.preventDefault();
+              storeLocale(choice);
+              navigate(`/${choice}`);
+            }}
+            className="press mt-4 flex min-h-14 items-center justify-center gap-2 rounded-2xl bg-brand px-5 text-lg font-bold text-white hover:bg-brand-strong"
+          >
+            {messages[choice]['welcome.open']}
+            <Icon name="chevron" className="size-5 rtl:rotate-180" />
+          </a>
+        </div>
       </div>
     </main>
   );
