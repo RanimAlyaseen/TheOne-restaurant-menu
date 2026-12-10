@@ -127,4 +127,4 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 
 **Decision.** Either host works from `main`. Vercel uses `vercel.json` (same build, clean URLs, the same headers). Railway uses a Docker service: Node 22 builds and prerenders the site and runs `check:dist`, then Caddy serves `dist/` with the headers from `public/_headers` (`deploy/railway/Caddyfile`), clean URLs (`/tr` → `tr.html`) and `404.html` for unknown paths. The site is public on a `*.up.railway.app` address; pages stay `noindex`. Prices are still transcribed and unconfirmed by the restaurant, and photos are labelled illustrative.
 
-**Consequences.** Every push to `main` redeploys. Rollback: redeploy an earlier deployment in Railway, or remove the service.
+**Consequences.** Live on Vercel as https://theone-menu.vercel.app. Since 10 Dec 2026 the Vercel project is connected to this repo (production branch `deploy/railway`), so every push there redeploys; the first manual CLI deploys were blocked by Vercel's commit-author check. On Railway, every push to `main` would redeploy. Rollback: redeploy an earlier deployment in Railway, or remove the service.
