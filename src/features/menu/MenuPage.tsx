@@ -24,7 +24,11 @@ function Menu({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   useEffect(() => {
     if (!hash) return;
     const id = decodeURIComponent(hash.slice(1));
-    const frame = requestAnimationFrame(() => scrollBelowBars(id));
+    // Two frames: on a fresh page load, scroll restoration runs after the first
+    // one and would otherwise put the page back at the top.
+    let frame = requestAnimationFrame(() => {
+      frame = requestAnimationFrame(() => scrollBelowBars(id));
+    });
     return () => cancelAnimationFrame(frame);
   }, [hash]);
 
@@ -41,8 +45,16 @@ function Menu({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
 }
 
 /** Old category links (/:lang/menu/:groupId) open the one-page menu at that group. */
+/** Group ids from before ADR-021, so old links still land somewhere sensible. */
+const OLD_GROUPS: Record<string, string> = {
+  quick: 'starters',
+  mains: 'chicken',
+  drinks: 'hot-drinks',
+};
+
 export function GroupRedirect() {
-  const { lang, groupId } = useParams();
+  const { lang, groupId: raw } = useParams();
+  const groupId = (raw && OLD_GROUPS[raw]) ?? raw;
   return (
     <MenuGate>
       {(_menu, groups) =>

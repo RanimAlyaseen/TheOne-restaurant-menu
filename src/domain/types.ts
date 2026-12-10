@@ -13,8 +13,11 @@ export const DEFAULT_LOCALE: Locale = 'tr';
 /** Text that exists in every supported locale. Turkish is the source language. */
 export type LocalizedText = Record<Locale, string>;
 
-/** Identifier of one of the 15 reference photographs (P01 … P15). */
-export type SourcePhotoId = `P${string}`;
+/**
+ * Identifier of one of the 15 reference photographs (P01 … P15), or `owner`
+ * for an item Ranim reported that is not in those photos (ADR-021).
+ */
+export type SourcePhotoId = `P${string}` | 'owner';
 
 /**
  * How trustworthy a value is.

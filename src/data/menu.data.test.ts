@@ -55,13 +55,17 @@ describe('menu dataset integrity', () => {
     for (const p of m.products) expect(p.price?.verification ?? 'transcribed').toBe('transcribed');
   });
 
-  it('traces every product to one of the 15 source photos', () => {
-    for (const p of m.products) expect(p.source.photo, p.id).toMatch(/^P(0[1-9]|1[0-5])$/);
+  it('traces every product to one of the 15 source photos, or to Ranim for owner-reported items', () => {
+    for (const p of m.products) {
+      expect(p.source.photo, p.id).toMatch(/^(P(0[1-9]|1[0-5])|owner)$/);
+      // Owner-reported items never carry a price until the restaurant confirms it.
+      if (p.source.photo === 'owner') expect(p.price, p.id).toBeNull();
+    }
   });
 
-  it('lists only nargile without prices', () => {
+  it('lists only nargile and owner-reported soft drinks without prices', () => {
     const unpriced = m.products.filter((p) => p.price === null);
-    expect(unpriced.every((p) => p.categoryId === 'nargile')).toBe(true);
+    for (const p of unpriced) expect(['nargile', 'soft-drinks'], p.id).toContain(p.categoryId);
   });
 
   it('does not claim allergens without approval', () => {
@@ -77,7 +81,7 @@ describe('menu dataset integrity', () => {
 
   it('labels every dish photo and drops the ones rejected in the audit (ADR-016, ADR-017)', () => {
     for (const p of m.products) {
-      if (rejectedPhotos[p.id]) {
+      if (rejectedPhotos[p.id] || p.source.photo === 'owner') {
         expect(p.image, p.id).toBeUndefined();
         continue;
       }
@@ -107,7 +111,7 @@ describe('menu dataset integrity', () => {
   });
 
   it('matches the expected item count from the extraction log', () => {
-    expect(m.products.length).toMatchInlineSnapshot(`187`);
+    expect(m.products.length).toMatchInlineSnapshot(`189`);
   });
 
   it('matches the reconciled counts in docs/DATA-SOURCES.md', () => {
@@ -127,11 +131,11 @@ describe('menu dataset integrity', () => {
       printed: 140,
       sticker: 40,
       stickerLowConfidence: 1,
-      noPrice: 7,
+      noPrice: 9,
       noDescription: 0,
-      writtenDescription: 70,
+      writtenDescription: 72,
       translationReview: 20,
-      sourcePhotos: 13,
+      sourcePhotos: 14,
     });
   });
 

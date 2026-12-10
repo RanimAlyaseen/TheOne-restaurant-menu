@@ -33,13 +33,20 @@ function jump(e: React.MouseEvent<HTMLAnchorElement>, id: string) {
 
 /**
  * The menu on one scroll (Ranim, Dec 2026): every dish, group by group. Phones
- * get a sticky row of section tabs under the header; wide screens a sticky side
- * menu. Both follow the scroll and jump to a section on tap.
+ * get a sticky row of group tabs under the header, so the other groups are one
+ * tap away (ADR-021); wide screens a sticky side menu. Both follow the scroll
+ * and jump on tap.
  */
 export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   const { locale, pick, t } = useI18n();
   const [active, setActive] = useState<string | null>(null);
   const tabsRef = useRef<HTMLUListElement>(null);
+  const groupOfSection = useMemo(() => {
+    const map = new Map<string, string>();
+    for (const g of groups) for (const s of g.sections) map.set(`m-${s.category.id}`, g.group.id);
+    return map;
+  }, [groups]);
+  const activeGroup = (active && groupOfSection.get(active)) ?? groups[0]?.group.id;
 
   // Keep the active phone tab visible in its row.
   useEffect(() => {
@@ -53,7 +60,7 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
       left: tabBox.left + tabBox.width / 2 - (rowBox.left + rowBox.width / 2),
       behavior: 'smooth',
     });
-  }, [active]);
+  }, [activeGroup]);
 
   const promoLabelByProduct = useMemo(() => {
     const map = new Map<string, string>();
@@ -102,26 +109,24 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
         className="sticky top-[var(--header-h,3.5rem)] z-20 border-b border-line bg-ink/95 backdrop-blur lg:hidden"
       >
         <ul ref={tabsRef} className="scroller flex gap-2 overflow-x-auto px-4 py-2.5 sm:px-6">
-          {groups.flatMap((g) =>
-            g.sections.map((s) => {
-              const id = `m-${s.category.id}`;
-              const on = (active ?? `m-${groups[0]?.sections[0]?.category.id}`) === id;
-              return (
-                <li key={id} className="shrink-0">
-                  <a
-                    href={`#${id}`}
-                    onClick={(e) => jump(e, id)}
-                    aria-current={on ? 'location' : undefined}
-                    className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap ${
-                      on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
-                    }`}
-                  >
-                    {pick(s.category.name)}
-                  </a>
-                </li>
-              );
-            }),
-          )}
+          {groups.map((g) => {
+            const id = `g-${g.group.id}`;
+            const on = activeGroup === g.group.id;
+            return (
+              <li key={id} className="shrink-0">
+                <a
+                  href={`#${id}`}
+                  onClick={(e) => jump(e, id)}
+                  aria-current={on ? 'location' : undefined}
+                  className={`inline-flex min-h-10 items-center rounded-full px-4 text-sm font-semibold whitespace-nowrap ${
+                    on ? 'bg-brand text-white' : 'border border-line text-muted hover:text-cream'
+                  }`}
+                >
+                  {pick(g.group.name)}
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </nav>
 
@@ -134,31 +139,38 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                 <a
                   href={`#g-${g.group.id}`}
                   onClick={(e) => jump(e, `g-${g.group.id}`)}
-                  className="tile-name block !text-xl text-cream hover:text-brand-text"
+                  aria-current={
+                    g.sections.length === 1 && active === `m-${g.sections[0]!.category.id}`
+                      ? 'location'
+                      : undefined
+                  }
+                  className="tile-name block !text-xl text-cream hover:text-brand-text aria-[current=location]:text-brand-text"
                 >
                   {pick(g.group.name)}
                 </a>
-                <ul className="mt-1.5 border-s border-line">
-                  {g.sections.map((s) => {
-                    const on = active === `m-${s.category.id}`;
-                    return (
-                      <li key={s.category.id}>
-                        <a
-                          href={`#m-${s.category.id}`}
-                          onClick={(e) => jump(e, `m-${s.category.id}`)}
-                          aria-current={on ? 'location' : undefined}
-                          className={`-ms-px block border-s-2 py-1 ps-3 text-sm ${
-                            on
-                              ? 'border-brand font-semibold text-cream'
-                              : 'border-transparent text-muted hover:text-cream'
-                          }`}
-                        >
-                          {pick(s.category.name)}
-                        </a>
-                      </li>
-                    );
-                  })}
-                </ul>
+                {g.sections.length > 1 && (
+                  <ul className="mt-1.5 border-s border-line">
+                    {g.sections.map((s) => {
+                      const on = active === `m-${s.category.id}`;
+                      return (
+                        <li key={s.category.id}>
+                          <a
+                            href={`#m-${s.category.id}`}
+                            onClick={(e) => jump(e, `m-${s.category.id}`)}
+                            aria-current={on ? 'location' : undefined}
+                            className={`-ms-px block border-s-2 py-1 ps-3 text-sm ${
+                              on
+                                ? 'border-brand font-semibold text-cream'
+                                : 'border-transparent text-muted hover:text-cream'
+                            }`}
+                          >
+                            {pick(s.category.name)}
+                          </a>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
               </li>
             ))}
           </ol>
@@ -198,9 +210,14 @@ export function OnePageMenu({ menu, groups }: { menu: MenuSnapshot; groups: Grou
                 key={s.category.id}
                 id={`m-${s.category.id}`}
                 aria-labelledby={`mh-${s.category.id}`}
-                className="mt-6 lg:mt-7"
+                className={g.sections.length > 1 ? 'mt-6 lg:mt-7' : 'mt-4 lg:mt-5'}
               >
-                <h3 id={`mh-${s.category.id}`} tabIndex={-1} className="sec-title outline-none">
+                {/* A group with one section already says its name in the h2. */}
+                <h3
+                  id={`mh-${s.category.id}`}
+                  tabIndex={-1}
+                  className={g.sections.length > 1 ? 'sec-title outline-none' : 'sr-only'}
+                >
                   {pick(s.category.name)}
                 </h3>
                 {s.category.note && (

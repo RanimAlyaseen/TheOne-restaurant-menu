@@ -19,10 +19,10 @@ test.describe('product-finding tasks', () => {
   test('T2 Arabic guest: find the cheeseburger by browsing (2 taps)', async ({ page }) => {
     await page.goto('/ar');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
-    await page.getByRole('link', { name: 'برغر', exact: true }).click(); // 1 Burgers card
-    await expect(page).toHaveURL(/\/ar\/menu#m-burgers$/);
+    await page.getByRole('link', { name: 'البرغر', exact: true }).click(); // 1 Burgers card
+    await expect(page).toHaveURL(/\/ar\/menu#g-burgers$/);
     await expect(
-      page.getByRole('heading', { level: 3, name: 'برغر', exact: true }),
+      page.getByRole('heading', { level: 2, name: 'البرغر', exact: true }),
     ).toBeInViewport();
     await page.getByRole('link', { name: 'تشيز برغر' }).click(); // 2 item
     await expect(page.getByRole('heading', { level: 1, name: 'تشيز برغر' })).toBeVisible();
@@ -49,15 +49,15 @@ test.describe('product-finding tasks', () => {
     await page.goto('/');
     await expect(page.getByRole('radio', { name: /English/ })).toBeChecked();
     await page.getByRole('link', { name: /Go to menu/ }).click();
-    await expect(page.getByRole('link', { name: 'Breakfast Plates' })).toBeInViewport();
+    await expect(page.getByRole('link', { name: 'Breakfast', exact: true })).toBeInViewport();
   });
 
   test('T6 keyboard only: from home to a dessert price without a mouse', async ({ page }) => {
     await page.goto('/en');
-    await page.getByRole('link', { name: 'Cakes & Sweets' }).focus();
+    await page.getByRole('link', { name: 'Desserts', exact: true }).focus();
     await page.keyboard.press('Enter');
-    await expect(page).toHaveURL(/\/en\/menu#m-cakes$/);
-    await expect(page.getByRole('heading', { level: 3, name: 'Cakes & Sweets' })).toBeInViewport();
+    await expect(page).toHaveURL(/\/en\/menu#g-desserts$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Desserts' })).toBeInViewport();
     await expect(
       page.getByRole('region', { name: 'Cakes & Sweets' }).getByRole('article').first(),
     ).toContainText('₺');

@@ -10,11 +10,11 @@ test.describe('desktop one-page menu', () => {
     await page.goto('/ar/menu');
     await expect(page.locator('html')).toHaveAttribute('dir', 'rtl');
     const nav = page.getByRole('navigation', { name: 'تصفّح القائمة' });
-    await nav.getByRole('link', { name: 'برغر', exact: true }).click(); // 1
+    await nav.getByRole('link', { name: 'البرغر', exact: true }).click(); // 1
     await expect(
-      page.getByRole('heading', { level: 3, name: 'برغر', exact: true }),
+      page.getByRole('heading', { level: 2, name: 'البرغر', exact: true }),
     ).toBeInViewport();
-    await expect(nav.getByRole('link', { name: 'برغر', exact: true })).toHaveAttribute(
+    await expect(nav.getByRole('link', { name: 'البرغر', exact: true })).toHaveAttribute(
       'aria-current',
       'location',
     );
@@ -40,13 +40,20 @@ test.describe('desktop one-page menu', () => {
     await page.goto('/tr/menu');
     for (const name of [
       'Kahvaltı',
-      'Atıştırmalıklar',
-      'Ana Yemekler',
+      'Başlangıç & Atıştırmalık',
+      'Salatalar',
+      'Burgerler',
+      'Wrap & Sandviç',
+      'Tavuk Yemekleri',
+      'Et & Izgara',
+      'Makarna & Noodle',
+      'Pizza & Pide',
       'Tatlılar',
-      'İçecekler',
+      'Sıcak İçecekler',
+      'Soğuk İçecekler',
       'Nargile',
     ])
       await expect(page.getByRole('heading', { level: 2, name, exact: true })).toBeAttached();
-    await expect(page.locator('section[id^="m-"] article')).toHaveCount(187);
+    await expect(page.locator('section[id^="m-"] article')).toHaveCount(189);
   });
 });

@@ -107,3 +107,16 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 **Status:** accepted by Ranim, 10 Dec 2026. Refines ADR-019.
 **Decision:** Every visit opens on the welcome page: pick a language (a saved choice is preselected), then "Open the menu". The landing page (`/:lang`) shows greeting, search and campaigns, then every section as a square photo card grouped by Breakfast, Quick Bites, Main Dishes (steak, chicken, pasta, noodles, pizza, pide), Salads, Desserts, Drinks (tea, Turkish coffee, hot coffee, hot chocolate, cold coffee) and Nargile. A card opens the one-page menu (`/:lang/menu#m-<section>`) at that section. The menu has section tabs under the sticky header on phones and tablets, and a side menu on wide screens. The header has search, a Home button and one language button that opens a list (instead of TR/EN/AR side by side). Old category links (`/:lang/menu/:group`) open the menu at that group.
 **Consequences:** Category pages are gone. Returning visitors take one extra tap (the welcome page). Section jumps compute the offset from the visible sticky bars (`data-sticky-bar`).
+
+## ADR-021: Thirteen groups in Ranim's order, group cards, soft drinks (10 Dec 2026)
+
+**Context.** Ranim: burgers are not snacks; the landing had too many cards; sauces/extras must not come last; the menu is missing soft drinks (Coca-Cola, Sprite and others; not Mirinda).
+
+**Decision.**
+
+- Groups, in order: Breakfast, Starters & Snacks, Salads, Burgers, Wraps & Sandwiches, Chicken Dishes, Meat & Grill, Pasta & Noodles, Pizza & Pide, Desserts, Hot Drinks, Cold Drinks, Nargile. Old group links (`quick`, `mains`, `drinks`) redirect to the nearest new group.
+- The landing shows one big square card per group (13 instead of 31). A card opens `/:lang/menu#g-<group>`.
+- The phone tab bar lists groups, not sections, so every other group is one tap away. A group with one section hides the repeated section title (kept for screen readers).
+- New `soft-drinks` section under Cold Drinks with Coca-Cola and Sprite, `source.photo: 'owner'` (reported by Ranim, not in the reference photos), `price: null` and a note to ask staff. No other soft drinks or prices until the restaurant gives the list.
+
+**Consequences.** 189 items. Soft drink prices and the rest of the list are an open ask to the restaurant.

@@ -3,87 +3,136 @@ import type { Category, CategoryGroup } from '../domain/types';
 /**
  * Digital information architecture.
  * The printed menu has ~30 sections spread over 15 pages. Here they are grouped
- * into 7 top-level groups so customers make one obvious choice first.
- * See docs/UX-STRATEGY.md §Information architecture for the mapping rationale.
+ * into 13 top-level groups in the order Ranim set on 10 Dec 2026 (ADR-021):
+ * breakfast first, then starters, salads, burgers, wraps, chicken, grill,
+ * pasta, pizza, desserts, hot drinks, cold drinks, nargile.
  */
+const g = (
+  id: string,
+  order: number,
+  icon: CategoryGroup['icon'],
+  name: [string, string, string],
+  hint: [string, string, string],
+): CategoryGroup => ({
+  id,
+  order,
+  icon,
+  name: { tr: name[0], en: name[1], ar: name[2] },
+  hint: { tr: hint[0], en: hint[1], ar: hint[2] },
+});
+
 export const groups: CategoryGroup[] = [
-  {
-    id: 'breakfast',
-    order: 1,
-    icon: 'breakfast',
-    name: { tr: 'Kahvaltı', en: 'Breakfast', ar: 'الفطور' },
-    hint: {
-      tr: 'Tabaklar, yumurta, menemen, tost, gözleme',
-      en: 'Plates, eggs, menemen, toasties, gözleme',
-      ar: 'أطباق، بيض، منمن، توست، غوزلمة',
-    },
-  },
-  {
-    id: 'mains',
-    order: 3,
-    icon: 'mains',
-    name: { tr: 'Ana Yemekler', en: 'Main Dishes', ar: 'الأطباق الرئيسية' },
-    hint: {
-      tr: 'Et, tavuk, makarna, pizza, pide',
-      en: 'Steak & grill, chicken, pasta, pizza, pide',
-      ar: 'لحوم ومشاوي، دجاج، معكرونة، بيتزا، بيده',
-    },
-  },
-  {
-    id: 'quick',
-    order: 2,
-    icon: 'quick',
-    name: { tr: 'Atıştırmalıklar', en: 'Quick Bites', ar: 'وجبات سريعة' },
-    hint: {
-      tr: 'Başlangıç, burger, sandviç, wrap, fajita',
-      en: 'Starters, burgers, sandwiches, wraps, fajitas',
-      ar: 'مقبلات، برغر، سندويشات، راب، فاهيتا',
-    },
-  },
-  {
-    id: 'salads',
-    order: 4,
-    icon: 'salad',
-    name: { tr: 'Salatalar', en: 'Salads', ar: 'السلطات' },
-    hint: {
-      tr: 'Hafif ve doyurucu salatalar',
-      en: 'Light and filling salads',
-      ar: 'سلطات خفيفة ومشبعة',
-    },
-  },
-  {
-    id: 'desserts',
-    order: 5,
-    icon: 'dessert',
-    name: { tr: 'Tatlılar', en: 'Desserts', ar: 'الحلويات' },
-    hint: {
-      tr: 'Pasta, waffle, dondurma, meyve',
-      en: 'Cakes, waffles, ice cream, fruit',
-      ar: 'كيك، وافل، آيس كريم، فواكه',
-    },
-  },
-  {
-    id: 'drinks',
-    order: 6,
-    icon: 'drinks',
-    name: { tr: 'İçecekler', en: 'Drinks', ar: 'المشروبات' },
-    hint: {
-      tr: 'Çay, Türk kahvesi, kahve, sıcak çikolata',
-      en: 'Tea, Turkish coffee, coffee, hot chocolate',
-      ar: 'شاي، قهوة تركية، قهوة، شوكولاتة ساخنة',
-    },
-  },
-  {
-    id: 'nargile',
-    order: 7,
-    icon: 'nargile',
-    name: { tr: 'Nargile', en: 'Hookah', ar: 'الأرجيلة' },
-    hint: {
-      tr: 'Aroma seçenekleri',
-      en: 'Flavour options',
-      ar: 'خيارات النكهات',
-    },
-  },
+  g(
+    'breakfast',
+    1,
+    'breakfast',
+    ['Kahvaltı', 'Breakfast', 'الفطور'],
+    [
+      'Tabaklar, yumurta, menemen, tost, gözleme',
+      'Plates, eggs, menemen, toasties, gözleme',
+      'أطباق، بيض، منمن، توست، غوزلمة',
+    ],
+  ),
+  g(
+    'starters',
+    2,
+    'quick',
+    ['Başlangıç & Atıştırmalık', 'Starters & Snacks', 'مقبلات ووجبات خفيفة'],
+    [
+      'Paylaşmalık ve atıştırmalık tabaklar',
+      'Plates to share or snack on',
+      'أطباق للمشاركة أو كوجبة خفيفة',
+    ],
+  ),
+  g(
+    'salads',
+    3,
+    'salad',
+    ['Salatalar', 'Salads', 'السلطات'],
+    ['Hafif ve doyurucu salatalar', 'Light and filling salads', 'سلطات خفيفة ومشبعة'],
+  ),
+  g(
+    'burgers',
+    4,
+    'quick',
+    ['Burgerler', 'Burgers', 'البرغر'],
+    ['Burger çeşitleri', 'Our burgers', 'أنواع البرغر'],
+  ),
+  g(
+    'wraps',
+    5,
+    'quick',
+    ['Wrap & Sandviç', 'Wraps & Sandwiches', 'راب وسندويشات'],
+    [
+      'Sandviç, wrap, quesadilla, fajita',
+      'Sandwiches, wraps, quesadillas, fajitas',
+      'سندويشات، راب، كيساديا، فاهيتا',
+    ],
+  ),
+  g(
+    'chicken',
+    6,
+    'mains',
+    ['Tavuk Yemekleri', 'Chicken Dishes', 'أطباق الدجاج'],
+    ['Tavuk yemekleri', 'Chicken dishes', 'أطباق الدجاج'],
+  ),
+  g(
+    'grill',
+    7,
+    'mains',
+    ['Et & Izgara', 'Meat & Grill', 'لحوم ومشاوي'],
+    ['Kırmızı et ve ızgara', 'Steak and grill', 'لحم أحمر ومشاوي'],
+  ),
+  g(
+    'pasta',
+    8,
+    'mains',
+    ['Makarna & Noodle', 'Pasta & Noodles', 'معكرونة ونودلز'],
+    ['Makarna, mantı, noodle', 'Pasta, mantı, noodles', 'معكرونة، مانتي، نودلز'],
+  ),
+  g(
+    'pizza',
+    9,
+    'mains',
+    ['Pizza & Pide', 'Pizza & Pide', 'بيتزا وبيده'],
+    ['Pizza ve pide', 'Pizza and pide', 'بيتزا وبيده'],
+  ),
+  g(
+    'desserts',
+    10,
+    'dessert',
+    ['Tatlılar', 'Desserts', 'الحلويات'],
+    [
+      'Pasta, waffle, dondurma, meyve',
+      'Cakes, waffles, ice cream, fruit',
+      'كيك، وافل، آيس كريم، فواكه',
+    ],
+  ),
+  g(
+    'hot-drinks',
+    11,
+    'drinks',
+    ['Sıcak İçecekler', 'Hot Drinks', 'مشروبات ساخنة'],
+    [
+      'Çay, Türk kahvesi, kahve, sıcak çikolata',
+      'Tea, Turkish coffee, coffee, hot chocolate',
+      'شاي، قهوة تركية، قهوة، شوكولاتة ساخنة',
+    ],
+  ),
+  g(
+    'cold-drinks',
+    12,
+    'drinks',
+    ['Soğuk İçecekler', 'Cold Drinks', 'مشروبات باردة'],
+    ['Soğuk kahveler ve meşrubatlar', 'Iced coffees and soft drinks', 'قهوة مثلجة ومشروبات غازية'],
+  ),
+  g(
+    'nargile',
+    13,
+    'nargile',
+    ['Nargile', 'Hookah', 'الأرجيلة'],
+    ['Aroma seçenekleri', 'Flavour options', 'خيارات النكهات'],
+  ),
 ];
 
 const t = (tr: string, en: string, ar: string) => ({ tr, en, ar });
@@ -124,26 +173,26 @@ export const categories: Category[] = [
       'تقدَّم الغوزلمة مع خضار متوسطية وبطاطا مقلية.',
     ),
   },
-  // Mains
+  // Chicken, grill, pasta, pizza
   {
     id: 'beef',
-    groupId: 'mains',
+    groupId: 'grill',
     order: 1,
     name: t('Kırmızı Et & Izgara', 'Steak & Grill', 'لحم أحمر ومشاوي'),
   },
-  { id: 'chicken', groupId: 'mains', order: 2, name: t('Tavuk', 'Chicken', 'دجاج') },
+  { id: 'chicken', groupId: 'chicken', order: 1, name: t('Tavuk', 'Chicken', 'دجاج') },
   {
     id: 'pasta',
-    groupId: 'mains',
-    order: 3,
+    groupId: 'pasta',
+    order: 1,
     name: t('Makarna & Mantı', 'Pasta & Mantı', 'معكرونة ومانتي'),
   },
-  { id: 'noodle', groupId: 'mains', order: 4, name: t('Noodle', 'Noodles', 'نودلز') },
-  { id: 'pizza', groupId: 'mains', order: 5, name: t('Pizza', 'Pizza', 'بيتزا') },
+  { id: 'noodle', groupId: 'pasta', order: 2, name: t('Noodle', 'Noodles', 'نودلز') },
+  { id: 'pizza', groupId: 'pizza', order: 1, name: t('Pizza', 'Pizza', 'بيتزا') },
   {
     id: 'pide',
-    groupId: 'mains',
-    order: 6,
+    groupId: 'pizza',
+    order: 2,
     name: t('Pide', 'Pide', 'بيده'),
     note: t(
       'Pideler Akdeniz yeşilliği ile servis edilir.',
@@ -151,23 +200,28 @@ export const categories: Category[] = [
       'تقدَّم البيده مع خضار متوسطية.',
     ),
   },
-  // Quick bites
-  { id: 'starters', groupId: 'quick', order: 1, name: t('Başlangıçlar', 'Starters', 'المقبلات') },
-  { id: 'burgers', groupId: 'quick', order: 2, name: t('Burger', 'Burgers', 'برغر') },
+  // Starters, burgers, wraps
+  {
+    id: 'starters',
+    groupId: 'starters',
+    order: 1,
+    name: t('Başlangıçlar', 'Starters', 'المقبلات'),
+  },
+  { id: 'burgers', groupId: 'burgers', order: 1, name: t('Burger', 'Burgers', 'برغر') },
   {
     id: 'sandwiches',
-    groupId: 'quick',
-    order: 3,
+    groupId: 'wraps',
+    order: 1,
     name: t('Panini & Sandviç', 'Panini & Sandwiches', 'بانيني وسندويشات'),
   },
-  { id: 'wraps', groupId: 'quick', order: 4, name: t('Wrap', 'Wraps', 'راب') },
+  { id: 'wraps', groupId: 'wraps', order: 2, name: t('Wrap', 'Wraps', 'راب') },
   {
     id: 'quesadillas',
-    groupId: 'quick',
-    order: 5,
+    groupId: 'wraps',
+    order: 3,
     name: t('Quesadilla', 'Quesadillas', 'كيساديا'),
   },
-  { id: 'fajitas', groupId: 'quick', order: 6, name: t('Fajita', 'Fajitas', 'فاهيتا') },
+  { id: 'fajitas', groupId: 'wraps', order: 4, name: t('Fajita', 'Fajitas', 'فاهيتا') },
   // Salads
   { id: 'salads', groupId: 'salads', order: 1, name: t('Salatalar', 'Salads', 'السلطات') },
   // Desserts
@@ -191,30 +245,41 @@ export const categories: Category[] = [
     name: t('Meyve, Çerez & Kurabiye', 'Fruit, Nuts & Cookies', 'فواكه ومكسرات وبسكويت'),
   },
   // Drinks
-  { id: 'tea', groupId: 'drinks', order: 1, name: t('Çay', 'Tea', 'شاي') },
+  { id: 'tea', groupId: 'hot-drinks', order: 1, name: t('Çay', 'Tea', 'شاي') },
   {
     id: 'turkish-coffee',
-    groupId: 'drinks',
+    groupId: 'hot-drinks',
     order: 2,
     name: t('Türk Kahvesi', 'Turkish Coffee', 'قهوة تركية'),
   },
   {
     id: 'hot-coffee',
-    groupId: 'drinks',
+    groupId: 'hot-drinks',
     order: 3,
     name: t('Sıcak Kahveler', 'Hot Coffee', 'قهوة ساخنة'),
   },
   {
     id: 'hot-chocolate',
-    groupId: 'drinks',
+    groupId: 'hot-drinks',
     order: 4,
     name: t('Sıcak Çikolata & Salep', 'Hot Chocolate & Salep', 'شوكولاتة ساخنة وسحلب'),
   },
   {
     id: 'cold-coffee',
-    groupId: 'drinks',
+    groupId: 'cold-drinks',
     order: 5,
     name: t('Soğuk Kahveler', 'Cold Coffee', 'قهوة باردة'),
+  },
+  {
+    id: 'soft-drinks',
+    groupId: 'cold-drinks',
+    order: 2,
+    name: t('Meşrubatlar', 'Soft Drinks', 'مشروبات غازية'),
+    note: t(
+      'Meşrubat çeşitleri ve fiyatları için lütfen personele sorunuz.',
+      'Please ask the staff for the full list of soft drinks and prices.',
+      'يرجى سؤال الموظفين عن قائمة المشروبات الغازية وأسعارها.',
+    ),
   },
   // Nargile
   {

@@ -15,10 +15,10 @@ test.describe('customer journeys', () => {
     await page.getByRole('link', { name: /Menüye git/ }).click();
     await expect(page).toHaveURL(/\/tr$/);
 
-    // 3. Taps a section card; the one-page menu opens at that section; Home goes back
-    await page.getByRole('link', { name: 'Omlet, Yumurta & Menemen' }).click();
-    await expect(page).toHaveURL(/\/tr\/menu#m-eggs$/);
-    await expect(page.getByRole('heading', { level: 3, name: /Omlet, Yumurta/ })).toBeInViewport();
+    // 3. Taps a group card; the one-page menu opens there; Home goes back
+    await page.getByRole('link', { name: 'Tatlılar', exact: true }).click();
+    await expect(page).toHaveURL(/\/tr\/menu#g-desserts$/);
+    await expect(page.getByRole('heading', { level: 2, name: 'Tatlılar' })).toBeInViewport();
     await page.getByRole('link', { name: 'Ana sayfa' }).click();
     await expect(page).toHaveURL(/\/tr$/);
 

@@ -15,7 +15,7 @@ describe('customer journeys (integration)', () => {
     await user.click(screen.getByRole('radio', { name: /English/ }));
     await user.click(screen.getByRole('link', { name: /Go to menu/ }));
     expect(router.state.location.pathname).toBe('/en');
-    expect(await screen.findByRole('link', { name: 'Breakfast Plates' })).toBeInTheDocument();
+    expect(await screen.findByRole('link', { name: 'Breakfast' })).toBeInTheDocument();
     expect(window.localStorage.getItem(STORAGE_KEY)).toBe('en');
   });
 
@@ -28,17 +28,36 @@ describe('customer journeys (integration)', () => {
 
   it('Arabic sets RTL direction and Arabic UI text', async () => {
     renderApp('/ar');
-    await screen.findByRole('heading', { level: 3, name: 'الفطور' });
+    await screen.findByRole('link', { name: 'الفطور' });
     expect(document.documentElement.dir).toBe('rtl');
     expect(document.documentElement.lang).toBe('ar');
   });
 
-  it('a section card opens the one-page menu at that section', async () => {
+  it("the landing shows one card per group, in Ranim's order, and a card opens the menu there", async () => {
     const user = userEvent.setup();
     const { router } = renderApp('/en');
-    await user.click(await screen.findByRole('link', { name: 'Burgers' }));
+    const cards = await screen.findAllByRole('link', {
+      name: /^(Breakfast|Starters|Salads|Burgers|Cold Drinks|Hookah)/,
+    });
+    expect(cards.map((c) => c.querySelector('.tile-name')?.textContent)).toEqual([
+      'Breakfast',
+      'Starters & Snacks',
+      'Salads',
+      'Burgers',
+      'Cold Drinks',
+      'Hookah',
+    ]);
+    await user.click(screen.getByRole('link', { name: 'Burgers' }));
     expect(router.state.location.pathname).toBe('/en/menu');
-    expect(router.state.location.hash).toBe('#m-burgers');
+    expect(router.state.location.hash).toBe('#g-burgers');
+    const tabs = screen.getByRole('navigation', { name: 'Sections' });
+    expect(within(tabs).getAllByRole('link')).toHaveLength(13);
+    expect(within(tabs).getByRole('link', { name: 'Cold Drinks' })).toHaveAttribute(
+      'href',
+      '#g-cold-drinks',
+    );
+    const soft = document.getElementById('m-soft-drinks')!;
+    expect(within(soft).getByRole('link', { name: /Coca-Cola/ })).toBeInTheDocument();
     const section = document.getElementById('m-eggs')!;
     expect(within(section).getByRole('link', { name: 'Classic Menemen' })).toBeInTheDocument();
     expect(within(section).getAllByTestId('price').length).toBeGreaterThan(0);
@@ -49,6 +68,12 @@ describe('customer journeys (integration)', () => {
     await screen.findByRole('navigation', { name: 'Bölümler' });
     expect(router.state.location.pathname).toBe('/tr/menu');
     expect(router.state.location.hash).toBe('#g-breakfast');
+  });
+
+  it('links to the groups used before the reorganisation still work', async () => {
+    const { router } = renderApp('/en/menu/quick');
+    await screen.findByRole('navigation', { name: 'Sections' });
+    expect(router.state.location.hash).toBe('#g-starters');
   });
 
   it('search filters localized products, shows an empty state, and can be cleared', async () => {
@@ -64,7 +89,7 @@ describe('customer journeys (integration)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Clear search' }));
     expect(box).toHaveValue('');
-    expect(screen.getByRole('link', { name: 'Breakfast Plates' })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Breakfast' })).toBeInTheDocument();
   });
 
   it('switching language keeps the customer on the same page', async () => {
@@ -95,7 +120,9 @@ describe('customer journeys (integration)', () => {
 
   it('nargile says once, in the section note, to ask staff for prices', async () => {
     renderApp('/en/menu/nargile');
-    expect(await screen.findByText(/ask (the )?staff/i)).toBeInTheDocument();
+    await screen.findByRole('navigation', { name: 'Sections' });
+    const nargile = document.getElementById('m-nargile')!;
+    expect(within(nargile).getByText(/ask (the )?staff/i)).toBeInTheDocument();
     expect(screen.queryAllByText('Ask staff for the price')).toHaveLength(0);
   });
 

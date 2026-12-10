@@ -84,7 +84,7 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
           </div>
         ) : (
           <>
-            {/* Landing: every section as a square photo card; a tap opens the menu there. */}
+            {/* Landing: one square photo card per group; a tap opens the menu there. */}
             <section aria-labelledby="browse-heading" className="mt-7">
               <h2 id="browse-heading" className="sr-only">
                 {t('home.browse')}

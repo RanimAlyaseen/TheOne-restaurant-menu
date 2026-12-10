@@ -384,4 +384,14 @@ export const writtenDescriptions: Record<string, Tri> = {
     'A creamy, ice-cold chocolate drink for warm days.',
     'مشروب شوكولاتة كريمي ومثلّج للأيام الحارة.',
   ],
+  'coca-cola': [
+    'Klasik kola, soğuk servis edilir.',
+    'The classic cola, served cold.',
+    'الكولا الكلاسيكية، تقدَّم باردة.',
+  ],
+  sprite: [
+    'Ferahlatıcı limon-misket limonu aromalı gazoz, soğuk servis edilir.',
+    'Refreshing lemon-lime soda, served cold.',
+    'مشروب غازي منعش بنكهة الليمون والليم، يقدَّم بارداً.',
+  ],
 };

@@ -169,6 +169,16 @@ export const drinkProducts = [
     desc: ['White & Black.', 'White or dark.', 'بيضاء أو داكنة.'] }),
   item({ id: 'ice-chocolate', cat: 'cold-coffee', photo: 'P13', section: 'soğuk kahve', price: 230,
     name: ['Ice Chocolate', 'Iced Chocolate', 'آيس شوكولاتة'] }),
+
+  // Soft drinks: not in the reference photos. Ranim reported on 10 Dec 2026 that
+  // Coca-Cola and Sprite are served (Mirinda is not). No prices until the
+  // restaurant confirms them (ADR-021).
+  item({ id: 'coca-cola', cat: 'soft-drinks', photo: 'owner', section: 'meşrubat (owner)', price: null,
+    notes: 'Added per Ranim, 10 Dec 2026; not in the reference photos; price unknown.',
+    name: ['Coca-Cola', 'Coca-Cola', 'كوكا كولا'] }),
+  item({ id: 'sprite', cat: 'soft-drinks', photo: 'owner', section: 'meşrubat (owner)', price: null,
+    notes: 'Added per Ranim, 10 Dec 2026; not in the reference photos; price unknown.',
+    name: ['Sprite', 'Sprite', 'سبرايت'] }),
 ];
 
 /** P15 — nargile. Flavours only; no prices are printed. Brand-style names are kept as printed. */

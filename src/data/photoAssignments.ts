@@ -7,11 +7,11 @@ export const welcomePhoto = 'dZ-HI4EuWcA';
 
 export const groupPhotos: Record<string, string> = {
   breakfast: '64zZ_h_HCTs',
-  mains: 'pe9dvM1rQkM',
-  quick: 'AFX6POIAG-w',
+  grill: 'pe9dvM1rQkM',
+  burgers: 'AFX6POIAG-w',
   salads: 'FK-UKNip0pE',
   desserts: 'hszGPnZGB3A',
-  drinks: '_tLxpvQtrDE',
+  'hot-drinks': '_tLxpvQtrDE',
   nargile: 'Sw7dClRfLk0',
 };
 
