@@ -13,8 +13,11 @@ export const DEFAULT_LOCALE: Locale = 'tr';
 /** Text that exists in every supported locale. Turkish is the source language. */
 export type LocalizedText = Record<Locale, string>;
 
-/** Identifier of one of the 15 reference photographs (P01 … P15). */
-export type SourcePhotoId = `P${string}`;
+/**
+ * Identifier of one of the 15 reference photographs (P01 … P15), or `owner`
+ * for an item Ranim reported that is not in those photos (ADR-021).
+ */
+export type SourcePhotoId = `P${string}` | 'owner';
 
 /**
  * How trustworthy a value is.
@@ -45,7 +48,8 @@ export interface SourceReference {
 
 export type Availability = 'available' | 'unavailable' | 'unknown';
 
-export type ImageLicense = 'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0';
+export type ImageLicense =
+  'restaurant-owned' | 'unsplash' | 'pexels' | 'cc0' | 'public-domain' | 'cc-by';
 
 /**
  * A photo with its rights recorded next to it. `src` must be a same-origin
@@ -62,8 +66,17 @@ export interface MenuImage {
   credit: string;
   /** Page the licence was taken from; null for restaurant-owned photos. */
   sourceUrl: string | null;
+  /** Short licence name for the credit line, e.g. "CC BY 2.0" or "Unsplash License". */
+  licenseLabel?: string;
+  /** Licence text, linked from the credit line (required for CC BY). */
+  licenseUrl?: string;
   /** True for illustrative stock photos that do not show this restaurant's food. */
   isExample: boolean;
+  /**
+   * Widths available as `<base>-<w>.avif` and `<base>-<w>.webp` next to `src`,
+   * where `src` is the largest WebP. Omit for a single file.
+   */
+  widths?: number[];
 }
 
 export interface Product {
@@ -71,6 +84,8 @@ export interface Product {
   categoryId: string;
   name: LocalizedText;
   description?: LocalizedText;
+  /** True when the description was written by NemoTech, not printed on the menu (ADR-018). */
+  descriptionWritten?: boolean;
   /** `null` when the menu shows no price (for example, nargile). */
   price: Price | null;
   /** Only restaurant-owned photos of the actual dish (never an example). */
@@ -83,6 +98,8 @@ export interface Product {
   translationNeedsReview: boolean;
   /** Allergens are only listed when the restaurant has confirmed them. */
   allergens?: string[];
+  /** Only when the restaurant says the item is new; shown in the home "New" row. */
+  isNew?: boolean;
 }
 
 export interface Category {
@@ -136,6 +153,8 @@ export interface Branch {
   mapsUrl: string | null;
   googleReviewUrl: string | null;
   openingHours: LocalizedText | null;
+  /** Photo for the language screen; a labelled example until the restaurant sends its own. */
+  coverImage?: MenuImage;
 }
 
 export interface MenuSnapshot {

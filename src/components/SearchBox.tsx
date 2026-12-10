@@ -45,7 +45,7 @@ export function SearchBox({
           }
         }}
         placeholder={t('home.searchPlaceholder')}
-        className="h-14 w-full rounded-2xl border border-line bg-surface ps-12 pe-14 text-base text-cream placeholder:text-subtle focus:border-cream [&::-webkit-search-cancel-button]:appearance-none"
+        className="h-12 w-full rounded-xl border border-line bg-surface/90 ps-12 pe-14 text-base text-cream outline-none placeholder:text-subtle focus:border-brand focus-visible:outline-3 focus-visible:outline-amber [&::-webkit-search-cancel-button]:appearance-none"
       />
       {value && (
         <button
@@ -54,7 +54,7 @@ export function SearchBox({
             onChange('');
             ref.current?.focus();
           }}
-          className="absolute end-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center rounded-xl text-muted hover:text-cream"
+          className="absolute end-2 top-1/2 grid size-11 -translate-y-1/2 place-items-center text-muted hover:text-cream"
           aria-label={t('search.clear')}
         >
           <Icon name="close" className="size-5" />

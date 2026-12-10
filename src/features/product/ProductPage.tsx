@@ -7,6 +7,7 @@ import type { MenuSnapshot } from '../../domain/types';
 import { useI18n } from '../../i18n/context';
 import { MenuPhoto } from '../../components/MenuPhoto';
 import { isDisplayable } from '../../lib/images';
+import { safeExternalUrl } from '../../lib/url';
 import { findCategory, findGroup, findProduct } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { NotFoundPage } from '../menu/NotFoundPage';
@@ -16,9 +17,9 @@ export function ProductPage() {
 }
 
 /**
- * Detail view adds what a list row can't: a large "show your waiter" card with
- * the Turkish menu name (useful for Arabic and English speakers), price status,
- * the source photo reference and allergen guidance.
+ * Detail view: large photo, name (plus the Turkish name for Arabic and English
+ * speakers, so they can order by it), price, description and allergen guidance.
+ * Internal notes (price origin, translation status) stay off this page.
  */
 function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const { productId = '' } = useParams();
@@ -37,13 +38,13 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const promos = livePromotions(menu.promotions, menu.branch.id).filter((p) =>
     p.productIds.includes(product.id),
   );
-  const backHref = `/${locale}/menu/${group.id}#${category.id}`;
+  const backHref = `/${locale}/menu#m-${category.id}`;
 
   return (
-    <article className="mx-auto max-w-2xl px-4 pt-4">
+    <article className="mx-auto max-w-5xl px-4 pt-3 [--ticket-hole:var(--color-ink)] sm:px-6 md:grid md:grid-cols-2 md:gap-x-10">
       <nav
         aria-label={t('product.breadcrumb')}
-        className="flex items-center gap-1 text-sm text-muted"
+        className="flex items-center gap-1 text-sm text-muted md:col-span-2"
       >
         <Link
           to={backHref}
@@ -54,7 +55,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
               navigate(-1);
             }
           }}
-          className="inline-flex min-h-11 items-center gap-1 rounded-full pe-3 hover:text-cream"
+          className="inline-flex min-h-11 items-center gap-1 pe-3 font-semibold hover:text-cream"
         >
           <Icon name="back" className="size-5 rtl:rotate-180" />
           {t('product.back')}
@@ -66,76 +67,89 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
       </nav>
 
       {isDisplayable(product.image, 'product') && (
-        <MenuPhoto image={product.image} eager className="mt-4 aspect-[4/3] w-full rounded-card" />
+        <MenuPhoto
+          image={product.image}
+          eager
+          sizes="(min-width: 768px) 480px, 100vw"
+          label="tag"
+          className="-mx-4 mt-2 aspect-[4/3] sm:mx-0 sm:rounded-2xl md:mt-4"
+        />
       )}
-      <header className="mt-4">
-        <h1 className="font-display text-4xl leading-tight font-extrabold tracking-tight">
-          {pick(product.name)}
-        </h1>
-        <div className="mt-3">
-          <PriceTag price={product.price} size="lg" />
-        </div>
-      </header>
+      <div>
+        <header className="mt-5 md:mt-4">
+          <h1 className="tile-name !text-[clamp(2rem,9vw,3rem)] !leading-[1.02]">
+            {pick(product.name)}
+          </h1>
+          {locale !== 'tr' && product.name.tr !== pick(product.name) && (
+            <p lang="tr" className="mt-1.5 font-latin text-base text-subtle" data-testid="tr-name">
+              <bdi>{product.name.tr}</bdi>
+            </p>
+          )}
+          {!(product.price === null && category.note) && (
+            <div className="mt-4">
+              <PriceTag price={product.price} size="lg" />
+            </div>
+          )}
+        </header>
 
-      {product.description ? (
-        <p className="mt-5 text-lg leading-relaxed text-muted">{pick(product.description)}</p>
-      ) : (
-        <p className="mt-5 text-base leading-relaxed text-subtle">{t('product.noDescription')}</p>
-      )}
-      {category.note && <p className="mt-3 text-sm text-subtle">{pick(category.note)}</p>}
-
-      {promos.map((promo) => (
-        <p
-          key={promo.id}
-          className="mt-5 rounded-xl border border-brand/50 bg-brand/10 px-4 py-3 text-sm"
-        >
-          <span className="font-semibold text-brand-text">
-            {t('promo.label')}
-            {promo.isExample && ` · ${t('promo.example')}`}:
-          </span>{' '}
-          {pick(promo.title)}
-        </p>
-      ))}
-
-      <section
-        aria-labelledby="waiter-h"
-        className="mt-8 rounded-card bg-cream p-5 text-ink"
-        data-testid="show-waiter"
-      >
-        <h2
-          id="waiter-h"
-          className="text-xs font-bold uppercase tracking-[0.16em] text-brand-strong"
-        >
-          {t('product.showWaiter')}
-        </h2>
-        <p lang="tr" dir="ltr" className="mt-2 font-display text-3xl leading-tight font-extrabold">
-          {product.name.tr}
-        </p>
-        <p className="mt-2 text-sm text-ink/70">{t('product.showWaiterHint')}</p>
-      </section>
-
-      <section aria-label={t('product.details')} className="mt-6 space-y-3 text-sm text-muted">
-        <p className="flex gap-2">
-          <Icon name="info" className="mt-0.5 size-4 shrink-0 text-amber" />
-          {t('product.noAllergenInfo')}
-        </p>
-        {product.price?.origin === 'handwritten-sticker' && (
-          <p className="flex gap-2">
-            <Icon name="tag" className="mt-0.5 size-4 shrink-0 text-subtle" />
-            {t('product.priceSticker')}
-            {product.price.confidence === 'low' && ` · ${t('product.priceUnclear')}`}
-          </p>
+        {/* Printed description, or a short one NemoTech wrote where the menu has none (ADR-018). */}
+        {product.description && (
+          <p className="mt-5 text-base leading-relaxed text-muted">{pick(product.description)}</p>
         )}
-        {locale !== 'tr' && product.translationNeedsReview && (
-          <p className="flex gap-2">
-            <Icon name="globe" className="mt-0.5 size-4 shrink-0 text-subtle" />
-            {t('product.translationReview')}
+        {category.note && <p className="mt-3 text-sm text-subtle">{pick(category.note)}</p>}
+
+        {promos.map((promo) => (
+          <p key={promo.id} className="mt-5 border-s-4 border-brand bg-surface px-4 py-3 text-sm">
+            <span className="font-semibold text-brand-text">
+              {t('promo.label')}
+              {promo.isExample && ` · ${t('promo.example')}`}:
+            </span>{' '}
+            {pick(promo.title)}
           </p>
-        )}
-        <p className="text-xs text-subtle">
-          {t('product.source', { photo: product.source.photo })}
-        </p>
-      </section>
+        ))}
+
+        <section aria-label={t('product.details')} className="mt-6 space-y-3 text-sm text-muted">
+          <p className="flex gap-2">
+            <Icon name="info" className="mt-0.5 size-4 shrink-0 text-amber" />
+            {t('product.noAllergenInfo')}
+          </p>
+          {isDisplayable(product.image, 'product') && product.image.isExample && (
+            <p className="text-xs text-subtle">
+              {t('image.example')} · {t('image.credit', { credit: product.image.credit })}
+              {safeExternalUrl(product.image.sourceUrl) && (
+                <>
+                  {' · '}
+                  <a
+                    href={safeExternalUrl(product.image.sourceUrl)!}
+                    rel="noopener noreferrer nofollow"
+                    target="_blank"
+                    className="underline underline-offset-2 hover:text-cream"
+                  >
+                    {t('image.source')}
+                  </a>
+                </>
+              )}
+              {product.image.licenseLabel && (
+                <>
+                  {' · '}
+                  {safeExternalUrl(product.image.licenseUrl) ? (
+                    <a
+                      href={safeExternalUrl(product.image.licenseUrl)!}
+                      rel="noopener noreferrer nofollow license"
+                      target="_blank"
+                      className="underline underline-offset-2 hover:text-cream"
+                    >
+                      {t('image.license', { license: product.image.licenseLabel })}
+                    </a>
+                  ) : (
+                    t('image.license', { license: product.image.licenseLabel })
+                  )}
+                </>
+              )}
+            </p>
+          )}
+        </section>
+      </div>
     </article>
   );
 }

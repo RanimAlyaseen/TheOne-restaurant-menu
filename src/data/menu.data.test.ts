@@ -1,7 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import { LOCALES } from '../domain/types';
+import { rejectedPhotos } from './photoAssignments';
 import { menuSnapshot as m } from './menu';
 import { imageProblems } from '../lib/images';
+import { writtenDescriptions } from './descriptions';
+import { breakfastProducts } from './products/breakfast';
+import { mainsProducts } from './products/mains';
+import { quickProducts, saladProducts } from './products/quick';
+import { dessertProducts, drinkProducts, nargileProducts } from './products/desserts-drinks';
 
 /**
  * Content-integrity checks for the transcribed dataset. These do not prove the
@@ -49,13 +55,17 @@ describe('menu dataset integrity', () => {
     for (const p of m.products) expect(p.price?.verification ?? 'transcribed').toBe('transcribed');
   });
 
-  it('traces every product to one of the 15 source photos', () => {
-    for (const p of m.products) expect(p.source.photo, p.id).toMatch(/^P(0[1-9]|1[0-5])$/);
+  it('traces every product to one of the 15 source photos, or to Ranim for owner-reported items', () => {
+    for (const p of m.products) {
+      expect(p.source.photo, p.id).toMatch(/^(P(0[1-9]|1[0-5])|owner)$/);
+      // Owner-reported items never carry a price until the restaurant confirms it.
+      if (p.source.photo === 'owner') expect(p.price, p.id).toBeNull();
+    }
   });
 
-  it('lists only nargile without prices', () => {
+  it('lists only nargile and owner-reported soft drinks without prices', () => {
     const unpriced = m.products.filter((p) => p.price === null);
-    expect(unpriced.every((p) => p.categoryId === 'nargile')).toBe(true);
+    for (const p of unpriced) expect(['nargile', 'soft-drinks'], p.id).toContain(p.categoryId);
   });
 
   it('does not claim allergens without approval', () => {
@@ -67,6 +77,19 @@ describe('menu dataset integrity', () => {
       if (p.image) expect(imageProblems(p.image, 'product'), p.id).toEqual([]);
     for (const g of m.groups)
       if (g.image) expect(imageProblems(g.image, 'group'), g.id).toEqual([]);
+  });
+
+  it('labels every dish photo and drops the ones rejected in the audit (ADR-016, ADR-017)', () => {
+    for (const p of m.products) {
+      if (rejectedPhotos[p.id] || p.source.photo === 'owner') {
+        expect(p.image, p.id).toBeUndefined();
+        continue;
+      }
+      expect(p.image, p.id).toBeDefined();
+      expect(p.image!.isExample, p.id).toBe(true);
+      expect(p.image!.licenseLabel, p.id).toBeTruthy();
+      if (p.image!.license === 'cc-by') expect(p.image!.licenseUrl, p.id).toMatch(/^https:\/\//);
+    }
   });
 
   it('only contains example promotions in the preview', () => {
@@ -88,7 +111,7 @@ describe('menu dataset integrity', () => {
   });
 
   it('matches the expected item count from the extraction log', () => {
-    expect(m.products.length).toMatchInlineSnapshot(`187`);
+    expect(m.products.length).toMatchInlineSnapshot(`189`);
   });
 
   it('matches the reconciled counts in docs/DATA-SOURCES.md', () => {
@@ -101,16 +124,33 @@ describe('menu dataset integrity', () => {
       ),
       noPrice: count((p) => p.price === null),
       noDescription: count((p) => !p.description),
+      writtenDescription: count((p) => !!p.descriptionWritten),
       translationReview: count((p) => !!p.translationNeedsReview),
       sourcePhotos: new Set(m.products.map((p) => p.source.photo)).size,
     }).toEqual({
       printed: 140,
       sticker: 40,
       stickerLowConfidence: 1,
-      noPrice: 7,
-      noDescription: 70,
+      noPrice: 9,
+      noDescription: 0,
+      writtenDescription: 72,
       translationReview: 20,
-      sourcePhotos: 13,
+      sourcePhotos: 14,
     });
+  });
+
+  it('only fills descriptions the printed menu leaves blank (ADR-018)', () => {
+    const ids = new Set(m.products.map((p) => p.id));
+    for (const id of Object.keys(writtenDescriptions)) expect(ids).toContain(id);
+    for (const p of [
+      ...breakfastProducts,
+      ...quickProducts,
+      ...mainsProducts,
+      ...saladProducts,
+      ...dessertProducts,
+      ...drinkProducts,
+      ...nargileProducts,
+    ])
+      if (p.description) expect(writtenDescriptions[p.id]).toBeUndefined();
   });
 });

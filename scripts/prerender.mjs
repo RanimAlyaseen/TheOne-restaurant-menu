@@ -23,15 +23,12 @@ const asset = (prefix) => {
 // Fonts used above the fold, per language. Kept short on purpose: every
 // preload competes with the CSS and JS for bandwidth.
 const preloads = {
-  tr: [
-    asset('figtree-latin-wght-normal'),
-    asset('figtree-latin-ext-wght-normal'),
-    asset('bricolage-grotesque-latin-wght-normal'),
-  ],
-  en: [asset('figtree-latin-wght-normal'), asset('bricolage-grotesque-latin-wght-normal')],
+  tr: [asset('archivo-latin-standard-normal'), asset('archivo-latin-ext-standard-normal')],
+  en: [asset('archivo-latin-standard-normal')],
   ar: [
-    asset('ibm-plex-sans-arabic-arabic-400-normal'),
-    asset('ibm-plex-sans-arabic-arabic-700-normal'),
+    asset('noto-naskh-arabic-arabic-wght-normal'),
+    asset('alexandria-arabic-wght-normal'),
+    asset('archivo-latin-standard-normal'),
   ],
 };
 

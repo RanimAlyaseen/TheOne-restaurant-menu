@@ -1,7 +1,6 @@
-import '@fontsource-variable/bricolage-grotesque';
-import '@fontsource-variable/figtree';
-import '@fontsource/ibm-plex-sans-arabic/400.css';
-import '@fontsource/ibm-plex-sans-arabic/700.css';
+import '@fontsource-variable/archivo/standard.css';
+import '@fontsource-variable/alexandria';
+import '@fontsource-variable/noto-naskh-arabic';
 import './styles/index.css';
 import { StrictMode } from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';

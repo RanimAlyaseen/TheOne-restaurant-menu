@@ -5,39 +5,75 @@ import { STORAGE_KEY } from '../i18n/locale';
 import { renderApp } from '../test/renderApp';
 
 describe('customer journeys (integration)', () => {
-  it('first visit shows the language choice; choosing Turkish opens the menu and remembers it', async () => {
+  it('welcome: choose a language, open the menu, and the choice is remembered', async () => {
     const user = userEvent.setup();
     const { router } = renderApp('/');
-    expect(screen.getByRole('link', { name: /Türkçe/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /English/ })).toBeInTheDocument();
-    expect(screen.getByRole('link', { name: /العربية/ })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /Türkçe/ })).toBeChecked();
+    expect(screen.getByRole('radio', { name: /English/ })).toBeInTheDocument();
+    expect(screen.getByRole('radio', { name: /العربية/ })).toBeInTheDocument();
 
-    await user.click(screen.getByRole('link', { name: /Türkçe/ }));
-    expect(router.state.location.pathname).toBe('/tr');
-    expect(await screen.findByRole('link', { name: /Kahvaltı/ })).toBeInTheDocument();
-    expect(window.localStorage.getItem(STORAGE_KEY)).toBe('tr');
+    await user.click(screen.getByRole('radio', { name: /English/ }));
+    await user.click(screen.getByRole('link', { name: /Go to menu/ }));
+    expect(router.state.location.pathname).toBe('/en');
+    expect(await screen.findByRole('link', { name: 'Breakfast' })).toBeInTheDocument();
+    expect(window.localStorage.getItem(STORAGE_KEY)).toBe('en');
   });
 
-  it('returning visitor skips the welcome screen', async () => {
-    window.localStorage.setItem(STORAGE_KEY, 'en');
-    const { router } = renderApp('/');
-    await screen.findByRole('link', { name: /Breakfast/ });
-    expect(router.state.location.pathname).toBe('/en');
+  it('returning visitor sees the welcome with their language already chosen', async () => {
+    window.localStorage.setItem(STORAGE_KEY, 'ar');
+    renderApp('/');
+    expect(await screen.findByRole('radio', { name: /العربية/ })).toBeChecked();
+    expect(screen.getByRole('link', { name: /اذهب إلى المنيو/ })).toHaveAttribute('href', '/ar');
   });
 
   it('Arabic sets RTL direction and Arabic UI text', async () => {
     renderApp('/ar');
-    await screen.findByRole('link', { name: /الفطور/ });
+    await screen.findByRole('link', { name: 'الفطور' });
     expect(document.documentElement.dir).toBe('rtl');
     expect(document.documentElement.lang).toBe('ar');
   });
 
-  it('category navigation shows grouped sections with prices', async () => {
-    renderApp('/tr/menu/breakfast');
-    expect(await screen.findByRole('heading', { level: 1, name: 'Kahvaltı' })).toBeInTheDocument();
-    const section = document.getElementById('eggs')!;
-    expect(within(section).getByRole('link', { name: 'Sade Menemen' })).toBeInTheDocument();
+  it("the landing shows one card per group, in Ranim's order, and a card opens the menu there", async () => {
+    const user = userEvent.setup();
+    const { router } = renderApp('/en');
+    const cards = await screen.findAllByRole('link', {
+      name: /^(Breakfast|Starters|Salads|Burgers|Cold Drinks|Hookah)/,
+    });
+    expect(cards.map((c) => c.querySelector('.tile-name')?.textContent)).toEqual([
+      'Breakfast',
+      'Starters & Snacks',
+      'Salads',
+      'Burgers',
+      'Cold Drinks',
+      'Hookah',
+    ]);
+    await user.click(screen.getByRole('link', { name: 'Burgers' }));
+    expect(router.state.location.pathname).toBe('/en/menu');
+    expect(router.state.location.hash).toBe('#g-burgers');
+    const tabs = screen.getByRole('navigation', { name: 'Sections' });
+    expect(within(tabs).getAllByRole('link')).toHaveLength(13);
+    expect(within(tabs).getByRole('link', { name: 'Cold Drinks' })).toHaveAttribute(
+      'href',
+      '#g-cold-drinks',
+    );
+    const soft = document.getElementById('m-soft-drinks')!;
+    expect(within(soft).getByRole('link', { name: /Coca-Cola/ })).toBeInTheDocument();
+    const section = document.getElementById('m-eggs')!;
+    expect(within(section).getByRole('link', { name: 'Classic Menemen' })).toBeInTheDocument();
     expect(within(section).getAllByTestId('price').length).toBeGreaterThan(0);
+  });
+
+  it('old category links open the menu at that group', async () => {
+    const { router } = renderApp('/tr/menu/breakfast');
+    await screen.findByRole('navigation', { name: 'Bölümler' });
+    expect(router.state.location.pathname).toBe('/tr/menu');
+    expect(router.state.location.hash).toBe('#g-breakfast');
+  });
+
+  it('links to the groups used before the reorganisation still work', async () => {
+    const { router } = renderApp('/en/menu/quick');
+    await screen.findByRole('navigation', { name: 'Sections' });
+    expect(router.state.location.hash).toBe('#g-starters');
   });
 
   it('search filters localized products, shows an empty state, and can be cleared', async () => {
@@ -53,13 +89,14 @@ describe('customer journeys (integration)', () => {
 
     await user.click(screen.getByRole('button', { name: 'Clear search' }));
     expect(box).toHaveValue('');
-    expect(screen.getByRole('link', { name: /Breakfast/ })).toBeInTheDocument();
+    expect(screen.getByRole('link', { name: 'Breakfast' })).toBeInTheDocument();
   });
 
   it('switching language keeps the customer on the same page', async () => {
     const user = userEvent.setup();
     const { router } = renderApp('/tr/item/waffle');
     await screen.findByRole('heading', { level: 1, name: 'Waffle' });
+    await user.click(screen.getByRole('button', { name: /Dili değiştir/ }));
     await user.click(screen.getByRole('link', { name: /English/ }));
     expect(router.state.location.pathname).toBe('/en/item/waffle');
   });
@@ -74,22 +111,27 @@ describe('customer journeys (integration)', () => {
     );
   });
 
-  it('product detail shows the Turkish name for the waiter and allergen guidance', async () => {
+  it('product detail shows the Turkish name for ordering and allergen guidance', async () => {
     renderApp('/ar/item/karisik-izgara');
-    const card = await screen.findByTestId('show-waiter');
-    expect(card).toHaveTextContent('Karışık Izgara');
+    const name = await screen.findByTestId('tr-name');
+    expect(name).toHaveTextContent('Karışık Izgara');
     expect(screen.getByText(/مسببات الحساسية/)).toBeInTheDocument();
   });
 
-  it('nargile items without a price ask the customer to check with staff', async () => {
+  it('nargile says once, in the section note, to ask staff for prices', async () => {
     renderApp('/en/menu/nargile');
-    expect((await screen.findAllByText('Ask staff for the price')).length).toBeGreaterThan(0);
+    await screen.findByRole('navigation', { name: 'Sections' });
+    const nargile = document.getElementById('m-nargile')!;
+    expect(within(nargile).getByText(/ask (the )?staff/i)).toBeInTheDocument();
+    expect(screen.queryAllByText('Ask staff for the price')).toHaveLength(0);
   });
 
-  it('review button stays disabled until a verified link exists', async () => {
+  it('info shows no unconfirmed details and no review button without a verified link', async () => {
     renderApp('/en/info');
-    expect(await screen.findByRole('button', { name: 'Review on Google' })).toBeDisabled();
-    expect(screen.getAllByText(/Will be added once confirmed/).length).toBe(3);
+    expect(await screen.findByRole('heading', { level: 1 })).toBeInTheDocument();
+    expect(screen.queryByRole('button', { name: 'Review on Google' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Review on Google' })).toBeNull();
+    expect(screen.queryByText('Address')).toBeNull();
   });
 
   it.each(['/xx', '/en/menu/unknown', '/en/item/unknown', '/en/nope/deeper', '/totally/unknown'])(

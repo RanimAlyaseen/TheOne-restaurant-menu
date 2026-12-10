@@ -6,61 +6,73 @@ import { MenuPhoto } from '../../components/MenuPhoto';
 import { isDisplayable } from '../../lib/images';
 
 /**
- * A scannable menu line: name, original Turkish name (for ordering), short
- * description and price — readable without opening anything. The whole card
- * is a link to the detail view.
+ * A compact menu line: name, original Turkish name (for ordering), a short
+ * description and the price, with the dish photo beside it. The whole row is a link to the detail view.
  */
 export function ProductRow({
   product,
   promoLabel,
   context,
+  hideMissingPrice = false,
+  eagerPhoto = false,
 }: {
   product: Product;
   promoLabel?: string;
   /** Where the item sits on the menu, shown in search results. */
   context?: string;
+  /** The section note already says to ask staff, so don't repeat it on every row. */
+  hideMissingPrice?: boolean;
+  /** For the first rows on screen (the page's largest paint). */
+  eagerPhoto?: boolean;
 }) {
   const { locale, pick } = useI18n();
   const name = pick(product.name);
   const description = product.description ? pick(product.description) : null;
   const showOriginal = locale !== 'tr' && product.name.tr !== name;
+  const photo = isDisplayable(product.image, 'product') ? product.image : null;
 
   return (
-    <article className="group relative flex gap-4 rounded-card border border-transparent px-4 py-4 transition-colors hover:border-line hover:bg-surface focus-within:border-line focus-within:bg-surface">
-      <div className="min-w-0 flex-1 [overflow-wrap:anywhere]">
-        {context && (
-          <p className="mb-0.5 text-xs font-medium uppercase tracking-[0.08em] text-brand-text">
-            {context}
-          </p>
-        )}
-        <h3 className="font-display text-lg leading-snug font-semibold text-cream">
+    <article
+      className={`press group relative flex gap-3 ${photo ? 'min-h-32' : ''} rounded-2xl border border-line bg-surface p-3 hover:border-muted/60 focus-within:border-muted/60 sm:gap-4`}
+    >
+      <div className="flex min-w-0 flex-1 flex-col [overflow-wrap:break-word]">
+        {context && <p className="kicker mb-1 !text-[0.625rem] text-brand-text">{context}</p>}
+        <h3 className="text-base leading-snug font-bold text-cream">
           <Link
             to={`/${locale}/item/${product.id}`}
-            className="outline-none after:absolute after:inset-0 after:rounded-card after:content-[''] focus-visible:after:outline-3 focus-visible:after:outline-amber"
+            className="outline-none after:absolute after:inset-0 after:content-[''] focus-visible:after:outline-3 focus-visible:after:outline-amber"
           >
             {name}
           </Link>
         </h3>
         {showOriginal && (
-          <p className="mt-0.5 text-sm text-subtle" lang="tr">
+          <p className="mt-0.5 text-xs text-subtle" lang="tr">
             <bdi>{product.name.tr}</bdi>
           </p>
         )}
         {description && (
-          <p className="mt-1.5 text-[0.95rem] leading-relaxed text-muted">{description}</p>
-        )}
-        {promoLabel && (
-          <p className="mt-2 inline-flex rounded-full bg-brand px-2.5 py-0.5 text-xs font-semibold text-white">
-            {promoLabel}
+          <p className="mt-1 line-clamp-2 text-[0.8125rem] leading-snug text-muted">
+            {description}
           </p>
         )}
+        <div className="mt-auto flex flex-wrap items-center gap-2 pt-2.5 empty:hidden">
+          {!(hideMissingPrice && product.price === null) && <PriceTag price={product.price} />}
+          {promoLabel && (
+            <span className="kicker inline-flex bg-brand px-2 py-0.5 !text-[0.625rem] text-white">
+              {promoLabel}
+            </span>
+          )}
+        </div>
       </div>
-      <div className="flex shrink-0 flex-col items-end gap-2 pt-0.5 text-end">
-        <PriceTag price={product.price} />
-        {isDisplayable(product.image, 'product') && (
-          <MenuPhoto image={product.image} className="size-20 rounded-xl" />
-        )}
-      </div>
+      {photo && (
+        <MenuPhoto
+          image={photo}
+          eager={eagerPhoto}
+          sizes="(min-width: 640px) 128px, 104px"
+          label="tag"
+          className="aspect-square w-26 shrink-0 self-start rounded-xl sm:w-32"
+        />
+      )}
     </article>
   );
 }
