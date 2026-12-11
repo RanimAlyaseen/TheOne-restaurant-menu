@@ -122,6 +122,19 @@ test.describe('customer journeys', () => {
     await expect(page.getByRole('dialog', { name: 'Benim Kahvaltım' })).toBeVisible();
   });
 
+  test('the ☰ button lists every category and jumps to one', async ({ page }) => {
+    test.skip((page.viewportSize()?.width ?? 0) >= 1024, 'Wide screens have the side menu');
+    await page.goto('/tr/menu');
+    await page.getByRole('button', { name: 'Kategoriler' }).click();
+    const drawer = page.getByRole('dialog', { name: 'Kategoriler' });
+    await expect(drawer).toBeVisible();
+    await expect(drawer.getByRole('link')).toHaveCount(15);
+    await drawer.getByRole('link', { name: 'Tatlılar' }).click();
+    await expect(drawer).toBeHidden();
+    await expect(page).toHaveURL(/#g-desserts$/);
+    await expect(page.locator('#g-desserts')).toBeInViewport();
+  });
+
   test('unknown routes show a friendly 404 with a way back', async ({ page }) => {
     await page.goto('/en/item/not-a-dish');
     await expect(page.getByText('404')).toBeVisible();

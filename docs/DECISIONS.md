@@ -171,3 +171,7 @@ Ranim found that tapping a dish opened a new page, and going back dropped her at
 ## ADR-028: No photo label or credit on screen (10 Dec 2026)
 
 Ranim asked to remove the "Temsili fotoğraf" label and the photo credits; she will tell the restaurant herself that the photos are samples. Photos now show without a caption everywhere (menu, popup, landing, welcome, promotions, item page). The data still marks stock photos `isExample: true` and keeps their credits and licences (docs/PHOTOS.md), so they can be swapped for the restaurant's own photos later. Unsplash's licence needs no credit. The Freepik free licence does, so the Soğuk İçecekler photo is credited in the footer. This replaces the on-photo label part of ADR-014/ADR-016.
+
+## ADR-029: Fainter menu watermark and a ☰ categories list (10 Dec 2026)
+
+Ranim found the watermark too strong on the menu page, where it sits behind the dish cards. The menu page now uses `.pattern-soft` (opacity 0.05 light, 0.08 dark); the home page keeps the stronger pattern. On phones and tablets a ☰ button at the start of the group tab bar opens a drawer listing all categories with their icons; tapping one closes the drawer and jumps there. Wide screens keep the side menu.

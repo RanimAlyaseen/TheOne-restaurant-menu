@@ -19,6 +19,7 @@ export const tr = {
   'home.greeting': 'Afiyet olsun!',
   'home.greetingSub': 'Bugün canınız ne çekiyor?',
   'menu.allGroups': 'Kategoriler',
+  'menu.openGroups': 'Kategoriler',
   'menu.closeGroups': 'Kapat',
   'dish.close': 'Kapat',
   'home.all': 'Tümü',

@@ -4,6 +4,7 @@ type UiIcon =
   | IconName
   | 'search'
   | 'close'
+  | 'list'
   | 'chevron'
   | 'back'
   | 'pin'
@@ -37,6 +38,7 @@ const PATHS: Record<UiIcon, string> = {
   tea: 'M7 8h10l-1 4c-.5 2 .5 4 .5 6a2 2 0 0 1-2 2h-5a2 2 0 0 1-2-2c0-2 1-4 .5-6L7 8Zm-1 0h12M5 21h14M12 3v2',
   search: 'M11 4a7 7 0 1 0 0 14 7 7 0 0 0 0-14Zm9 16-4-4',
   close: 'M6 6l12 12M18 6 6 18',
+  list: 'M4 7h16M4 12h16M4 17h16',
   chevron: 'm9 6 6 6-6 6',
   home: 'M4 11 12 4l8 7M6 9.5V20h4.5v-5.5h3V20H18V9.5',
   sun: 'M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6l1.4 1.4m10 10 1.4 1.4M5.6 18.4 7 17m10-10 1.4-1.4',
