@@ -4,6 +4,7 @@ import { useI18n } from '../i18n/context';
 import { Icon } from './Icon';
 import { LanguageSwitcher } from './LanguageSwitcher';
 import { Wordmark } from './Wordmark';
+import { AUTHOR, BRAND_NAME, BRAND_TAGLINE, COPYRIGHT_YEAR } from '../brand';
 
 /**
  * After an in-app navigation, move focus to the new page's heading so screen
@@ -60,7 +61,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               <Link
                 to={`/${locale}`}
                 className="block shrink-0"
-                aria-label={`TheOne, ${t('menu.backToMenu')}`}
+                aria-label={`${BRAND_NAME} ${BRAND_TAGLINE.toLowerCase()}, ${t('menu.backToMenu')}`}
               >
                 <Wordmark />
               </Link>
@@ -103,9 +104,18 @@ export function AppShell({ children }: { children: ReactNode }) {
         <div className="mx-auto max-w-7xl">
           <Wordmark />
           <p className="mt-3 text-xs text-subtle">
-            {t('footer.by')} ·{' '}
+            {t('footer.by', { year: COPYRIGHT_YEAR, author: AUTHOR })}
+          </p>
+          <p className="mt-1 text-xs text-subtle">
             <Link to={`/${locale}/info`} className="underline underline-offset-2 hover:text-cream">
               {t('home.info')}
+            </Link>{' '}
+            ·{' '}
+            <Link
+              to={`/${locale}/info#photos`}
+              className="underline underline-offset-2 hover:text-cream"
+            >
+              {t('footer.credits')}
             </Link>
           </p>
           {/* Freepik's free licence requires this credit (ADR-028). */}

@@ -8,6 +8,7 @@ import { LOCALE_META, readStoredLocale, storeLocale } from '../../i18n/locale';
 import { Wordmark } from '../../components/Wordmark';
 import { MenuPhoto } from '../../components/MenuPhoto';
 import { useMenuState } from '../../app/menuContext';
+import { BRAND_NAME } from '../../brand';
 
 /**
  * Every visit starts here (Ranim, 10 Dec 2026): choose a language, then open
@@ -33,7 +34,7 @@ function Welcome() {
   const { state } = useMenuState();
   const cover = state.status === 'ready' ? state.menu.branch.coverImage : undefined;
   useEffect(() => {
-    document.title = "TheOne · Menü";
+    document.title = `${BRAND_NAME} · Menü`;
   }, []);
 
   // Option B (Ranim, 10 Dec 2026): full-screen photo, one dark card in the middle.

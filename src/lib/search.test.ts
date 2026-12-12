@@ -14,7 +14,7 @@ describe('normalizeForSearch', () => {
     expect(normalizeForSearch('Şöleni Çay Ğ')).toBe('soleni cay g');
   });
   it('strips punctuation and collapses whitespace', () => {
-    expect(normalizeForSearch("  Big   TheOne's!!  ")).toBe('theone s');
+    expect(normalizeForSearch("  Chef's   Pick!!  ")).toBe('chef s pick');
   });
   it('normalises Arabic variants and diacritics', () => {
     expect(normalizeForSearch('أُومليت')).toBe(normalizeForSearch('اومليت'));

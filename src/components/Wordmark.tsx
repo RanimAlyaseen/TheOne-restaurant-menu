@@ -1,6 +1,8 @@
+import { BRAND_NAME, BRAND_TAGLINE } from '../brand';
+
 /**
- * Temporary typographic identity in condensed capitals. The official Big
- * TheOne's logo is NOT used until brand permission is granted (ADR-006).
+ * Typographic wordmark in condensed capitals for the fictional demo
+ * restaurant (ADR-030). No real restaurant's logo is used.
  */
 export function Wordmark({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
   const lg = size === 'lg';
@@ -11,14 +13,17 @@ export function Wordmark({ size = 'sm' }: { size?: 'sm' | 'lg' }) {
           lg ? 'text-5xl tracking-[0.005em] sm:text-6xl' : 'text-[1.25rem] tracking-[0.01em]'
         }`}
       >
-        THEONE
+        {BRAND_NAME.toUpperCase()}
+        <span aria-hidden="true" className="text-brand">
+          .
+        </span>
       </span>{' '}
       <span
         className={`font-latin font-semibold text-muted ${
           lg ? 'mt-2 text-xs tracking-[0.5em]' : 'mt-1 text-[0.53rem] tracking-[0.42em]'
         }`}
       >
-        DIGITAL MENU
+        {BRAND_TAGLINE}
       </span>
     </span>
   );

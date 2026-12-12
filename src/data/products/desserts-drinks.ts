@@ -65,8 +65,8 @@ export const dessertProducts = [
   item({ id: 'cup-anatolia', cat: 'ice-cream', photo: 'P12', section: 'meyve & dondurma', price: 400,
     name: ['Cup Anatolia', 'Cup Anatolia', 'كوب أناضوليا'],
     desc: ['1 top çilek, 1 top karadut, 1 top limon, 1 top vanilya.', '1 scoop each: strawberry, black mulberry, lemon, vanilla.', 'كرة واحدة من كل من: فراولة، توت أسود، ليمون، فانيلا.'] }),
-  item({ id: 'cup-house', cat: 'ice-cream', photo: 'P12', section: 'meyve & dondurma', price: 400,
-    name: ["Cup TheOne", "Cup TheOne", 'كوب ذا وان'],
+  item({ id: 'cup-ozel', cat: 'ice-cream', photo: 'P12', section: 'meyve & dondurma', price: 400,
+    name: ['Cup Özel', 'Special Cup', 'كوب خاص'],
     desc: ['1 top çikolata, 1 top çilek, 1 top vanilya, 1 top muz.', '1 scoop each: chocolate, strawberry, vanilla, banana.', 'كرة واحدة من كل من: شوكولاتة، فراولة، فانيلا، موز.'] }),
   item({ id: 'cup-kids', cat: 'ice-cream', photo: 'P12', section: 'meyve & dondurma', price: 400,
     name: ['Cup Kids', 'Cup Kids', 'كوب الأطفال'],
@@ -208,7 +208,7 @@ export const nargileProducts = [
     'Leydi Killer, Love 66, İzmir Romantik, Moskow',
     'Leydi Killer, Love 66, İzmir Romantik, Moskow',
     'ليدي كيلر، لوف 66، إزمير رومانتيك، موسكو']),
-  flavourGroup('nargile-naturel', "theone naturel", ["TheOne Naturel", "TheOne Natural", 'ذا وان ناتشرال'], [
+  flavourGroup('nargile-naturel', 'ev naturel', ['Ev Naturel', 'House Natural', 'ناتشرال البيت'], [
     'Ananas, Kavun, Karpuz', 'Pineapple, melon, watermelon', 'أناناس، شمام، بطيخ']),
   flavourGroup('nargile-masaustu', 'masaüstü', ['Masaüstü', 'Table Top', 'أرجيلة الطاولة'], [
     'Lamborghini, Uzay Mekiği', 'Lamborghini, Space Shuttle (Uzay Mekiği)', 'لامبورغيني، المكوك الفضائي']),

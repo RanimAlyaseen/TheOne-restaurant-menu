@@ -12,6 +12,7 @@ import { isDisplayable } from '../../lib/images';
 import { findCategory, findGroup, findProduct } from '../../lib/menu';
 import { livePromotions } from '../../lib/promotions';
 import { NotFoundPage } from '../menu/NotFoundPage';
+import { BRAND_NAME } from '../../brand';
 
 export function ProductPage() {
   return <MenuGate>{(menu) => <ProductDetail menu={menu} />}</MenuGate>;
@@ -32,7 +33,7 @@ function ProductDetail({ menu }: { menu: MenuSnapshot }) {
   const { editsReady } = useMenuState();
 
   useEffect(() => {
-    if (product) document.title = `${pick(product.name)} · TheOne`;
+    if (product) document.title = `${pick(product.name)} · ${BRAND_NAME}`;
   }, [product, pick]);
 
   if (!product || !category || !group) {

@@ -2,10 +2,10 @@ import type { Messages } from './tr';
 
 export const en: Messages = {
   'app.skipToContent': 'Skip to content',
-  'concept.badge': 'Unofficial concept',
-  'concept.short': 'Concept',
+  'concept.badge': 'Concept demo',
+  'concept.short': 'Demo',
   'concept.banner':
-    'This is an unofficial preview prepared by NemoTech. Dishes and prices were transcribed from the printed menu on 8 December 2026 and have not yet been confirmed by the restaurant. Please order from the staff.',
+    '{name} is a fictional restaurant. This site is a portfolio demo: dishes, prices and offers are sample content. Nothing can be ordered here.',
   'welcome.title': 'Welcome',
   'welcome.open': 'Go to menu',
   'nav.home': 'Home',
@@ -63,9 +63,9 @@ export const en: Messages = {
   'info.review.title': 'Share your experience',
   'info.review.body': 'Your opinion matters. You’re welcome to leave an honest review on Google.',
   'info.review.cta': 'Review on Google',
-  'info.about.title': 'About this preview',
+  'info.about.title': 'About this demo',
   'info.about.body':
-    'This site is an independent concept created by NemoTech for TheOne. It is not officially affiliated with the restaurant. It has no ordering, payment or personal-data collection.',
+    'A trilingual (Turkish, English, Arabic) digital menu concept, designed and built by {author}. It is not affiliated with any real restaurant. It has no ordering, payment or personal-data collection.',
   'notFound.title': 'Page not found',
   'notFound.body': 'The page you were looking for doesn’t exist.',
   'notFound.cta': 'Back to the menu',
@@ -121,6 +121,12 @@ export const en: Messages = {
   'admin.photo': 'Photo (optional)',
   'admin.photoRemove': 'Remove photo',
   'admin.photoFailed': 'This photo couldn’t be opened. Try a JPG or PNG.',
-  'footer.by': 'A NemoTech concept preview',
+  'footer.by': '© {year} {author}. Concept demo; menu content is illustrative.',
+  'footer.credits': 'Photo credits',
+  'credits.title': 'Photos and licences',
+  'credits.intro':
+    'Every photo in this demo is a stock photo used under its licence, as an illustration only. The photographer, source and licence of each are listed below. Photos were cropped and resized.',
+  'credits.photoBy': 'Photo: {credit}',
+  'credits.source': 'Source',
   'footer.photoCredit': 'Cold Drinks photo: rawpixel.com / Freepik',
 };

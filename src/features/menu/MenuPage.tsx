@@ -6,6 +6,7 @@ import { useI18n } from '../../i18n/context';
 import type { GroupView } from '../../lib/menu';
 import { NotFoundPage } from './NotFoundPage';
 import { OnePageMenu, scrollBelowBars } from './OnePageMenu';
+import { BRAND_NAME } from '../../brand';
 
 /** The whole menu on one scroll; opens at the section chosen on the landing page. */
 export function MenuPage() {
@@ -17,7 +18,7 @@ function Menu({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   const { hash } = useLocation();
 
   useEffect(() => {
-    document.title = `${t('menu.backToMenu')} · TheOne ${pick(menu.branch.branchName)}`;
+    document.title = `${t('menu.backToMenu')} · ${BRAND_NAME} ${pick(menu.branch.branchName)}`;
   }, [menu, pick, t]);
 
   // Open at the chosen section, just under the header and the tabs.
@@ -36,7 +37,7 @@ function Menu({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
     <div className="glow">
       <div className="mx-auto max-w-7xl">
         <h1 className="sr-only">
-          TheOne {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
+          {BRAND_NAME} {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
         </h1>
         <OnePageMenu menu={menu} groups={groups} />
       </div>

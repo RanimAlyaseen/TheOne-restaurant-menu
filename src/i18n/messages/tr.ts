@@ -1,10 +1,10 @@
 /** Turkish is the source language: its keys define the shape for every locale. */
 export const tr = {
   'app.skipToContent': 'İçeriğe geç',
-  'concept.badge': 'Resmi olmayan konsept',
-  'concept.short': 'Konsept',
+  'concept.badge': 'Konsept demo',
+  'concept.short': 'Demo',
   'concept.banner':
-    'Bu, NemoTech tarafından hazırlanmış resmi olmayan bir önizlemedir. Ürün ve fiyatlar 8 Aralık 2026 tarihli basılı menüden aktarılmıştır; restoran tarafından henüz onaylanmamıştır. Siparişinizi lütfen personele veriniz.',
+    '{name} hayali bir restorandır. Bu site bir portföy demosudur: ürünler, fiyatlar ve kampanyalar örnek içeriktir. Buradan sipariş verilemez.',
   'welcome.title': 'Hoş geldiniz',
   'welcome.open': 'Menüye git',
   'nav.home': 'Ana sayfa',
@@ -63,9 +63,9 @@ export const tr = {
   'info.review.body':
     'Görüşleriniz bizim için değerli. Google’da dürüst bir değerlendirme bırakabilirsiniz.',
   'info.review.cta': 'Google’da değerlendir',
-  'info.about.title': 'Bu önizleme hakkında',
+  'info.about.title': 'Bu demo hakkında',
   'info.about.body':
-    'Bu site, TheOne için NemoTech tarafından hazırlanmış bağımsız bir konsepttir. Restoranla resmi bir bağlantısı yoktur. Sipariş, ödeme veya kişisel veri toplama özelliği bulunmaz.',
+    'Üç dilli (Türkçe, İngilizce, Arapça) dijital menü konsepti; tasarım ve geliştirme: {author}. Gerçek bir restoranla bağlantısı yoktur. Sipariş, ödeme veya kişisel veri toplama özelliği bulunmaz.',
   'notFound.title': 'Sayfa bulunamadı',
   'notFound.body': 'Aradığınız sayfa mevcut değil.',
   'notFound.cta': 'Menüye dön',
@@ -121,7 +121,13 @@ export const tr = {
   'admin.photo': 'Fotoğraf (isteğe bağlı)',
   'admin.photoRemove': 'Fotoğrafı kaldır',
   'admin.photoFailed': 'Bu fotoğraf açılamadı. JPG veya PNG deneyin.',
-  'footer.by': 'NemoTech konsept önizlemesi',
+  'footer.by': '© {year} {author}. Konsept demo; menü içeriği örnektir.',
+  'footer.credits': 'Fotoğraf lisansları',
+  'credits.title': 'Fotoğraflar ve lisansları',
+  'credits.intro':
+    'Bu demodaki tüm fotoğraflar, lisanslarına uygun olarak kullanılan stok fotoğraflardır ve yalnızca örnek amaçlıdır. Her fotoğraf için fotoğrafçı, kaynak ve lisans aşağıdadır. Fotoğraflar kırpılmış ve yeniden boyutlandırılmıştır.',
+  'credits.photoBy': 'Fotoğraf: {credit}',
+  'credits.source': 'Kaynak',
   'footer.photoCredit': 'Soğuk İçecekler fotoğrafı: rawpixel.com / Freepik',
 } as const;
 

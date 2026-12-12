@@ -11,6 +11,7 @@ import { menuSnapshot } from './data/menu';
 import { LOCALES, type Locale } from './domain/types';
 import { LOCALE_META, isLocale } from './i18n/locale';
 import { messages } from './i18n/messages';
+import { BRAND_NAME } from './brand';
 
 export interface RenderedPage {
   html: string;
@@ -25,18 +26,18 @@ const handler = createStaticHandler(routes);
 function titleFor(pathname: string, locale: Locale): string {
   const [, , kind, id] = pathname.split('/');
   const pick = (t: Record<Locale, string>) => t[locale] || t.tr;
-  if (pathname === '/') return "TheOne · Menü";
+  if (pathname === '/') return `${BRAND_NAME} · Menü`;
   if (kind === 'menu') {
     const g = menuSnapshot.groups.find((x) => x.id === id);
-    if (g) return `${pick(g.name)} · TheOne`;
+    if (g) return `${pick(g.name)} · ${BRAND_NAME}`;
   }
   if (kind === 'item') {
     const p = menuSnapshot.products.find((x) => x.id === id);
-    if (p) return `${pick(p.name)} · TheOne`;
+    if (p) return `${pick(p.name)} · ${BRAND_NAME}`;
   }
-  if (kind === 'admin') return `${messages[locale]['admin.title']} · TheOne`;
-  if (kind === 'info') return `${messages[locale]['info.title']} · TheOne`;
-  return `TheOne ${pick(menuSnapshot.branch.branchName)} · ${messages[locale]['menu.backToMenu']}`;
+  if (kind === 'admin') return `${messages[locale]['admin.title']} · ${BRAND_NAME}`;
+  if (kind === 'info') return `${messages[locale]['info.title']} · ${BRAND_NAME}`;
+  return `${BRAND_NAME} ${pick(menuSnapshot.branch.branchName)} · ${messages[locale]['menu.backToMenu']}`;
 }
 
 export async function render(pathname: string): Promise<RenderedPage> {

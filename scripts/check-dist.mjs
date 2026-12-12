@@ -52,6 +52,8 @@ const CREDIT_HOSTS = [
   'www\\.rawpixel\\.com',
   'stocksnap\\.io',
   'wordpress\\.org',
+  'www\\.magnific\\.com',
+  'www\\.freepik\\.com',
 ];
 const html = files.filter((f) => f.endsWith('.html'));
 for (const f of html) {

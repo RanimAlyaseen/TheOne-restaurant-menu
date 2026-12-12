@@ -206,9 +206,9 @@
     "originalUrl": "https://images.unsplash.com/photo-1633040243823-6bf8d4edb0ec?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
     "title": "a table topped with lots of different types of food",
     "alt": {
-      "tr": "TheOne Köy Kahvaltısı (2 kişilik) (temsili fotoğraf)",
-      "en": "TheOne Village Breakfast (for 2) (illustrative photo)",
-      "ar": "فطور القرية من ذا وان (لشخصين) (صورة توضيحية)"
+      "tr": "Köy Kahvaltısı (2 kişilik) (temsili fotoğraf)",
+      "en": "Village Breakfast (for 2) (illustrative photo)",
+      "ar": "فطور القرية (لشخصين) (صورة توضيحية)"
     }
   },
   {
@@ -839,8 +839,8 @@
     }
   },
   {
-    "id": "dish-house-lokum",
-    "file": "house-lokum.jpg",
+    "id": "dish-ev-usulu-lokum",
+    "file": "ev-usulu-lokum.jpg",
     "use": "dish",
     "ratio": 1.0,
     "photographer": "tookthescenicroute",
@@ -852,9 +852,9 @@
     "originalUrl": "https://live.staticflickr.com/163/391648530_2cbeac975c_b.jpg",
     "title": "New York Strip steak",
     "alt": {
-      "tr": "TheOne Lokum (temsili fotoğraf)",
-      "en": "TheOne Lokum Steak (illustrative photo)",
-      "ar": "ستيك لوكوم من ذا وان (صورة توضيحية)"
+      "tr": "Ev Usulü Lokum (temsili fotoğraf)",
+      "en": "House Lokum Steak (illustrative photo)",
+      "ar": "ستيك لوكوم على طريقة البيت (صورة توضيحية)"
     }
   },
   {
@@ -877,8 +877,8 @@
     }
   },
   {
-    "id": "dish-house-kebap",
-    "file": "house-kebap.jpg",
+    "id": "dish-ev-usulu-kebap",
+    "file": "ev-usulu-kebap.jpg",
     "use": "dish",
     "ratio": 1.0,
     "photographer": "goodiesfirst",
@@ -890,9 +890,9 @@
     "originalUrl": "https://live.staticflickr.com/4053/4383892208_57e2dc2ab1_b.jpg",
     "title": "sahara beyti kebab",
     "alt": {
-      "tr": "TheOne Kebap (temsili fotoğraf)",
-      "en": "TheOne Kebab (illustrative photo)",
-      "ar": "كباب ذا وان (صورة توضيحية)"
+      "tr": "Ev Usulü Kebap (temsili fotoğraf)",
+      "en": "House Kebab (illustrative photo)",
+      "ar": "كباب على طريقة البيت (صورة توضيحية)"
     }
   },
   {
@@ -2834,8 +2834,8 @@
     }
   },
   {
-    "id": "dish-cup-house",
-    "file": "cup-house.jpg",
+    "id": "dish-cup-ozel",
+    "file": "cup-ozel.jpg",
     "use": "dish",
     "ratio": 1.0,
     "photographer": "Kelsey Curtis",
@@ -2847,9 +2847,9 @@
     "originalUrl": "https://images.unsplash.com/photo-1597249536924-b226b1a1259d?ixid=NHwxMjA3fDA&ixlib=rb-4.1.0&w=1200&q=80&fm=jpg",
     "title": "Two scoops of vanilla ice cream with berry swirl in a glass bowl",
     "alt": {
-      "tr": "Cup TheOne (temsili fotoğraf)",
-      "en": "Cup TheOne (illustrative photo)",
-      "ar": "كوب ذا وان (صورة توضيحية)"
+      "tr": "Cup Özel (temsili fotoğraf)",
+      "en": "Special Cup (illustrative photo)",
+      "ar": "كوب خاص (صورة توضيحية)"
     }
   },
   {
@@ -3645,9 +3645,9 @@
     "originalUrl": "https://live.staticflickr.com/2701/4039163471_f91a9be7bf_b.jpg",
     "title": "Hookah Innovation",
     "alt": {
-      "tr": "TheOne Naturel (temsili fotoğraf)",
-      "en": "TheOne Natural (illustrative photo)",
-      "ar": "ذا وان ناتشرال (صورة توضيحية)"
+      "tr": "Ev Naturel (temsili fotoğraf)",
+      "en": "House Natural (illustrative photo)",
+      "ar": "ناتشرال البيت (صورة توضيحية)"
     }
   },
   {

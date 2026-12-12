@@ -10,8 +10,8 @@ Only `dist/` (set in `wrangler.toml`). `npm run check:dist` fails the build if `
 
 ## Hostnames that must be protected
 
-| Hostname                                  | What it is                                                      | Protection                                                           |
-| ----------------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
+| Hostname                        | What it is                                                      | Protection                                                           |
+| ------------------------------- | --------------------------------------------------------------- | -------------------------------------------------------------------- |
 | `menu-demo-preview.pages.dev`   | Production deployment of the Pages project                      | Access application 1                                                 |
 | `*.menu-demo-preview.pages.dev` | Every preview and branch deployment (`<hash>.` and `<branch>.`) | Access application 2 (and Pages "Enable access policy" for previews) |
 

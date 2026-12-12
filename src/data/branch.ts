@@ -1,13 +1,14 @@
+import { BRAND_NAME } from '../brand';
 import type { Branch } from '../domain/types';
 
 /**
- * Branch facts. Anything not confirmed by the restaurant stays `null` and the UI
- * shows a "to be confirmed" state instead of a guess.
+ * Facts about the fictional demo restaurant (ADR-030). Contact fields stay
+ * `null`: a demo has no real address, phone or opening hours.
  */
 export const branch: Branch = {
   id: 'demo',
-  restaurantName: "TheOne",
-  branchName: { tr: 'Demo Şubesi', en: 'Demo Branch', ar: 'فرع التجريبي' },
+  restaurantName: BRAND_NAME,
+  branchName: { tr: 'Demo menü', en: 'Demo menu', ar: 'قائمة تجريبية' },
   city: 'İstanbul',
   address: null,
   phone: null,

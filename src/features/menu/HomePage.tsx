@@ -12,6 +12,7 @@ import { PromoStrip } from '../promotions/PromoStrip';
 import { SearchResults } from '../search/SearchResults';
 import { MenuIndex } from './MenuIndex';
 import { ThemeSwitcher } from '../../components/ThemeSwitcher';
+import { BRAND_NAME } from '../../brand';
 
 export function HomePage() {
   return <MenuGate>{(menu, groups) => <Home menu={menu} groups={groups} />}</MenuGate>;
@@ -25,7 +26,7 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
   const autoFocus = params.get('focus') === 'search';
 
   useEffect(() => {
-    document.title = `TheOne ${pick(menu.branch.branchName)} · ${t('menu.backToMenu')}`;
+    document.title = `${BRAND_NAME} ${pick(menu.branch.branchName)} · ${t('menu.backToMenu')}`;
   }, [menu, pick, t]);
 
   const results = useMemo(
@@ -47,7 +48,7 @@ function Home({ menu, groups }: { menu: MenuSnapshot; groups: GroupView[] }) {
     <div className="glow pattern">
       <div className="mx-auto max-w-7xl pt-4">
         <h1 className="sr-only">
-          TheOne {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
+          {BRAND_NAME} {pick(menu.branch.branchName)} — {t('menu.backToMenu')}
         </h1>
 
         {/* Wide screens: greeting and search beside the campaigns, then the menu. */}

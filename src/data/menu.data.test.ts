@@ -114,7 +114,7 @@ describe('menu dataset integrity', () => {
     expect(m.products.length).toMatchInlineSnapshot(`189`);
   });
 
-  it('matches the reconciled counts in docs/DATA-SOURCES.md', () => {
+  it('matches the reconciled data counts', () => {
     const count = (f: (p: (typeof m.products)[number]) => boolean) => m.products.filter(f).length;
     expect({
       printed: count((p) => p.price?.origin === 'printed'),

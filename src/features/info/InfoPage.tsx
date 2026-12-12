@@ -2,8 +2,10 @@ import { useEffect, type ReactNode } from 'react';
 import { Icon } from '../../components/Icon';
 import { MenuGate } from '../../components/MenuGate';
 import type { MenuSnapshot } from '../../domain/types';
+import { shownPhotos } from '../../lib/credits';
 import { useI18n } from '../../i18n/context';
 import { safeExternalUrl } from '../../lib/url';
+import { AUTHOR, BRAND_NAME } from '../../brand';
 
 export function InfoPage() {
   return <MenuGate>{(menu) => <Info menu={menu} />}</MenuGate>;
@@ -38,7 +40,7 @@ function Info({ menu }: { menu: MenuSnapshot }) {
   const reviewUrl = safeExternalUrl(b.googleReviewUrl);
 
   useEffect(() => {
-    document.title = `${t('info.title')} · TheOne`;
+    document.title = `${t('info.title')} · ${BRAND_NAME}`;
   }, [t]);
 
   return (
@@ -108,9 +110,76 @@ function Info({ menu }: { menu: MenuSnapshot }) {
         <h2 id="about-h" className="sec-title">
           {t('info.about.title')}
         </h2>
-        <p className="mt-2 leading-relaxed text-muted">{t('concept.banner')}</p>
-        <p className="mt-2 leading-relaxed text-muted">{t('info.about.body')}</p>
+        <p className="mt-2 leading-relaxed text-muted">
+          {t('concept.banner', { name: BRAND_NAME })}
+        </p>
+        <p className="mt-2 leading-relaxed text-muted">
+          {t('info.about.body', { author: AUTHOR })}
+        </p>
       </section>
+
+      <PhotoCredits menu={menu} />
     </div>
+  );
+}
+
+/**
+ * Photographer, source and licence for every stock photo (ADR-030). CC BY and
+ * Freepik require attribution; the others get it anyway.
+ */
+function PhotoCredits({ menu }: { menu: MenuSnapshot }) {
+  const { t, pick } = useI18n();
+  const list = shownPhotos(menu);
+  return (
+    <section
+      id="photos"
+      aria-labelledby="photos-h"
+      className="mt-8 scroll-mt-6 rounded-2xl border border-line bg-surface p-5"
+    >
+      <h2 id="photos-h" className="sec-title">
+        {t('credits.title')}
+      </h2>
+      <p className="mt-2 leading-relaxed text-muted">{t('credits.intro')}</p>
+      <ul className="mt-4 divide-y divide-line text-sm">
+        {list.map((img) => {
+          const source = safeExternalUrl(img.sourceUrl);
+          const licence = safeExternalUrl(img.licenseUrl ?? null);
+          return (
+            <li key={img.src} className="py-2">
+              <span className="text-cream">{pick(img.alt)}</span>
+              <span className="block text-subtle">
+                {t('credits.photoBy', { credit: img.credit })}
+                {source && (
+                  <>
+                    {' · '}
+                    <a
+                      href={source}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline underline-offset-2"
+                    >
+                      {t('credits.source')}
+                    </a>
+                  </>
+                )}
+                {' · '}
+                {licence ? (
+                  <a
+                    href={licence}
+                    target="_blank"
+                    rel="noopener noreferrer license"
+                    className="underline underline-offset-2"
+                  >
+                    {img.licenseLabel ?? img.license}
+                  </a>
+                ) : (
+                  (img.licenseLabel ?? img.license)
+                )}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
   );
 }

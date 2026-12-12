@@ -1,8 +1,8 @@
 {
-  "name": "theone-menu",
+  "name": "trilingual-menu-demo",
   "private": true,
   "version": "0.1.0",
-  "description": "Unofficial NemoTech client-preview concept: trilingual digital menu for TheOne.",
+  "description": "Portfolio demo: a trilingual (Turkish, English, Arabic) QR menu for a fictional restaurant. React, TypeScript, Vite, Tailwind.",
   "type": "module",
   "engines": {
     "node": ">=22"

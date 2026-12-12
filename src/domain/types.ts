@@ -1,5 +1,5 @@
 /**
- * Domain model for the TheOne digital menu.
+ * Domain model for the trilingual digital menu demo.
  *
  * These types are the contract between the data layer (today: static TypeScript
  * data; later: an API backed by a database) and the UI. Components must depend

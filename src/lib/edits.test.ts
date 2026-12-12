@@ -3,6 +3,7 @@ import { menuSnapshot } from '../data/menu';
 import { EMPTY_EDITS, type MenuEdits } from '../domain/edits';
 import { applyEdits, newAddedId, parseEdits } from './edits';
 import { imageProblems } from './images';
+import { BRAND_NAME } from '../brand';
 
 const first = menuSnapshot.products.find((p) => p.price !== null)!;
 const edits = (e: Partial<MenuEdits>): MenuEdits => ({ ...EMPTY_EDITS, updatedAt: 'x', ...e });
@@ -117,7 +118,7 @@ describe('uploaded photos', () => {
       width: 10,
       height: 10,
       alt: { tr: 'a', en: 'a', ar: 'a' },
-      credit: "TheOne",
+      credit: BRAND_NAME,
       sourceUrl: null,
       isExample: false,
     };

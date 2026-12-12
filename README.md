@@ -1,12 +1,37 @@
-# TheOne: digital menu (concept preview)
+# Lokanta Sofra: a trilingual QR menu (portfolio demo)
 
-A trilingual (Turkish, English, Arabic) digital menu for the TheOne branch in Demo, built by NemoTech as a **client-preview concept**. It is not affiliated with or approved by the restaurant, and it is **not deployed**.
+A mobile-first digital menu in **Turkish, English and Arabic** for a café-restaurant, with a small admin panel. Designed and built by **Ranim Alyaseen**.
 
-- 187 menu items in 7 groups and 27 sections, transcribed from 15 photos of the printed menu (2026-12-08).
-- Read-only: no ordering, cart, payment or accounts.
-- Prices are **transcribed, not verified**. Sticker prices and hard-to-read prices are marked in the app.
+> **Concept demo.** Lokanta Sofra is a fictional restaurant. Dishes, prices and offers are sample content, and nothing can be ordered. Food photos are licensed stock photos, credited on the site's info page.
 
-## Quick start
+## The brief
+
+A busy neighbourhood restaurant has a long printed menu (about 190 items in 27 sections), in Turkish only, with prices updated on handwritten stickers. Many guests read Arabic or English. The goal: a QR menu any guest can read in their own language within seconds, that staff can keep up to date without reprinting.
+
+## What I built
+
+- **Three languages, one tap.** Every page in TR, EN and AR, with full right-to-left layout for Arabic (logical CSS properties throughout) and fonts chosen per script.
+- **A menu that reads like a menu.** Welcome screen with language choice, a landing page with one photo card per group, then a single scrolling menu with sticky group tabs (phones) or a side menu (desktop). Tapping a dish opens a floating card over the blurred menu, so guests never lose their place.
+- **Search** that ignores Turkish accents and case (for example `kofte` finds "Köfte").
+- **Light and dark themes**, a quiet food-icon watermark and group icons for a distinctive but calm look.
+- **Admin panel** (`/tr/admin`): add items with photos, change prices, mark items sold out, switch on discounts, delete and restore items. In this public demo it runs in **demo mode**: password `demo`, and changes are saved only in your own browser, so no visitor can change what others see. The same panel can store changes in Supabase (Postgres with row-level security) for a real client.
+- **Fast and static.** Every page is prerendered to HTML at build time, served from a CDN, with no backend needed to show the menu.
+
+## How it's built
+
+| Area          | Choice                                                                         |
+| ------------- | ------------------------------------------------------------------------------ |
+| UI            | React 19, React Router 7, Tailwind CSS 4, TypeScript (strict)                  |
+| Build         | Vite 8, build-time prerendering of every route                                 |
+| Data          | Typed menu data behind a `MenuRepository`; admin edits are a separate layer    |
+| Optional sync | Supabase (Postgres + storage) with row-level security, no client SDK in bundle |
+| Quality       | Vitest unit and integration tests, Playwright journeys with axe accessibility  |
+| Security      | Strict Content Security Policy, no third-party scripts or fonts, no tracking   |
+| Hosting       | Vercel (static)                                                                |
+
+Design and architecture decisions are recorded as ADRs in [docs/DECISIONS.md](docs/DECISIONS.md).
+
+## Run it locally
 
 Requires Node.js 22 or later.
 
@@ -15,56 +40,34 @@ npm install
 npm run dev          # http://localhost:5173
 ```
 
-Other commands:
+| Command            | What it does                                                        |
+| ------------------ | ------------------------------------------------------------------- |
+| `npm run check`    | Type check, lint, format check, unit tests, build with prerendering |
+| `npm test`         | Unit, component and integration tests (Vitest)                      |
+| `npm run test:e2e` | Browser journeys, accessibility and responsive checks (Playwright)  |
 
-| Command                 | What it does                                                                                       |
-| ----------------------- | -------------------------------------------------------------------------------------------------- |
-| `npm run check`         | Type check, lint, format check, unit tests, build                                                  |
-| `npm test`              | Unit, component and integration tests (Vitest)                                                     |
-| `npm run test:e2e`      | Browser journeys, accessibility and responsive tests (Playwright). Builds and serves on port 4173. |
-| `npm run validate:data` | Menu data integrity tests only                                                                     |
-| `npm run export:review` | Regenerates `docs/menu-verification.csv` for the restaurant to check prices and names              |
-| `npm run audit`         | Dependency vulnerability check                                                                     |
-
-First Playwright run: `npx playwright install chromium`. If the browser download is blocked, use an installed Chrome with `PW_CHROME_CHANNEL=chrome npm run test:e2e`.
+First Playwright run: `npx playwright install chromium`.
 
 ## Project layout
 
 ```
 src/
+  brand.ts      the demo restaurant's name, tagline and author
   app/          router, layouts, data provider
   components/   shared UI (header, price tag, search box, icons)
-  features/     welcome, menu, product, search, promotions, info screens
-  data/         menu data (categories, products, promotions, branch) and repository
+  features/     welcome, menu, product, search, promotions, info, admin
+  data/         menu data, photo assignments, repository, edit stores
   domain/       types
-  i18n/         UI messages in tr/en/ar and language handling
-  lib/          search, price, promotion, URL helpers
-  styles/       Tailwind theme tokens
+  i18n/         UI messages in tr/en/ar
+  lib/          search, price, promotion, image, URL and credit helpers
 e2e/            Playwright tests
-public/         _headers (security), robots.txt
-deploy/         Cloudflare Pages + Access configuration (not applied)
-docs/           all project documents
+docs/           requirements, architecture, design system, decisions, photo licences
 ```
 
-## Documents
+## Photos and licences
 
-| Document                                                              | Purpose                                              |
-| --------------------------------------------------------------------- | ---------------------------------------------------- |
-| [BRD](docs/BRD.md)                                                    | Business problem, goals, stakeholders, risks         |
-| [PRD](docs/PRD.md)                                                    | Users, journeys, features, open questions            |
-| [SRS](docs/SRS.md)                                                    | Requirement IDs and status                           |
-| [ARCHITECTURE](docs/ARCHITECTURE.md)                                  | System context, containers, components, deployment   |
-| [DATA-MODEL](docs/DATA-MODEL.md)                                      | Types and data rules                                 |
-| [DATA-SOURCES](docs/DATA-SOURCES.md)                                  | Photo-by-photo transcription notes and uncertainties |
-| [UX-STRATEGY](docs/UX-STRATEGY.md)                                    | Personas, navigation, two visual directions          |
-| [DESIGN-SYSTEM](docs/DESIGN-SYSTEM.md)                                | Tokens, type, components                             |
-| [SECURITY](docs/SECURITY.md)                                          | Threat model, headers, Release 2 requirements        |
-| [TEST-PLAN](docs/TEST-PLAN.md) / [TEST-RESULTS](docs/TEST-RESULTS.md) | Strategy, traceability, latest results               |
-| [ROADMAP](docs/ROADMAP.md)                                            | Milestones and approvals needed                      |
-| [DECISIONS](docs/DECISIONS.md)                                        | Architecture decision records                        |
+Every photo is a stock photo used under its licence (Unsplash License, CC BY 2.0, CC0, public domain or the Freepik free licence). The full list with photographer, source and licence is on the site at **Info → Photos and licences** and in [docs/PHOTOS.md](docs/PHOTOS.md). Photos were cropped, resized and re-encoded. The photos are not covered by this repository's copyright.
 
-## Important rules
+## Copyright
 
-- Do not deploy publicly without approval from Ranim (NemoTech).
-- The menu photos are internal reference material. They are not in git and must never be published.
-- Never invent menu items, prices or promotions. Uncertain values stay marked as unverified.
+© 2026 Ranim Alyaseen. All rights reserved for the code and design unless a licence file says otherwise. This is a concept demo; menu content is illustrative and does not describe any real restaurant.

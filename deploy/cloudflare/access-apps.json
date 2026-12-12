@@ -3,7 +3,7 @@
   "identity_provider": "One-time PIN (email code). No other login methods enabled.",
   "applications": [
     {
-      "name": "TheOne preview - production hostname",
+      "name": "Lokanta Sofra preview - production hostname",
       "type": "self_hosted",
       "domain": "menu-demo-preview.pages.dev",
       "session_duration": "24h",
@@ -14,7 +14,7 @@
       "policies": ["allow-named-reviewers"]
     },
     {
-      "name": "TheOne preview - all preview deployments",
+      "name": "Lokanta Sofra preview - all preview deployments",
       "type": "self_hosted",
       "domain": "*.menu-demo-preview.pages.dev",
       "session_duration": "24h",

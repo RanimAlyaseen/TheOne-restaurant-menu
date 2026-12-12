@@ -32,7 +32,7 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 
 ## ADR-006 Temporary typographic identity, no official logo
 
-- **Decision:** "TheOne" set in the project display font with a red apostrophe. The official logo and artwork from the printed menu are not reproduced until brand permission is granted.
+- **Decision:** The restaurant name is set in the project display font with a red accent. No real restaurant's logo or printed-menu artwork is reproduced (see ADR-030).
 
 ## ADR-007 Prices shown, clearly marked as unconfirmed
 
@@ -84,7 +84,7 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 ## ADR-017: Compact photo menu layout and photo audit
 
 **Status:** proposed, 8 Dec 2026. Home and the Breakfast page only, waiting for Ranim's approval before the rest. Changes the layout parts of ADR-016.
-**Context:** Ranim rejected the editorial layout as a magazine rather than a menu and named the a familiar QR menu QR menu as the UX reference (patterns only, no assets or branding).
+**Context:** Ranim rejected the editorial layout as a magazine rather than a menu and asked for a compact, efficient QR-menu layout like the ones guests already know (common patterns only, no third-party assets or branding).
 **Decision:** Home is a two-column grid of category photo cards in the order Breakfast, Quick Bites, Main Dishes, Salads, Desserts, Drinks, Nargile, with no lead banner or numbering. Category pages have no banner or visible title (the active tab names the group; the `h1` is for screen readers) so dishes start right under the sticky tabs. Dish rows show name, Turkish name, a two-line description, the price and the photo beside them. The phone header is one 56 px row. Photos are audited per dish: one that shows the wrong dish or ingredients, or whose licence chain is unclear, is removed (`rejectedPhotos` in `src/data/photoAssignments.ts`), and that dish shows no photo rather than a generic one.
 **Update (Ranim, same night):** the home page now opens with campaigns and items marked new (`Product.isNew`, set only when the restaurant says so; none yet), then every group with all of its sections as swipeable photo rows, instead of seven group tiles. Category pages get their own top bar (back, title, search, language), rounded section pills and a categories sheet. Signature details: red price tickets with a punched hole, a perforated "show your waiter" slip, red-bar section titles, a warm red glow and an "Afiyet olsun!" greeting.
 **Consequences:** Fewer dishes have photos, but every photo shown matches its dish. The audit now covers every group: 54 dish photos are removed (20 breakfast and rawpixel, 34 more on 8 Dec, including the six nargile flavour lists), so those items show no photo.
@@ -127,7 +127,7 @@ Short Architecture Decision Records. Status: Accepted unless noted.
 
 **Decision.** Either host works from `main`. Vercel uses `vercel.json` (same build, clean URLs, the same headers). Railway uses a Docker service: Node 22 builds and prerenders the site and runs `check:dist`, then Caddy serves `dist/` with the headers from `public/_headers` (`deploy/railway/Caddyfile`), clean URLs (`/tr` → `tr.html`) and `404.html` for unknown paths. The site is public on a `*.up.railway.app` address; pages stay `noindex`. Prices are still transcribed and unconfirmed by the restaurant, and photos are labelled illustrative.
 
-**Consequences.** Live on Vercel as https://theone-menu.vercel.app. Since 10 Dec 2026 the Vercel project is connected to this repo (production branch `deploy/railway`), so every push there redeploys; the first manual CLI deploys were blocked by Vercel's commit-author check. On Railway, every push to `main` would redeploy. Rollback: redeploy an earlier deployment in Railway, or remove the service.
+**Consequences.** Live on Vercel as the Vercel production URL. Since 10 Dec 2026 the Vercel project is connected to this repo (production branch `deploy/railway`), so every push there redeploys; the first manual CLI deploys were blocked by Vercel's commit-author check. On Railway, every push to `main` would redeploy. Rollback: redeploy an earlier deployment in Railway, or remove the service.
 
 ## ADR-023: Light and dark looks, chapter banners, clear sections (10 Dec 2026)
 
@@ -175,3 +175,17 @@ Ranim asked to remove the "Temsili fotoğraf" label and the photo credits; she w
 ## ADR-029: Fainter menu watermark and a ☰ categories list (10 Dec 2026)
 
 Ranim found the watermark too strong on the menu page, where it sits behind the dish cards. The menu page now uses `.pattern-soft` (opacity 0.05 light, 0.08 dark); the home page keeps the stronger pattern. On phones and tablets a ☰ button at the start of the group tab bar opens a drawer listing all categories with their icons; tapping one closes the drawer and jumps there. Wide screens keep the side menu.
+
+## ADR-030: Public portfolio demo with a fictional restaurant (12 Dec 2026)
+
+**Context.** The restaurant this menu was first built for declined the project. Ranim wants to show the work publicly as a portfolio piece without legal risk to herself or to the restaurant.
+
+**Decision.**
+
+- The app is dressed as a fictional restaurant. Its name, wordmark tagline and author live in `src/brand.ts`; titles, the wordmark and the admin/photo credit read from there. Dishes that carried the old restaurant's name are renamed to neutral house names (`ev-usulu-lokum`, `ev-usulu-kebap`, `cup-ozel`, "Ev Naturel"). No address, phone, map link or opening hours are set.
+- The header badge, welcome badge and info page say it is a concept demo; menu items, prices and offers are described as sample content. The footer reads "© 2026 Ranim Alyaseen. Concept demo; menu content is illustrative."
+- Photo licences: the info page has a "Photos and licences" section (`#photos`, linked from every footer) listing every photo the menu shows with photographer, source link and licence link (`shownPhotos`, `src/lib/credits.ts`). This is required for the 99 CC BY 2.0 photos and the Freepik photo, and it corrects ADR-028, which assumed only the Freepik photo needed credit. Dish cards and popups still show no caption.
+- The admin panel stays in demo mode on the public site (no `VITE_SUPABASE_ANON_KEY`): changes are saved in the visitor's own browser only and cannot alter what other visitors see. The menu is fully static, so it keeps working if a Supabase project is paused.
+- Removed internal material: the transcription log (`docs/DATA-SOURCES.md`) and the static design prototypes (`design/prototypes/`). No reference photo of a printed menu was ever committed (checked across all branches' history on 12 Dec 2026).
+
+**Consequences.** To change the restaurant name, edit `src/brand.ts` (the message files use `{name}`), then re-run the name replacement in `docs/`. Older commits in this repository's history still mention the original restaurant; publish from a fresh repository or squashed history if that matters.

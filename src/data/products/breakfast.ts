@@ -19,7 +19,7 @@ export const breakfastProducts = [
       'White cheese, kashar cheese, salami, honey, butter, black and green olives, 2 kinds of jam, tahini with grape molasses, Nutella, tomato, cucumber, pan-fried eggs and 2 teas.',
       'جبنة بيضاء، جبنة قشار، سلامي، عسل، زبدة، زيتون أسود وأخضر، نوعان من المربى، طحينة مع دبس العنب، نوتيلا، طماطم، خيار، بيض مقلي وكوبا شاي.'] }),
   item({ id: 'koy-kahvaltisi', cat: 'breakfast-plates', photo: 'P02', section: 'kahvaltı', price: 1250,
-    name: ["TheOne Köy Kahvaltısı (2 kişilik)", "TheOne Village Breakfast (for 2)", 'فطور القرية من ذا وان (لشخصين)'],
+    name: ['Köy Kahvaltısı (2 kişilik)', 'Village Breakfast (for 2)', 'فطور القرية (لشخصين)'],
     desc: ['Ezine beyaz peynir, kaşar peyniri, burgu peynir, hellim peyniri, salam, et jambon, tavuk jambon, sosis, domates, salatalık, 2 çeşit reçel, bal, kaymak, Nutella, acuka, siyah-yeşil zeytin, 2 adet sigara böreği, patates kızartması, menemen, sucuklu yumurta, tahin-pekmez ve 1 adet pot çay ile servis edilir.',
       'Ezine white cheese, kashar, twisted string cheese, halloumi, salami, beef ham, chicken ham, sausages, tomato, cucumber, 2 kinds of jam, honey, clotted cream, Nutella, acuka (spicy walnut and pepper dip), black and green olives, 2 cheese rolls, fries, menemen, eggs with sucuk, tahini with grape molasses and 1 pot of tea.',
       'جبنة إزينة البيضاء، جبنة قشار، جبنة مجدولة، حلوم، سلامي، لحم بقري مدخن، لحم دجاج مدخن، نقانق، طماطم، خيار، نوعان من المربى، عسل، قشطة، نوتيلا، أجوكا (غموس الجوز والفلفل الحار)، زيتون أسود وأخضر، رولان من بوريك الجبن، بطاطا مقلية، منمن، بيض بالسجق، طحينة مع دبس العنب وإبريق شاي.'],

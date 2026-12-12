@@ -1,10 +1,10 @@
 # Business Requirements Document (BRD)
 
-**Project:** NemoTech Project 001, TheOne digital menu. **Status:** client-preview concept, not commissioned, not affiliated with or endorsed by the restaurant.
+**Project:** NemoTech Project 001, Lokanta Sofra digital menu. **Status:** client-preview concept, not commissioned, not affiliated with or endorsed by the restaurant.
 
 ## Business problem
 
-The branch has a large printed menu (about 190 items across 27 sections) in Turkish only. Demo and the nearby areas have many Arabic-speaking and English-speaking visitors. Staff spend time translating, and guests struggle to find items or understand prices. Prices are updated with handwritten stickers, which are easy to misread.
+The branch has a large printed menu (about 190 items across 27 sections) in Turkish only. The neighbourhood has many Arabic-speaking and English-speaking visitors. Staff spend time translating, and guests struggle to find items or understand prices. Prices are updated with handwritten stickers, which are easy to misread.
 
 ## Objectives
 

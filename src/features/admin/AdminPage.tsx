@@ -9,6 +9,7 @@ import { applyEdits } from '../../lib/edits';
 import { AddItemForm } from './AddItemForm';
 import { ItemEditor, buttonClass, fieldClass, quietButtonClass } from './ItemEditor';
 import { withAddedItem, withItemEdit } from './adminEdits';
+import { BRAND_NAME } from '../../brand';
 
 /**
  * Admin panel (ADR-025): sign in, pick a section, then change prices,
@@ -21,7 +22,7 @@ export function AdminPage() {
   const [signedIn, setSignedIn] = useState<boolean | null>(null);
 
   useEffect(() => {
-    document.title = `${t('admin.title')} · TheOne`;
+    document.title = `${t('admin.title')} · ${BRAND_NAME}`;
     let cancelled = false;
     void editsStore.isSignedIn().then((ok) => {
       if (!cancelled) setSignedIn(ok);

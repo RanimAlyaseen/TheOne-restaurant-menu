@@ -2,6 +2,7 @@ import type { AddedItem, ItemEdit, MenuEdits } from '../domain/edits';
 import { EMPTY_EDITS } from '../domain/edits';
 import type { MenuImage, MenuSnapshot, Price, Product } from '../domain/types';
 import { isUploadedPhotoUrl } from '../data/onlineConfig';
+import { BRAND_NAME } from '../brand';
 
 const isPrice = (n: unknown): n is number =>
   typeof n === 'number' && Number.isInteger(n) && n > 0 && n < 1_000_000;
@@ -102,7 +103,7 @@ function addedToProduct(a: AddedItem): Product {
     height: a.photo.height,
     alt: name,
     license: 'restaurant-owned',
-    credit: "TheOne",
+    credit: BRAND_NAME,
     sourceUrl: null,
     isExample: false,
   };
