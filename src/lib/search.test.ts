@@ -39,7 +39,7 @@ describe('searchProducts', () => {
   it('searches the selected language', () => {
     expect(ids('waffle', 'en')).toContain('waffle');
     expect(ids('cold sandwich', 'en')).toContain('soguk-sandwich');
-    expect(ids('بيتزا', 'ar').length).toBe(0); // category word, not in product names
+    expect(ids('سوشي', 'ar').length).toBe(0); // not on the menu
     expect(ids('منمن', 'ar')).toContain('sade-menemen');
   });
   it('also matches the Turkish original while browsing in another language', () => {

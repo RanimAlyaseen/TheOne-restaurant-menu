@@ -128,5 +128,4 @@ export const en: Messages = {
     'Every photo in this demo is a stock photo used under its licence, as an illustration only. The photographer, source and licence of each are listed below. Photos were cropped and resized.',
   'credits.photoBy': 'Photo: {credit}',
   'credits.source': 'Source',
-  'footer.photoCredit': 'Cold Drinks photo: rawpixel.com / Freepik',
 };

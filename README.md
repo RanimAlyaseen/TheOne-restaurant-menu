@@ -66,7 +66,7 @@ docs/           requirements, architecture, design system, decisions, photo lice
 
 ## Photos and licences
 
-Every photo is a stock photo used under its licence (Unsplash License, CC BY 2.0, CC0, public domain or the Freepik free licence). The full list with photographer, source and licence is on the site at **Info → Photos and licences** and in [docs/PHOTOS.md](docs/PHOTOS.md). Photos were cropped, resized and re-encoded. The photos are not covered by this repository's copyright.
+Every photo is a stock photo used under its licence (Unsplash License, CC BY 2.0, CC0 or public domain). The full list with photographer, source and licence is on the site at **Info → Photos and licences** and in [docs/PHOTOS.md](docs/PHOTOS.md). Photos were cropped, resized and re-encoded. The photos are not covered by this repository's copyright.
 
 ## Copyright
 

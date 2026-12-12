@@ -124,8 +124,8 @@ function Info({ menu }: { menu: MenuSnapshot }) {
 }
 
 /**
- * Photographer, source and licence for every stock photo (ADR-030). CC BY and
- * Freepik require attribution; the others get it anyway.
+ * Photographer, source and licence for every stock photo (ADR-030). CC BY
+ * requires the credit; Unsplash photos get it as a courtesy.
  */
 function PhotoCredits({ menu }: { menu: MenuSnapshot }) {
   const { t, pick } = useI18n();

@@ -128,7 +128,6 @@ export const tr = {
     'Bu demodaki tüm fotoğraflar, lisanslarına uygun olarak kullanılan stok fotoğraflardır ve yalnızca örnek amaçlıdır. Her fotoğraf için fotoğrafçı, kaynak ve lisans aşağıdadır. Fotoğraflar kırpılmış ve yeniden boyutlandırılmıştır.',
   'credits.photoBy': 'Fotoğraf: {credit}',
   'credits.source': 'Kaynak',
-  'footer.photoCredit': 'Soğuk İçecekler fotoğrafı: rawpixel.com / Freepik',
 } as const;
 
 export type MessageKey = keyof typeof tr;
