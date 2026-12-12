@@ -69,7 +69,7 @@ export function ProductRow({
   return (
     <article
       // Dim the contents, not the card: the card's rise-in animation sets its opacity.
-      className={`dish-card press reveal group relative flex flex-wrap gap-3 ${photo ? 'min-h-32' : ''} ${unavailable ? '[&>*:not(dialog)]:opacity-60' : ''} rounded-2xl border border-line bg-surface p-3 hover:border-muted/60 focus-within:border-muted/60 sm:gap-4`}
+      className={`dish-card press group relative flex flex-wrap gap-3 ${photo ? 'min-h-32' : ''} ${unavailable ? '[&>*:not(dialog)]:opacity-60' : ''} rounded-2xl border border-line bg-surface p-3 hover:border-muted/60 focus-within:border-muted/60 sm:gap-4`}
     >
       {/* min-w: with very large text the photo moves above instead of squeezing the price. */}
       <div className="flex min-w-[9rem] flex-1 flex-col [overflow-wrap:break-word]">
