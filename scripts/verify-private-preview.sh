@@ -10,7 +10,7 @@ for base in "$@"; do
     out=$(curl -s -o /tmp/vpp.body -w '%{http_code} %{redirect_url}' --max-redirs 0 "$url")
     code=${out%% *}; loc=${out#* }
     if [[ "$code" =~ ^(302|303|401|403)$ ]] && { [[ "$loc" == *cloudflareaccess.com* ]] || [[ "$code" =~ ^(401|403)$ ]]; }; then
-      if grep -qiE 'Menemen|Lokanta Sofra|₺' /tmp/vpp.body; then
+      if grep -qiE 'Menemen|TheOne|₺' /tmp/vpp.body; then
         echo "FAIL $url: blocked status but menu content in body"; fail=1
       else
         echo "ok   $url -> $code ${loc:0:60}"

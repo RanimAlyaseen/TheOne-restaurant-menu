@@ -1,6 +1,6 @@
 # Photos and licences
 
-Every photo in the app is a stock photo used as an **illustrative example**. None shows Lokanta Sofra own food. Each one carries a visible "Temsili fotoğraf / Illustrative photo" label, and each dish page credits the photographer and links the source and licence (ADR-016).
+Every photo in the app is a stock photo used as an **illustrative example**. None shows TheOne own food. Each one carries a visible "Temsili fotoğraf / Illustrative photo" label, and each dish page credits the photographer and links the source and licence (ADR-016).
 
 Before launch, replace these with the restaurant's own photos.
 

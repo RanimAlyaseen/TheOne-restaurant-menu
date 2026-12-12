@@ -1,4 +1,4 @@
--- Lokanta Sofra menu: storage for admin changes (ADR-025).
+-- TheOne menu: storage for admin changes (ADR-025).
 -- Run once in Supabase: Dashboard → SQL Editor → New query → paste → Run.
 -- Safe to run again.
 

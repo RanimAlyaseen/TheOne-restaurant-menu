@@ -1,6 +1,6 @@
 # Business Requirements Document (BRD)
 
-**Project:** NemoTech Project 001, Lokanta Sofra digital menu. **Status:** client-preview concept, not commissioned, not affiliated with or endorsed by the restaurant.
+**Project:** NemoTech Project 001, TheOne digital menu. **Status:** client-preview concept, not commissioned, not affiliated with or endorsed by the restaurant.
 
 ## Business problem
 

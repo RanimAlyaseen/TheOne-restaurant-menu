@@ -55,7 +55,7 @@ test.describe('customer journeys', () => {
 
     // 9. Returns to the homepage via the wordmark
     await page
-      .getByRole('link', { name: /Lokanta Sofra/ })
+      .getByRole('link', { name: /TheOne/ })
       .first()
       .click();
     await expect(page).toHaveURL(/\/ar$/);

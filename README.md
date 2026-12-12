@@ -1,8 +1,8 @@
-# Lokanta Sofra: a trilingual QR menu (portfolio demo)
+# TheOne: a trilingual QR menu (portfolio demo)
 
 A mobile-first digital menu in **Turkish, English and Arabic** for a café-restaurant, with a small admin panel. Designed and built by **Ranim Alyaseen**.
 
-> **Concept demo.** Lokanta Sofra is a fictional restaurant. Dishes, prices and offers are sample content, and nothing can be ordered. Food photos are licensed stock photos, credited on the site's info page.
+> **Concept demo.** TheOne is a fictional restaurant. Dishes, prices and offers are sample content, and nothing can be ordered. Food photos are licensed stock photos, credited on the site's info page.
 
 ## The brief
 
