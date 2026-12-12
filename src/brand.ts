@@ -4,7 +4,7 @@
  */
 export const BRAND_NAME = 'Lokanta Sofra';
 /** Small line under the wordmark. */
-export const BRAND_TAGLINE = 'CONCEPT DEMO';
+export const BRAND_TAGLINE = 'DIGITAL MENU';
 /** Copyright holder shown in the footer and README. */
 export const AUTHOR = 'Ranim Alyaseen';
 export const COPYRIGHT_YEAR = 2026;
