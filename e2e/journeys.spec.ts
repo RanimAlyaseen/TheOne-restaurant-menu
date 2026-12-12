@@ -26,7 +26,7 @@ test.describe('customer journeys', () => {
     await page.goto('/tr');
     await page.getByRole('searchbox').fill('menemen');
     // Name matches first; breakfast plates that include menemen follow.
-    await expect(page.getByTestId('search-count')).toContainText('4');
+    await expect(page.getByTestId('search-count')).toContainText('5');
 
     // 5. Opens the dish as a popup (no new page)
     const dish = page.getByRole('button', { name: 'Sucuklu Menemen' });
@@ -37,7 +37,7 @@ test.describe('customer journeys', () => {
     // A shared dish link still opens its own page
     await page.goto('/tr/item/sucuklu-menemen');
     await expect(page.getByRole('heading', { level: 1, name: 'Sucuklu Menemen' })).toBeVisible();
-    await expect(page.getByTestId('price')).toContainText('400');
+    await expect(page.getByTestId('price')).toContainText('320');
 
     // 6. Changes to English from the language menu — stays on the same product
     await page.getByRole('button', { name: /Dili değiştir/ }).click();
